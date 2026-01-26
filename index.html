@@ -4,21 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Miral Amendra</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #fcfcfb;
-            --bg-soft: #f7f7f6;
+            --bg: #fafaf9;
+            --bg-alt: #f5f5f4;
             --bg-card: #ffffff;
-            --text: #141413;
-            --text-soft: #4a4a48;
-            --text-muted: #8c8c89;
-            --accent: #2d6a4f;
-            --accent-light: #40916c;
-            --accent-soft: #d8f3dc;
-            --accent-softer: #f1f8f3;
-            --border: #e8e8e6;
-            --border-soft: #f0f0ee;
+            --text: #1a1a19;
+            --text-secondary: #525250;
+            --text-muted: #9a9a97;
+            --accent: #3d7a5a;
+            --accent-soft: #e9f2ed;
+            --border: #e5e5e3;
         }
 
         * {
@@ -38,7 +35,6 @@
             font-size: 15px;
             line-height: 1.7;
             -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
         }
 
         ::selection {
@@ -52,45 +48,39 @@
             left: 0;
             top: 0;
             bottom: 0;
-            width: 300px;
-            padding: 56px 48px;
+            width: 260px;
+            padding: 48px 36px;
             display: flex;
             flex-direction: column;
             background: var(--bg);
-            z-index: 100;
             border-right: 1px solid var(--border);
+            z-index: 100;
         }
 
         .sidebar-header {
-            margin-bottom: 56px;
+            margin-bottom: 48px;
         }
 
         .sidebar-name {
-            font-family: 'Outfit', sans-serif;
-            font-size: 24px;
-            font-weight: 700;
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: 20px;
+            font-weight: 600;
             color: var(--text);
-            letter-spacing: -0.02em;
-            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+            margin-bottom: 4px;
         }
 
         .sidebar-title {
             font-size: 13px;
-            font-weight: 500;
             color: var(--text-muted);
-            letter-spacing: 0.01em;
         }
 
         .sidebar-status {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            margin-top: 16px;
-            padding: 8px 14px;
-            background: var(--accent-softer);
-            border-radius: 100px;
+            margin-top: 20px;
             font-size: 12px;
-            font-weight: 500;
             color: var(--accent);
         }
 
@@ -100,12 +90,6 @@
             height: 6px;
             background: var(--accent);
             border-radius: 50%;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
         }
 
         .sidebar-nav {
@@ -116,551 +100,295 @@
             list-style: none;
         }
 
-        .sidebar-nav li {
-            margin-bottom: 2px;
-        }
-
         .sidebar-nav a {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
+            display: block;
+            padding: 10px 0;
             font-size: 14px;
-            font-weight: 500;
             color: var(--text-muted);
             text-decoration: none;
-            border-radius: 8px;
-            transition: all 0.2s ease;
+            transition: color 0.2s ease;
         }
 
-        .sidebar-nav a:hover {
-            color: var(--text);
-            background: var(--bg-soft);
-        }
-
+        .sidebar-nav a:hover,
         .sidebar-nav a.active {
-            color: var(--accent);
-            background: var(--accent-softer);
-        }
-
-        .sidebar-nav a span {
-            font-family: 'Outfit', sans-serif;
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--text-muted);
-            opacity: 0.5;
-        }
-
-        .sidebar-nav a.active span {
-            color: var(--accent);
-            opacity: 0.7;
+            color: var(--text);
         }
 
         .sidebar-footer {
+            display: flex;
+            gap: 20px;
             padding-top: 24px;
             border-top: 1px solid var(--border);
         }
 
-        .sidebar-links {
-            display: flex;
-            gap: 6px;
-        }
-
-        .sidebar-link {
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
+        .sidebar-footer a {
+            font-size: 13px;
             color: var(--text-muted);
-            transition: all 0.2s ease;
+            text-decoration: none;
+            transition: color 0.2s ease;
         }
 
-        .sidebar-link:hover {
+        .sidebar-footer a:hover {
             color: var(--accent);
-            background: var(--accent-softer);
         }
 
-        .sidebar-link svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        /* Main Content */
+        /* Main */
         .main {
-            margin-left: 300px;
-            min-height: 100vh;
+            margin-left: 260px;
         }
 
-        .section {
-            padding: 100px 100px 100px 120px;
-            max-width: 940px;
-        }
-
-        .section-full {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+        section {
+            padding: 80px 80px 80px 100px;
+            max-width: 820px;
         }
 
         /* Section Label */
         .section-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            font-family: 'Outfit', sans-serif;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 500;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.08em;
             color: var(--accent);
-            margin-bottom: 48px;
-        }
-
-        .section-label::before {
-            content: '';
-            width: 24px;
-            height: 2px;
-            background: var(--accent);
-            border-radius: 1px;
+            margin-bottom: 32px;
         }
 
         /* Hero */
         .hero {
-            padding-top: 140px;
-            padding-bottom: 140px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 0;
+            padding-bottom: 0;
         }
 
         .hero-intro {
-            font-family: 'Outfit', sans-serif;
-            font-size: 15px;
-            font-weight: 600;
+            font-size: 14px;
             color: var(--accent);
-            margin-bottom: 24px;
-            letter-spacing: 0.02em;
+            margin-bottom: 20px;
         }
 
         .hero-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: clamp(40px, 6vw, 56px);
-            font-weight: 700;
-            line-height: 1.15;
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: 36px;
+            font-weight: 400;
+            line-height: 1.4;
             color: var(--text);
-            margin-bottom: 32px;
-            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+            letter-spacing: -0.01em;
         }
 
-        .hero-title .highlight {
-            color: var(--accent);
+        .hero-title strong {
+            font-weight: 600;
         }
 
         .hero-description {
-            font-size: 18px;
-            color: var(--text-soft);
-            max-width: 560px;
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 520px;
             line-height: 1.8;
-            margin-bottom: 48px;
+            margin-bottom: 40px;
         }
 
-        .hero-actions {
+        .hero-links {
             display: flex;
-            gap: 16px;
+            gap: 24px;
         }
 
-        .btn {
+        .hero-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            font-family: 'Outfit', sans-serif;
-            font-size: 14px;
-            font-weight: 600;
-            padding: 16px 28px;
-            border-radius: 8px;
-            text-decoration: none;
-            transition: all 0.25s ease;
-            border: none;
-            cursor: pointer;
+            gap: 8px;
+            transition: color 0.2s ease;
         }
 
-        .btn-primary {
-            background: var(--accent);
-            color: #fff;
-        }
-
-        .btn-primary:hover {
-            background: var(--accent-light);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(45, 106, 79, 0.25);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--text);
-            border: 1.5px solid var(--border);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--accent);
+        .hero-link:hover {
             color: var(--accent);
         }
 
-        .btn svg {
+        .hero-link svg {
             width: 16px;
             height: 16px;
-            transition: transform 0.25s ease;
-        }
-
-        .btn:hover svg {
-            transform: translateX(3px);
         }
 
         /* About */
         .about-grid {
             display: grid;
-            grid-template-columns: 220px 1fr;
-            gap: 64px;
-            align-items: start;
-        }
-
-        .about-image-wrapper {
-            position: relative;
+            grid-template-columns: 180px 1fr;
+            gap: 56px;
         }
 
         .about-image {
-            width: 100%;
             aspect-ratio: 4/5;
-            background: linear-gradient(145deg, var(--accent-soft) 0%, var(--bg-soft) 100%);
-            border-radius: 12px;
-            overflow: hidden;
+            background: var(--bg-alt);
+            border-radius: 8px;
         }
 
         .about-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-        }
-
-        .about-badge {
-            position: absolute;
-            bottom: -16px;
-            right: -16px;
-            width: 80px;
-            height: 80px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 50%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-        }
-
-        .about-badge-number {
-            font-family: 'Outfit', sans-serif;
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--accent);
-            line-height: 1;
-        }
-
-        .about-badge-label {
-            font-size: 9px;
-            font-weight: 600;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            border-radius: 8px;
         }
 
         .about-content h2 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 28px;
-            font-weight: 700;
-            line-height: 1.35;
-            color: var(--text);
-            margin-bottom: 24px;
-            letter-spacing: -0.02em;
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 20px;
         }
 
         .about-content p {
-            color: var(--text-soft);
-            margin-bottom: 20px;
-            line-height: 1.85;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.8;
         }
 
         .about-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 32px;
-            margin-top: 48px;
-            padding-top: 40px;
+            display: flex;
+            gap: 40px;
+            margin-top: 32px;
+            padding-top: 28px;
             border-top: 1px solid var(--border);
         }
 
-        .stat-item {
-            text-align: left;
-        }
-
-        .stat-number {
-            font-family: 'Outfit', sans-serif;
-            font-size: 40px;
-            font-weight: 800;
+        .stat h4 {
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: 28px;
+            font-weight: 600;
             color: var(--text);
-            line-height: 1;
-            letter-spacing: -0.02em;
         }
 
-        .stat-label {
+        .stat p {
             font-size: 13px;
-            font-weight: 500;
             color: var(--text-muted);
-            margin-top: 8px;
+            margin-top: 4px;
         }
 
         /* Research */
-        .research-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
+        .research-list {
+            display: flex;
+            flex-direction: column;
         }
 
-        .research-card {
-            padding: 32px 28px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
+        .research-item {
+            padding: 28px 0;
+            border-bottom: 1px solid var(--border);
         }
 
-        .research-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: var(--accent);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.3s ease;
+        .research-item:first-child {
+            padding-top: 0;
         }
 
-        .research-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+        .research-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
         }
 
-        .research-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .research-number {
-            font-family: 'Outfit', sans-serif;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--accent);
-            margin-bottom: 20px;
-            opacity: 0.6;
-        }
-
-        .research-card h3 {
-            font-family: 'Outfit', sans-serif;
+        .research-item h3 {
+            font-family: 'Source Serif 4', Georgia, serif;
             font-size: 18px;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 12px;
-            letter-spacing: -0.01em;
+            font-weight: 600;
+            margin-bottom: 8px;
         }
 
-        .research-card p {
+        .research-item p {
             font-size: 14px;
-            color: var(--text-soft);
+            color: var(--text-secondary);
             line-height: 1.7;
         }
 
         /* Skills */
         .skills-section {
-            background: var(--bg-soft);
-            margin: 0 -100px 0 -120px;
-            padding: 100px 100px 100px 120px;
-        }
-
-        .skills-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-bottom: 48px;
-        }
-
-        .skills-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 32px;
-            font-weight: 700;
-            color: var(--text);
-            letter-spacing: -0.02em;
-        }
-
-        .skills-subtitle {
-            font-size: 14px;
-            color: var(--text-muted);
+            background: var(--bg-alt);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
         }
 
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
-        }
-
-        .skill-group {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 28px 24px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
         }
 
         .skill-group h4 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 11px;
-            font-weight: 700;
+            font-size: 12px;
+            font-weight: 500;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--accent);
-            margin-bottom: 20px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--border);
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 16px;
         }
 
         .skill-list {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
 
         .skill-item {
             font-size: 14px;
-            font-weight: 500;
-            color: var(--text-soft);
-            transition: color 0.2s ease;
-            cursor: default;
-        }
-
-        .skill-item:hover {
-            color: var(--text);
+            color: var(--text-secondary);
         }
 
         /* Projects */
-        .projects-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-bottom: 48px;
-        }
-
-        .projects-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 32px;
-            font-weight: 700;
-            color: var(--text);
-            letter-spacing: -0.02em;
-        }
-
-        .projects-count {
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
         .projects-list {
             display: flex;
             flex-direction: column;
-            gap: 24px;
-        }
-
-        .project-card {
-            display: grid;
-            grid-template-columns: 320px 1fr;
             gap: 40px;
-            padding: 32px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            transition: all 0.3s ease;
         }
 
-        .project-card:hover {
-            border-color: var(--accent);
-            box-shadow: 0 16px 48px rgba(0,0,0,0.08);
-            transform: translateY(-2px);
+        .project-item {
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--border);
         }
 
-        .project-image {
-            aspect-ratio: 16/12;
-            background: linear-gradient(145deg, var(--accent-softer) 0%, var(--bg-soft) 100%);
-            border-radius: 12px;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .project-image svg {
-            width: 48px;
-            height: 48px;
-            color: var(--accent);
-            opacity: 0.3;
-        }
-
-        .project-content {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 8px 0;
+        .project-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
         }
 
         .project-label {
-            font-family: 'Outfit', sans-serif;
-            font-size: 11px;
-            font-weight: 700;
+            font-size: 12px;
+            font-weight: 500;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.06em;
             color: var(--accent);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
-        .project-content h3 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 12px;
-            letter-spacing: -0.01em;
+        .project-item h3 {
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
         }
 
-        .project-content p {
+        .project-item p {
             font-size: 15px;
-            color: var(--text-soft);
+            color: var(--text-secondary);
             line-height: 1.75;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         .project-tech {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 24px;
+            margin-bottom: 16px;
         }
 
         .project-tech span {
             font-size: 12px;
-            font-weight: 500;
             color: var(--text-muted);
-            padding: 6px 12px;
-            background: var(--bg-soft);
-            border-radius: 6px;
+            padding: 4px 10px;
+            background: var(--bg-alt);
+            border-radius: 4px;
         }
 
         .project-links {
@@ -669,9 +397,8 @@
         }
 
         .project-link {
-            font-family: 'Outfit', sans-serif;
-            font-size: 13px;
-            font-weight: 600;
+            font-size: 14px;
+            font-weight: 500;
             color: var(--text);
             text-decoration: none;
             display: inline-flex;
@@ -691,36 +418,22 @@
 
         /* Publications */
         .publications-section {
-            background: var(--bg-soft);
-            margin: 0 -100px 0 -120px;
-            padding: 100px 100px 100px 120px;
+            background: var(--bg-alt);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
         }
 
-        .publications-header {
-            margin-bottom: 48px;
-        }
-
-        .publications-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 32px;
-            font-weight: 700;
-            color: var(--text);
-            letter-spacing: -0.02em;
-        }
-
-        .publications-list {
+        .publication-list {
             display: flex;
             flex-direction: column;
         }
 
         .publication-item {
             display: grid;
-            grid-template-columns: 56px 1fr auto;
-            gap: 28px;
-            align-items: start;
-            padding: 28px 0;
+            grid-template-columns: 52px 1fr;
+            gap: 24px;
+            padding: 24px 0;
             border-bottom: 1px solid var(--border);
-            transition: all 0.2s ease;
         }
 
         .publication-item:first-child {
@@ -733,72 +446,39 @@
         }
 
         .publication-year {
-            font-family: 'Outfit', sans-serif;
             font-size: 14px;
-            font-weight: 700;
+            font-weight: 500;
             color: var(--accent);
         }
 
         .publication-info h4 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 17px;
-            font-weight: 600;
-            color: var(--text);
-            margin-bottom: 8px;
-            line-height: 1.45;
-            letter-spacing: -0.01em;
-            transition: color 0.2s ease;
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.5;
+            margin-bottom: 6px;
         }
 
-        .publication-item:hover .publication-info h4 {
-            color: var(--accent);
-        }
-
-        .publication-meta {
-            font-size: 14px;
+        .publication-info p {
+            font-size: 13px;
             color: var(--text-muted);
-            line-height: 1.6;
         }
 
-        .publication-meta strong {
-            font-weight: 600;
-            color: var(--text-soft);
-        }
-
-        .publication-venue {
+        .publication-info em {
             font-style: italic;
-        }
-
-        .publication-link {
-            font-family: 'Outfit', sans-serif;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--accent);
-            text-decoration: none;
-            padding: 8px 16px;
-            background: var(--accent-softer);
-            border-radius: 6px;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-        }
-
-        .publication-link:hover {
-            background: var(--accent);
-            color: #fff;
         }
 
         /* Education */
         .education-list {
             display: flex;
             flex-direction: column;
-            gap: 0;
         }
 
         .education-item {
             display: grid;
-            grid-template-columns: 140px 1fr;
-            gap: 48px;
-            padding: 36px 0;
+            grid-template-columns: 120px 1fr;
+            gap: 40px;
+            padding: 28px 0;
             border-bottom: 1px solid var(--border);
         }
 
@@ -812,53 +492,46 @@
         }
 
         .education-period {
-            font-family: 'Outfit', sans-serif;
             font-size: 13px;
-            font-weight: 600;
-            color: var(--accent);
+            color: var(--text-muted);
         }
 
         .education-content h3 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--text);
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: 17px;
+            font-weight: 600;
             margin-bottom: 4px;
-            letter-spacing: -0.01em;
         }
 
         .education-content h4 {
-            font-size: 15px;
-            font-weight: 500;
-            color: var(--text-soft);
-            margin-bottom: 12px;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
         }
 
         .education-content p {
             font-size: 14px;
             color: var(--text-muted);
-            line-height: 1.7;
         }
 
         /* Contact */
-        .contact-header {
-            margin-bottom: 48px;
+        .contact-intro {
+            margin-bottom: 40px;
         }
 
-        .contact-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 40px;
-            font-weight: 800;
-            color: var(--text);
-            margin-bottom: 16px;
-            letter-spacing: -0.02em;
+        .contact-intro h2 {
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 12px;
         }
 
-        .contact-subtitle {
-            font-size: 17px;
-            color: var(--text-soft);
-            max-width: 480px;
+        .contact-intro p {
+            font-size: 15px;
+            color: var(--text-secondary);
             line-height: 1.7;
+            max-width: 460px;
         }
 
         .contact-grid {
@@ -870,111 +543,93 @@
         .contact-methods {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 12px;
         }
 
         .contact-method {
             display: flex;
             align-items: center;
-            gap: 20px;
-            padding: 24px;
+            gap: 16px;
+            padding: 18px 20px;
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 16px;
+            border-radius: 8px;
             text-decoration: none;
-            transition: all 0.25s ease;
+            transition: border-color 0.2s ease;
         }
 
         .contact-method:hover {
             border-color: var(--accent);
-            transform: translateX(4px);
         }
 
         .contact-method-icon {
-            width: 52px;
-            height: 52px;
-            background: var(--accent-softer);
-            border-radius: 12px;
+            width: 40px;
+            height: 40px;
+            background: var(--accent-soft);
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            transition: all 0.25s ease;
-        }
-
-        .contact-method:hover .contact-method-icon {
-            background: var(--accent);
         }
 
         .contact-method-icon svg {
-            width: 22px;
-            height: 22px;
+            width: 18px;
+            height: 18px;
             color: var(--accent);
-            transition: color 0.25s ease;
         }
 
-        .contact-method:hover .contact-method-icon svg {
-            color: #fff;
-        }
-
-        .contact-method-text h4 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 15px;
-            font-weight: 700;
+        .contact-method h4 {
+            font-size: 14px;
+            font-weight: 600;
             color: var(--text);
             margin-bottom: 2px;
         }
 
-        .contact-method-text span {
-            font-size: 14px;
+        .contact-method span {
+            font-size: 13px;
             color: var(--text-muted);
         }
 
         .contact-form {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 40px;
-        }
-
-        .contact-form-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 28px;
+            border-radius: 8px;
+            padding: 28px;
         }
 
         .form-row {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
+        }
+
+        .form-row:last-of-type {
+            margin-bottom: 24px;
         }
 
         .form-row label {
             display: block;
-            font-family: 'Outfit', sans-serif;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .form-row input,
         .form-row textarea {
             width: 100%;
-            padding: 16px 18px;
-            font-size: 15px;
-            font-family: 'Inter', sans-serif;
+            padding: 12px 14px;
+            font-size: 14px;
+            font-family: inherit;
             color: var(--text);
-            background: var(--bg-soft);
-            border: 1.5px solid transparent;
-            border-radius: 10px;
-            transition: all 0.2s ease;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: border-color 0.2s ease;
         }
 
         .form-row input:focus,
         .form-row textarea:focus {
             outline: none;
-            background: var(--bg);
             border-color: var(--accent);
         }
 
@@ -984,61 +639,58 @@
         }
 
         .form-row textarea {
-            min-height: 140px;
+            min-height: 110px;
             resize: vertical;
         }
 
         .form-submit {
             width: 100%;
-            padding: 18px;
-            font-family: 'Outfit', sans-serif;
-            font-size: 15px;
-            font-weight: 700;
+            padding: 14px;
+            font-size: 14px;
+            font-weight: 500;
+            font-family: inherit;
             color: #fff;
             background: var(--accent);
             border: none;
-            border-radius: 10px;
+            border-radius: 6px;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: opacity 0.2s ease;
         }
 
         .form-submit:hover {
-            background: var(--accent-light);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(45, 106, 79, 0.25);
+            opacity: 0.9;
         }
 
         /* Footer */
-        .footer {
-            padding: 40px 100px 40px 120px;
+        footer {
+            padding: 32px 80px 32px 100px;
             border-top: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .footer-brand {
-            font-family: 'Outfit', sans-serif;
+        .footer-name {
+            font-family: 'Source Serif 4', Georgia, serif;
             font-size: 15px;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text);
         }
 
         .footer-links {
             display: flex;
-            gap: 28px;
+            gap: 24px;
         }
 
         .footer-links a {
-            font-size: 14px;
-            font-weight: 500;
+            font-size: 13px;
             color: var(--text-muted);
             text-decoration: none;
             transition: color 0.2s ease;
         }
 
         .footer-links a:hover {
-            color: var(--accent);
+            color: var(--text);
         }
 
         .footer-copy {
@@ -1046,36 +698,34 @@
             color: var(--text-muted);
         }
 
-        /* Mobile Header */
+        /* Mobile */
         .mobile-header {
             display: none;
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
-            height: 72px;
-            background: rgba(252, 252, 251, 0.95);
-            backdrop-filter: blur(12px);
+            height: 64px;
+            background: rgba(250, 250, 249, 0.95);
+            backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border);
             z-index: 200;
-            padding: 0 24px;
+            padding: 0 20px;
             align-items: center;
             justify-content: space-between;
         }
 
-        .mobile-brand {
-            font-family: 'Outfit', sans-serif;
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--text);
+        .mobile-name {
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: 17px;
+            font-weight: 600;
         }
 
         .mobile-toggle {
-            width: 44px;
-            height: 44px;
-            background: var(--bg-soft);
+            width: 40px;
+            height: 40px;
+            background: none;
             border: none;
-            border-radius: 10px;
             cursor: pointer;
             display: flex;
             flex-direction: column;
@@ -1085,24 +735,21 @@
         }
 
         .mobile-toggle span {
-            width: 18px;
-            height: 2px;
+            width: 20px;
+            height: 1.5px;
             background: var(--text);
-            border-radius: 1px;
-            transition: all 0.2s ease;
         }
 
         .mobile-menu {
             display: none;
             position: fixed;
-            top: 72px;
+            top: 64px;
             left: 0;
             right: 0;
             bottom: 0;
             background: var(--bg);
             z-index: 199;
-            padding: 24px;
-            overflow-y: auto;
+            padding: 20px;
         }
 
         .mobile-menu.active {
@@ -1111,56 +758,29 @@
 
         .mobile-menu a {
             display: block;
-            font-family: 'Outfit', sans-serif;
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--text-soft);
+            font-size: 16px;
+            color: var(--text-secondary);
             text-decoration: none;
-            padding: 20px 0;
+            padding: 16px 0;
             border-bottom: 1px solid var(--border);
-            transition: color 0.2s ease;
         }
 
-        .mobile-menu a:hover {
-            color: var(--accent);
-        }
-
-        /* Animations */
-        .fade-up {
+        /* Fade animation */
+        .fade-in {
             opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
+            transform: translateY(16px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
         }
 
-        .fade-up.visible {
+        .fade-in.visible {
             opacity: 1;
             transform: translateY(0);
         }
 
         /* Responsive */
-        @media (max-width: 1200px) {
-            .section {
-                padding: 80px 60px 80px 80px;
-            }
-
-            .skills-section,
-            .publications-section {
-                margin: 0 -60px 0 -80px;
-                padding: 80px 60px 80px 80px;
-            }
-
-            .skills-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .research-grid {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-
-            .project-card {
-                grid-template-columns: 1fr;
-                gap: 24px;
+        @media (max-width: 1000px) {
+            section {
+                padding: 60px 48px 60px 64px;
             }
 
             .contact-grid {
@@ -1169,7 +789,7 @@
             }
         }
 
-        @media (max-width: 900px) {
+        @media (max-width: 800px) {
             .sidebar {
                 display: none;
             }
@@ -1182,102 +802,69 @@
                 margin-left: 0;
             }
 
-            .section {
-                padding: 100px 24px 60px;
-            }
-
-            .skills-section,
-            .publications-section {
-                margin: 0 -24px;
-                padding: 60px 24px;
+            section {
+                padding: 80px 24px 60px;
             }
 
             .hero {
-                padding-top: 120px;
-                padding-bottom: 80px;
+                min-height: calc(100vh - 64px);
+                padding-top: 64px;
             }
 
             .hero-title {
-                font-size: 32px;
-            }
-
-            .hero-description {
-                font-size: 16px;
-            }
-
-            .hero-actions {
-                flex-direction: column;
-                align-items: flex-start;
+                font-size: 28px;
             }
 
             .about-grid {
                 grid-template-columns: 1fr;
-                gap: 32px;
+                gap: 28px;
             }
 
             .about-image {
-                max-width: 180px;
+                max-width: 140px;
             }
 
             .about-stats {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 20px;
-            }
-
-            .stat-number {
-                font-size: 32px;
+                flex-wrap: wrap;
+                gap: 28px;
             }
 
             .skills-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 16px;
+                grid-template-columns: 1fr;
+                gap: 28px;
             }
 
             .publication-item {
-                grid-template-columns: 48px 1fr;
-                gap: 20px;
-            }
-
-            .publication-link {
-                display: none;
-            }
-
-            .education-item {
                 grid-template-columns: 1fr;
                 gap: 8px;
             }
 
-            .footer {
-                padding: 32px 24px;
+            .education-item {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+
+            footer {
+                padding: 24px;
                 flex-direction: column;
-                gap: 20px;
+                gap: 16px;
                 text-align: center;
             }
         }
 
-        @media (max-width: 600px) {
-            .section-label {
-                margin-bottom: 32px;
+        @media (max-width: 500px) {
+            .hero-title {
+                font-size: 24px;
             }
 
             .about-stats {
-                grid-template-columns: 1fr;
-                gap: 16px;
+                flex-direction: column;
+                gap: 20px;
             }
 
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-form {
-                padding: 28px;
-            }
-
-            .projects-title,
-            .skills-title,
-            .publications-title,
-            .contact-title {
-                font-size: 28px;
+            .hero-links {
+                flex-direction: column;
+                gap: 12px;
             }
         }
     </style>
@@ -1288,42 +875,31 @@
         <div class="sidebar-header">
             <h1 class="sidebar-name">Miral Amendra</h1>
             <p class="sidebar-title">Urban Informatics Researcher</p>
-            <div class="sidebar-status">Open for Opportunities</div>
+            <p class="sidebar-status">Open for opportunities</p>
         </div>
-        
+
         <nav class="sidebar-nav">
             <ul>
-                <li><a href="#home" class="active"><span>01</span> Home</a></li>
-                <li><a href="#about"><span>02</span> About</a></li>
-                <li><a href="#research"><span>03</span> Research</a></li>
-                <li><a href="#projects"><span>04</span> Projects</a></li>
-                <li><a href="#publications"><span>05</span> Publications</a></li>
-                <li><a href="#contact"><span>06</span> Contact</a></li>
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
-        
+
         <div class="sidebar-footer">
-            <div class="sidebar-links">
-                <a href="https://github.com/miralamendra" class="sidebar-link" target="_blank" aria-label="GitHub">
-                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                </a>
-                <a href="https://linkedin.com/in/miralamendra" class="sidebar-link" target="_blank" aria-label="LinkedIn">
-                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                </a>
-                <a href="https://scholar.google.com" class="sidebar-link" target="_blank" aria-label="Google Scholar">
-                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
-                </a>
-                <a href="mailto:miral.amendra@email.com" class="sidebar-link" aria-label="Email">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                </a>
-            </div>
+            <a href="https://github.com/miralamendra" target="_blank">GitHub</a>
+            <a href="https://linkedin.com/in/miralamendra" target="_blank">LinkedIn</a>
+            <a href="https://scholar.google.com" target="_blank">Scholar</a>
         </div>
     </aside>
 
     <!-- Mobile Header -->
     <header class="mobile-header">
-        <span class="mobile-brand">Miral Amendra</span>
-        <button class="mobile-toggle" aria-label="Toggle Menu">
+        <span class="mobile-name">Miral Amendra</span>
+        <button class="mobile-toggle" aria-label="Menu">
             <span></span>
             <span></span>
         </button>
@@ -1339,64 +915,58 @@
         <a href="#contact">Contact</a>
     </nav>
 
-    <!-- Main -->
+    <!-- Main Content -->
     <main class="main">
         <!-- Hero -->
-        <section id="home" class="section section-full hero">
-            <div class="fade-up">
+        <section id="home" class="hero">
+            <div class="fade-in">
                 <p class="hero-intro">Researcher in Urban Informatics</p>
                 <h1 class="hero-title">
-                    Bridging <span class="highlight">biology</span> and <span class="highlight">urban systems</span> through computation
+                    I study how <strong>biology</strong> and <strong>computation</strong> can help us understand and design better cities.
                 </h1>
                 <p class="hero-description">
-                    Final-year undergraduate exploring how data-driven methods can help us understand and design better cities. I work at the intersection of life sciences, spatial analysis, and urban planning.
+                    Final-year undergraduate working at the intersection of life sciences, data science, and urban planning. I use computational methods to find patterns in how cities function and evolve.
                 </p>
-                <div class="hero-actions">
-                    <a href="#projects" class="btn btn-primary">
-                        View Projects
+                <div class="hero-links">
+                    <a href="#projects" class="hero-link">
+                        View my work
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                     </a>
-                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                    <a href="#contact" class="hero-link">Get in touch</a>
                 </div>
             </div>
         </section>
 
         <!-- About -->
-        <section id="about" class="section">
-            <p class="section-label fade-up">About</p>
+        <section id="about">
+            <p class="section-label fade-in">About</p>
             <div class="about-grid">
-                <div class="about-image-wrapper fade-up">
-                    <div class="about-image">
-                        <!-- Your photo here -->
-                    </div>
-                    <div class="about-badge">
-                        <span class="about-badge-number">2+</span>
-                        <span class="about-badge-label">Years</span>
-                    </div>
+                <div class="about-image fade-in">
+                    <!-- Add your photo here -->
                 </div>
-                <div class="about-content fade-up">
-                    <h2>Understanding cities as living, evolving systems</h2>
+                <div class="about-content fade-in">
+                    <h2>Understanding cities as living systems</h2>
                     <p>
-                        My journey into urban research began with biology—studying how living systems self-organize, adapt, and maintain resilience. This perspective now shapes how I approach urban challenges.
+                        My path into urban research started with biology—studying how organisms adapt, how ecosystems balance, how networks emerge from simple rules. Now I apply these ideas to cities.
                     </p>
                     <p>
-                        I use computational methods to analyze how cities function: human mobility patterns, spatial accessibility, environmental sustainability. My goal is to translate complex urban data into actionable insights for planners and policymakers.
+                        Using spatial analysis, machine learning, and data visualization, I study human mobility, urban sustainability, and the hidden structures that shape how we live in cities.
                     </p>
                     <p>
-                        Currently completing my B.Tech in Urban Informatics & Planning, I'm actively seeking research collaborations and graduate opportunities where I can continue this interdisciplinary work.
+                        I believe the best research happens at intersections—between fields, between methods, between questions we thought were separate.
                     </p>
                     <div class="about-stats">
-                        <div class="stat-item">
-                            <div class="stat-number">3+</div>
-                            <div class="stat-label">Research Projects</div>
+                        <div class="stat">
+                            <h4>3+</h4>
+                            <p>Research Projects</p>
                         </div>
-                        <div class="stat-item">
-                            <div class="stat-number">5</div>
-                            <div class="stat-label">Publications</div>
+                        <div class="stat">
+                            <h4>5</h4>
+                            <p>Publications</p>
                         </div>
-                        <div class="stat-item">
-                            <div class="stat-number">2+</div>
-                            <div class="stat-label">Years Research</div>
+                        <div class="stat">
+                            <h4>2+</h4>
+                            <p>Years in Research</p>
                         </div>
                     </div>
                 </div>
@@ -1404,21 +974,18 @@
         </section>
 
         <!-- Research -->
-        <section id="research" class="section">
-            <p class="section-label fade-up">Research</p>
-            <div class="research-grid">
-                <div class="research-card fade-up">
-                    <span class="research-number">01</span>
+        <section id="research">
+            <p class="section-label fade-in">Research</p>
+            <div class="research-list">
+                <div class="research-item fade-in">
                     <h3>Computational Biology</h3>
-                    <p>Genomic data analysis, systems modeling, and network approaches to understand biological complexity.</p>
+                    <p>Genomic data analysis, systems modeling, and network methods to understand biological complexity and living systems.</p>
                 </div>
-                <div class="research-card fade-up">
-                    <span class="research-number">02</span>
+                <div class="research-item fade-in">
                     <h3>Urban Informatics</h3>
-                    <p>Spatial analysis, human mobility modeling, and machine learning for understanding city dynamics.</p>
+                    <p>Spatial analysis, human mobility modeling, and machine learning to understand city dynamics and urban patterns.</p>
                 </div>
-                <div class="research-card fade-up">
-                    <span class="research-number">03</span>
+                <div class="research-item fade-in">
                     <h3>Sustainable Cities</h3>
                     <p>Evidence-based approaches to green infrastructure, climate resilience, and equitable urban development.</p>
                 </div>
@@ -1426,238 +993,189 @@
         </section>
 
         <!-- Skills -->
-        <div class="skills-section">
-            <div class="section">
-                <div class="skills-header fade-up">
-                    <h2 class="skills-title">Technical Skills</h2>
-                    <p class="skills-subtitle">Tools and technologies I work with</p>
+        <section class="skills-section">
+            <p class="section-label fade-in">Skills</p>
+            <div class="skills-grid">
+                <div class="skill-group fade-in">
+                    <h4>Programming</h4>
+                    <div class="skill-list">
+                        <span class="skill-item">Python</span>
+                        <span class="skill-item">R</span>
+                        <span class="skill-item">JavaScript</span>
+                        <span class="skill-item">SQL</span>
+                    </div>
                 </div>
-                <div class="skills-grid">
-                    <div class="skill-group fade-up">
-                        <h4>Programming</h4>
-                        <div class="skill-list">
-                            <span class="skill-item">Python</span>
-                            <span class="skill-item">R</span>
-                            <span class="skill-item">JavaScript</span>
-                            <span class="skill-item">SQL</span>
-                            <span class="skill-item">Julia</span>
-                        </div>
+                <div class="skill-group fade-in">
+                    <h4>Data Science</h4>
+                    <div class="skill-list">
+                        <span class="skill-item">Pandas, NumPy</span>
+                        <span class="skill-item">Scikit-learn</span>
+                        <span class="skill-item">TensorFlow</span>
+                        <span class="skill-item">PyTorch</span>
                     </div>
-                    <div class="skill-group fade-up">
-                        <h4>Data Science</h4>
-                        <div class="skill-list">
-                            <span class="skill-item">Pandas / NumPy</span>
-                            <span class="skill-item">Scikit-learn</span>
-                            <span class="skill-item">TensorFlow</span>
-                            <span class="skill-item">PyTorch</span>
-                        </div>
+                </div>
+                <div class="skill-group fade-in">
+                    <h4>Geospatial</h4>
+                    <div class="skill-list">
+                        <span class="skill-item">QGIS, ArcGIS</span>
+                        <span class="skill-item">GeoPandas</span>
+                        <span class="skill-item">PostGIS</span>
+                        <span class="skill-item">Mapbox, Leaflet</span>
                     </div>
-                    <div class="skill-group fade-up">
-                        <h4>Geospatial</h4>
-                        <div class="skill-list">
-                            <span class="skill-item">QGIS / ArcGIS</span>
-                            <span class="skill-item">GeoPandas</span>
-                            <span class="skill-item">PostGIS</span>
-                            <span class="skill-item">Mapbox</span>
-                        </div>
-                    </div>
-                    <div class="skill-group fade-up">
-                        <h4>Visualization</h4>
-                        <div class="skill-list">
-                            <span class="skill-item">Matplotlib</span>
-                            <span class="skill-item">Plotly</span>
-                            <span class="skill-item">D3.js</span>
-                            <span class="skill-item">Kepler.gl</span>
-                        </div>
+                </div>
+                <div class="skill-group fade-in">
+                    <h4>Visualization</h4>
+                    <div class="skill-list">
+                        <span class="skill-item">Matplotlib, Seaborn</span>
+                        <span class="skill-item">Plotly</span>
+                        <span class="skill-item">D3.js</span>
+                        <span class="skill-item">Kepler.gl</span>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
         <!-- Projects -->
-        <section id="projects" class="section">
-            <div class="projects-header fade-up">
-                <h2 class="projects-title">Selected Projects</h2>
-                <p class="projects-count">3 Featured Works</p>
-            </div>
+        <section id="projects">
+            <p class="section-label fade-in">Projects</p>
             <div class="projects-list">
-                <article class="project-card fade-up">
-                    <div class="project-image">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                <article class="project-item fade-in">
+                    <p class="project-label">Urban Analytics</p>
+                    <h3>Urban Mobility Pattern Analysis</h3>
+                    <p>
+                        Analyzed GPS trajectory data to understand human movement patterns in metropolitan areas. Applied clustering and prediction models to inform public transit optimization.
+                    </p>
+                    <div class="project-tech">
+                        <span>Python</span>
+                        <span>TensorFlow</span>
+                        <span>QGIS</span>
+                        <span>PostgreSQL</span>
                     </div>
-                    <div class="project-content">
-                        <span class="project-label">Urban Analytics</span>
-                        <h3>Urban Mobility Pattern Analysis</h3>
-                        <p>
-                            Analyzing GPS trajectory data to understand human movement patterns in metropolitan areas. Applied clustering algorithms and predictive models to optimize public transit networks.
-                        </p>
-                        <div class="project-tech">
-                            <span>Python</span>
-                            <span>TensorFlow</span>
-                            <span>QGIS</span>
-                            <span>PostgreSQL</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link">
-                                View Details
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                            </a>
-                            <a href="#" class="project-link">
-                                GitHub
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                            </a>
-                        </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">
+                            View details
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
                     </div>
                 </article>
-                <article class="project-card fade-up">
-                    <div class="project-image">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+
+                <article class="project-item fade-in">
+                    <p class="project-label">Computational Biology</p>
+                    <h3>Gene Expression Analysis Pipeline</h3>
+                    <p>
+                        Built an automated workflow for RNA-seq data processing—quality control, normalization, differential expression analysis, and interactive visualization.
+                    </p>
+                    <div class="project-tech">
+                        <span>R</span>
+                        <span>Bioconductor</span>
+                        <span>Shiny</span>
+                        <span>Docker</span>
                     </div>
-                    <div class="project-content">
-                        <span class="project-label">Computational Biology</span>
-                        <h3>Gene Expression Analysis Pipeline</h3>
-                        <p>
-                            Automated workflow for RNA-seq data processing including quality control, normalization, differential expression analysis, and interactive visualization dashboards.
-                        </p>
-                        <div class="project-tech">
-                            <span>R</span>
-                            <span>Bioconductor</span>
-                            <span>Shiny</span>
-                            <span>Docker</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link">
-                                View Details
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                            </a>
-                            <a href="#" class="project-link">
-                                Paper
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                            </a>
-                        </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">
+                            View details
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
                     </div>
                 </article>
-                <article class="project-card fade-up">
-                    <div class="project-image">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+
+                <article class="project-item fade-in">
+                    <p class="project-label">Sustainability</p>
+                    <h3>Green Space Accessibility Index</h3>
+                    <p>
+                        Created an interactive mapping tool measuring equitable access to urban green spaces, integrating demographic data with spatial analysis.
+                    </p>
+                    <div class="project-tech">
+                        <span>JavaScript</span>
+                        <span>Mapbox</span>
+                        <span>D3.js</span>
+                        <span>Node.js</span>
                     </div>
-                    <div class="project-content">
-                        <span class="project-label">Sustainability</span>
-                        <h3>Green Space Accessibility Index</h3>
-                        <p>
-                            Interactive mapping platform measuring equitable access to urban green spaces. Integrates demographic data with spatial analysis to identify underserved communities.
-                        </p>
-                        <div class="project-tech">
-                            <span>JavaScript</span>
-                            <span>Mapbox</span>
-                            <span>D3.js</span>
-                            <span>Node.js</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link">
-                                Live Demo
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                            </a>
-                            <a href="#" class="project-link">
-                                GitHub
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                            </a>
-                        </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">
+                            Live demo
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
                     </div>
                 </article>
             </div>
         </section>
 
         <!-- Publications -->
-        <div class="publications-section">
-            <section id="publications" class="section">
-                <div class="publications-header fade-up">
-                    <h2 class="publications-title">Publications</h2>
-                </div>
-                <div class="publications-list">
-                    <article class="publication-item fade-up">
-                        <span class="publication-year">2024</span>
-                        <div class="publication-info">
-                            <h4>Machine Learning Approaches for Urban Heat Island Prediction in Tropical Cities</h4>
-                            <p class="publication-meta">
-                                <strong>M. Amendra</strong>, A. Author, B. Author<br>
-                                <span class="publication-venue">Journal of Urban Informatics (Under Review)</span>
-                            </p>
-                        </div>
-                        <a href="#" class="publication-link">PDF</a>
-                    </article>
-                    <article class="publication-item fade-up">
-                        <span class="publication-year">2024</span>
-                        <div class="publication-info">
-                            <h4>Integrating Biological Network Analysis with Urban Systems Modeling</h4>
-                            <p class="publication-meta">
-                                <strong>M. Amendra</strong>, Advisor Name<br>
-                                <span class="publication-venue">International Conference on Computational Urban Science</span>
-                            </p>
-                        </div>
-                        <a href="#" class="publication-link">PDF</a>
-                    </article>
-                    <article class="publication-item fade-up">
-                        <span class="publication-year">2023</span>
-                        <div class="publication-info">
-                            <h4>Spatial Analysis of Public Health Indicators Using Open Urban Data</h4>
-                            <p class="publication-meta">
-                                <strong>M. Amendra</strong>, C. Collaborator, et al.<br>
-                                <span class="publication-venue">International Journal of GeoInformatics</span>
-                            </p>
-                        </div>
-                        <a href="#" class="publication-link">PDF</a>
-                    </article>
-                </div>
-            </section>
-        </div>
+        <section id="publications" class="publications-section">
+            <p class="section-label fade-in">Publications</p>
+            <div class="publication-list">
+                <article class="publication-item fade-in">
+                    <span class="publication-year">2024</span>
+                    <div class="publication-info">
+                        <h4>Machine Learning Approaches for Urban Heat Island Prediction in Tropical Cities</h4>
+                        <p><strong>M. Amendra</strong>, A. Author, B. Author — <em>Journal of Urban Informatics</em> (Under Review)</p>
+                    </div>
+                </article>
+                <article class="publication-item fade-in">
+                    <span class="publication-year">2024</span>
+                    <div class="publication-info">
+                        <h4>Integrating Biological Network Analysis with Urban Systems Modeling</h4>
+                        <p><strong>M. Amendra</strong>, Advisor Name — <em>Int'l Conference on Computational Urban Science</em></p>
+                    </div>
+                </article>
+                <article class="publication-item fade-in">
+                    <span class="publication-year">2023</span>
+                    <div class="publication-info">
+                        <h4>Spatial Analysis of Public Health Indicators Using Open Urban Data</h4>
+                        <p><strong>M. Amendra</strong>, C. Collaborator, et al. — <em>International Journal of GeoInformatics</em></p>
+                    </div>
+                </article>
+            </div>
+        </section>
 
         <!-- Education -->
-        <section class="section">
-            <p class="section-label fade-up">Education</p>
+        <section>
+            <p class="section-label fade-in">Education</p>
             <div class="education-list">
-                <div class="education-item fade-up">
+                <div class="education-item fade-in">
                     <span class="education-period">2021 — Present</span>
                     <div class="education-content">
                         <h3>B.Tech Urban Informatics & Planning</h3>
                         <h4>University Name, City</h4>
-                        <p>Focus on computational urban analysis, spatial data science, and sustainable planning.</p>
+                        <p>Computational urban analysis and sustainable planning.</p>
                     </div>
                 </div>
-                <div class="education-item fade-up">
+                <div class="education-item fade-in">
                     <span class="education-period">2023 — Present</span>
                     <div class="education-content">
                         <h3>Research Assistant</h3>
                         <h4>Urban Computing Lab</h4>
-                        <p>Machine learning applications for smart city initiatives and mobility research.</p>
+                        <p>Machine learning for smart city initiatives.</p>
                     </div>
                 </div>
-                <div class="education-item fade-up">
+                <div class="education-item fade-in">
                     <span class="education-period">Summer 2023</span>
                     <div class="education-content">
                         <h3>Research Intern</h3>
                         <h4>Computational Biology Institute</h4>
-                        <p>Developed bioinformatics pipelines for large-scale genomic data analysis.</p>
+                        <p>Bioinformatics pipelines for genomic data.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Contact -->
-        <section id="contact" class="section">
-            <div class="contact-header fade-up">
-                <h2 class="contact-title">Let's Connect</h2>
-                <p class="contact-subtitle">
-                    Open to research collaborations, graduate opportunities, and conversations about computation, cities, and biology.
+        <section id="contact">
+            <p class="section-label fade-in">Contact</p>
+            <div class="contact-intro fade-in">
+                <h2>Let's connect</h2>
+                <p>
+                    I'm open to research collaborations, graduate opportunities, and conversations about cities, biology, and computation.
                 </p>
             </div>
             <div class="contact-grid">
-                <div class="contact-methods fade-up">
+                <div class="contact-methods fade-in">
                     <a href="mailto:miral.amendra@email.com" class="contact-method">
                         <div class="contact-method-icon">
                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                         </div>
-                        <div class="contact-method-text">
+                        <div>
                             <h4>Email</h4>
                             <span>miral.amendra@email.com</span>
                         </div>
@@ -1666,7 +1184,7 @@
                         <div class="contact-method-icon">
                             <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                         </div>
-                        <div class="contact-method-text">
+                        <div>
                             <h4>LinkedIn</h4>
                             <span>in/miralamendra</span>
                         </div>
@@ -1675,25 +1193,24 @@
                         <div class="contact-method-icon">
                             <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                         </div>
-                        <div class="contact-method-text">
+                        <div>
                             <h4>GitHub</h4>
                             <span>miralamendra</span>
                         </div>
                     </a>
                 </div>
-                <form class="contact-form fade-up">
-                    <h3 class="contact-form-title">Send a Message</h3>
+                <form class="contact-form fade-in">
                     <div class="form-row">
                         <label for="name">Name</label>
-                        <input type="text" id="name" name="name" placeholder="Your name" required>
+                        <input type="text" id="name" placeholder="Your name" required>
                     </div>
                     <div class="form-row">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                        <input type="email" id="email" placeholder="you@example.com" required>
                     </div>
                     <div class="form-row">
                         <label for="message">Message</label>
-                        <textarea id="message" name="message" placeholder="Your message..."></textarea>
+                        <textarea id="message" placeholder="Your message..."></textarea>
                     </div>
                     <button type="submit" class="form-submit">Send Message</button>
                 </form>
@@ -1701,45 +1218,40 @@
         </section>
 
         <!-- Footer -->
-        <footer class="footer">
-            <span class="footer-brand">Miral Amendra</span>
+        <footer>
+            <span class="footer-name">Miral Amendra</span>
             <div class="footer-links">
-                <a href="https://twitter.com" target="_blank">Twitter</a>
-                <a href="https://linkedin.com" target="_blank">LinkedIn</a>
-                <a href="https://github.com" target="_blank">GitHub</a>
-                <a href="https://scholar.google.com" target="_blank">Scholar</a>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+                <a href="#">Scholar</a>
             </div>
             <span class="footer-copy">© 2024</span>
         </footer>
     </main>
 
     <script>
-        // Scroll animations
-        const fadeElements = document.querySelectorAll('.fade-up');
-        
-        const fadeObserver = new IntersectionObserver((entries) => {
+        // Fade in on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
                 }
             });
-        }, { 
-            threshold: 0.1,
-            rootMargin: '0px 0px -40px 0px'
-        });
+        }, { threshold: 0.1 });
 
-        fadeElements.forEach(el => fadeObserver.observe(el));
+        fadeElements.forEach(el => observer.observe(el));
 
-        // Navigation active state
+        // Active nav link
         const sections = document.querySelectorAll('section[id]');
         const navLinks = document.querySelectorAll('.sidebar-nav a');
 
         window.addEventListener('scroll', () => {
             let current = 'home';
-            
             sections.forEach(section => {
-                const sectionTop = section.offsetTop - 120;
-                if (scrollY >= sectionTop) {
+                if (scrollY >= section.offsetTop - 100) {
                     current = section.getAttribute('id');
                 }
             });
@@ -1765,11 +1277,8 @@
         });
 
         // Mobile menu
-        const mobileToggle = document.querySelector('.mobile-toggle');
-        const mobileMenu = document.querySelector('.mobile-menu');
-
-        mobileToggle.addEventListener('click', () => {
-            mobileMenu.classList.toggle('active');
+        document.querySelector('.mobile-toggle').addEventListener('click', () => {
+            document.querySelector('.mobile-menu').classList.toggle('active');
         });
 
         // Form
@@ -1777,14 +1286,12 @@
             e.preventDefault();
             const btn = this.querySelector('.form-submit');
             btn.textContent = 'Sending...';
-            
+
             setTimeout(() => {
-                btn.textContent = 'Message Sent';
+                btn.textContent = 'Sent';
                 this.reset();
-                setTimeout(() => {
-                    btn.textContent = 'Send Message';
-                }, 2500);
-            }, 1200);
+                setTimeout(() => btn.textContent = 'Send Message', 2000);
+            }, 1000);
         });
     </script>
 </body>
