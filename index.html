@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Miral Amendra — Urban Informatics Researcher</title>
+    <title>Miral Amendra — Urban Informatics & Bio-Computation</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after {
@@ -13,1496 +13,269 @@
         }
 
         :root {
-            --green-600: #059669;
-            --green-700: #047857;
-            --green-800: #065f46;
-            --green-50: #ecfdf5;
-            --green-100: #d1fae5;
-            
-            --gray-50: #fafafa;
-            --gray-100: #f4f4f5;
-            --gray-200: #e4e4e7;
-            --gray-300: #d4d4d8;
-            --gray-400: #a1a1aa;
-            --gray-500: #71717a;
-            --gray-600: #52525b;
-            --gray-700: #3f3f46;
-            --gray-800: #27272a;
-            --gray-900: #18181b;
-            
+            /* Unique Bio-Green Palette */
+            --forest-900: #062c21; /* Deep, academic green */
+            --living-green: #10b981; /* Vibrant biological green */
+            --moss-50: #f0fdf4;
             --white: #ffffff;
-            --primary: var(--green-700);
-            --primary-hover: var(--green-600);
-        }
-
-        html {
-            scroll-behavior: smooth;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
+            --gray-text: #4b5563;
+            --gray-light: #f3f4f6;
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-family: 'Inter', sans-serif;
             background: var(--white);
-            color: var(--gray-800);
-            font-size: 16px;
+            color: var(--forest-900);
             line-height: 1.6;
-        }
-
-        ::selection {
-            background: var(--green-100);
-            color: var(--green-800);
+            /* Subtle organic background pattern */
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2310b981' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
         }
 
         .container {
-            max-width: 1080px;
+            max-width: 900px; /* Slimmer for better readability */
             margin: 0 auto;
-            padding: 0 24px;
+            padding: 0 32px;
         }
 
-        /* Header */
+        /* --- Header: Glassmorphism --- */
         header {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
+            top: 0; left: 0; right: 0;
             z-index: 100;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid transparent;
-            transition: border-color 0.2s ease;
-        }
-
-        header.scrolled {
-            border-bottom-color: var(--gray-200);
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.1);
         }
 
         .header-inner {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 64px;
+            height: 72px;
         }
 
         .logo {
-            font-size: 15px;
-            font-weight: 600;
-            color: var(--gray-900);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            font-size: 1.1rem;
             text-decoration: none;
-            letter-spacing: -0.02em;
+            color: var(--forest-900);
         }
 
         .nav-menu {
             display: flex;
-            align-items: center;
-            gap: 36px;
+            gap: 32px;
             list-style: none;
         }
 
         .nav-menu a {
-            font-size: 14px;
-            font-weight: 450;
-            color: var(--gray-600);
             text-decoration: none;
-            transition: color 0.15s ease;
+            color: var(--gray-text);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
         }
 
         .nav-menu a:hover {
-            color: var(--gray-900);
+            color: var(--living-green);
         }
 
-        .nav-cta {
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--white);
-            background: var(--gray-900);
-            padding: 8px 16px;
-            border-radius: 6px;
-            text-decoration: none;
-            transition: background 0.15s ease;
-        }
-
-        .nav-cta:hover {
-            background: var(--gray-700);
-            color: var(--white);
-        }
-
-        .menu-toggle {
-            display: none;
-            width: 24px;
-            height: 24px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            position: relative;
-        }
-
-        .menu-toggle span {
-            position: absolute;
-            left: 0;
-            width: 24px;
-            height: 1.5px;
-            background: var(--gray-900);
-            transition: all 0.2s ease;
-        }
-
-        .menu-toggle span:first-child { top: 7px; }
-        .menu-toggle span:last-child { bottom: 7px; }
-
-        /* Hero */
+        /* --- Hero: Minimalist Power --- */
         .hero {
-            padding: 160px 0 100px;
-        }
-
-        .hero-content {
-            max-width: 640px;
-        }
-
-        .hero-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--primary);
-            margin-bottom: 20px;
-        }
-
-        .hero-label::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            background: var(--primary);
-            border-radius: 50%;
+            padding: 180px 0 100px;
         }
 
         .hero h1 {
-            font-size: 48px;
-            font-weight: 700;
-            line-height: 1.15;
-            letter-spacing: -0.03em;
-            color: var(--gray-900);
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            line-height: 1;
+            letter-spacing: -0.05em;
             margin-bottom: 24px;
         }
 
-        .hero-description {
-            font-size: 18px;
-            line-height: 1.7;
-            color: var(--gray-600);
-            margin-bottom: 36px;
+        .hero h1 span {
+            color: var(--living-green);
+            display: block;
         }
 
-        .hero-actions {
-            display: flex;
-            align-items: center;
-            gap: 16px;
+        .hero-description {
+            font-size: 1.2rem;
+            color: var(--gray-text);
+            max-width: 600px;
+            margin-bottom: 40px;
         }
 
         .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 14px;
-            font-weight: 500;
-            padding: 12px 20px;
-            border-radius: 8px;
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 100px; /* Pill shape is more 'organic' */
             text-decoration: none;
-            transition: all 0.15s ease;
-            border: none;
-            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
         }
 
         .btn-primary {
-            background: var(--primary);
+            background: var(--forest-900);
             color: var(--white);
         }
 
         .btn-primary:hover {
-            background: var(--primary-hover);
-            color: var(--white);
+            background: var(--living-green);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
         }
 
-        .btn-secondary {
-            background: var(--white);
-            color: var(--gray-700);
-            border: 1px solid var(--gray-200);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--gray-300);
-            background: var(--gray-50);
-        }
-
-        .btn svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        /* Section Base */
-        section {
-            padding: 80px 0;
-        }
-
-        .section-header {
+        /* --- Cards: The "Bio-Petri" Look --- */
+        .section-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--living-green);
             margin-bottom: 48px;
         }
 
-        .section-label {
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--primary);
-            margin-bottom: 8px;
-        }
-
-        .section-title {
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            color: var(--gray-900);
-        }
-
-        /* About */
-        .about-section {
-            background: var(--gray-50);
-            border-top: 1px solid var(--gray-100);
-            border-bottom: 1px solid var(--gray-100);
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 240px 1fr;
-            gap: 64px;
-        }
-
-        .about-image {
-            width: 100%;
-            aspect-ratio: 1;
-            background: var(--gray-200);
-            border-radius: 12px;
-            overflow: hidden;
-        }
-
-        .about-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .about-content h3 {
-            font-size: 20px;
-            font-weight: 600;
-            letter-spacing: -0.01em;
-            color: var(--gray-900);
-            margin-bottom: 16px;
-        }
-
-        .about-content p {
-            color: var(--gray-600);
-            margin-bottom: 16px;
-            line-height: 1.75;
-        }
-
-        .about-content p:last-of-type {
-            margin-bottom: 0;
-        }
-
-        .about-stats {
-            display: flex;
-            gap: 48px;
-            margin-top: 32px;
-            padding-top: 32px;
-            border-top: 1px solid var(--gray-200);
-        }
-
-        .stat h4 {
-            font-size: 32px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            color: var(--gray-900);
-        }
-
-        .stat p {
-            font-size: 13px;
-            color: var(--gray-500);
-            margin-top: 4px;
-        }
-
-        /* Research */
         .research-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
         }
 
         .research-card {
-            padding: 32px;
             background: var(--white);
-            border: 1px solid var(--gray-200);
-            border-radius: 12px;
-            transition: all 0.2s ease;
+            border: 1px solid var(--gray-light);
+            padding: 40px;
+            border-radius: 24px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
         }
 
         .research-card:hover {
-            border-color: var(--gray-300);
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
-        }
-
-        .research-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--green-50);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 20px;
-        }
-
-        .research-icon svg {
-            width: 20px;
-            height: 20px;
-            color: var(--primary);
+            border-color: var(--living-green);
+            transform: scale(1.02);
         }
 
         .research-card h4 {
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--gray-900);
-            margin-bottom: 8px;
+            margin-bottom: 12px;
+            font-size: 1.25rem;
         }
 
         .research-card p {
-            font-size: 14px;
-            color: var(--gray-500);
-            line-height: 1.65;
+            font-size: 0.95rem;
+            color: var(--gray-text);
+            line-height: 1.7;
         }
 
-        /* Skills */
-        .skills-section {
-            background: var(--gray-50);
-            border-top: 1px solid var(--gray-100);
-            border-bottom: 1px solid var(--gray-100);
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 40px;
-        }
-
-        .skill-group h4 {
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--gray-400);
-            margin-bottom: 16px;
-        }
-
-        .skill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .skill-item {
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--gray-700);
-            padding: 8px 14px;
-            background: var(--white);
-            border: 1px solid var(--gray-200);
-            border-radius: 6px;
-            transition: all 0.15s ease;
-        }
-
-        .skill-item:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        /* Projects */
-        .projects-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .project-card {
-            display: grid;
-            grid-template-columns: 280px 1fr;
-            gap: 32px;
-            padding: 24px;
-            background: var(--white);
-            border: 1px solid var(--gray-200);
-            border-radius: 12px;
-            transition: all 0.2s ease;
-        }
-
-        .project-card:hover {
-            border-color: var(--gray-300);
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
-        }
-
-        .project-thumbnail {
-            aspect-ratio: 16/11;
-            background: linear-gradient(135deg, var(--green-50) 0%, var(--gray-100) 100%);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .project-thumbnail svg {
-            width: 48px;
-            height: 48px;
-            color: var(--gray-300);
-        }
-
-        .project-content {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .project-label {
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--primary);
-            margin-bottom: 8px;
-        }
-
-        .project-content h4 {
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--gray-900);
-            margin-bottom: 8px;
-            letter-spacing: -0.01em;
-        }
-
-        .project-content p {
-            font-size: 14px;
-            color: var(--gray-500);
-            line-height: 1.65;
-            margin-bottom: 16px;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 16px;
-        }
-
-        .project-tech span {
-            font-size: 11px;
-            font-weight: 500;
-            color: var(--gray-500);
-            padding: 4px 10px;
-            background: var(--gray-100);
-            border-radius: 4px;
-        }
-
-        .project-links {
-            display: flex;
-            gap: 16px;
-        }
-
-        .project-link {
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--gray-700);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: color 0.15s ease;
-        }
-
-        .project-link:hover {
-            color: var(--primary);
-        }
-
-        .project-link svg {
-            width: 14px;
-            height: 14px;
-        }
-
-        /* Publications */
-        .publications-section {
-            background: var(--gray-50);
-            border-top: 1px solid var(--gray-100);
-            border-bottom: 1px solid var(--gray-100);
-        }
-
-        .publications-list {
-            display: flex;
-            flex-direction: column;
-        }
-
+        /* --- Unique Publication Style --- */
         .publication-item {
-            display: grid;
-            grid-template-columns: 60px 1fr auto;
-            gap: 24px;
-            align-items: start;
-            padding: 24px 0;
-            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            gap: 40px;
+            padding: 32px 0;
+            border-bottom: 1px solid var(--gray-light);
+            transition: var(--transition);
         }
 
-        .publication-item:last-child {
-            border-bottom: none;
+        .pub-year {
+            font-weight: 700;
+            color: var(--living-green);
+            font-size: 0.9rem;
         }
 
-        .publication-year {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--primary);
-            font-variant-numeric: tabular-nums;
-        }
-
-        .publication-info h4 {
-            font-size: 15px;
-            font-weight: 600;
-            color: var(--gray-900);
+        .pub-content h4 {
+            font-size: 1.1rem;
             margin-bottom: 4px;
-            line-height: 1.5;
         }
 
-        .publication-info p {
-            font-size: 13px;
-            color: var(--gray-500);
-        }
-
-        .publication-info .authors {
-            margin-bottom: 2px;
-        }
-
-        .publication-info .venue {
+        .pub-venue {
+            font-size: 0.85rem;
+            color: var(--gray-text);
             font-style: italic;
         }
 
-        .publication-link {
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--gray-500);
-            text-decoration: none;
-            padding: 6px 12px;
-            border: 1px solid var(--gray-200);
-            border-radius: 6px;
-            transition: all 0.15s ease;
-            white-space: nowrap;
-        }
-
-        .publication-link:hover {
-            color: var(--primary);
-            border-color: var(--primary);
-        }
-
-        /* Education */
-        .timeline {
-            position: relative;
-            padding-left: 28px;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 4px;
-            top: 8px;
-            bottom: 8px;
-            width: 1px;
-            background: var(--gray-200);
-        }
-
-        .timeline-item {
-            position: relative;
-            padding-bottom: 32px;
-        }
-
-        .timeline-item:last-child {
-            padding-bottom: 0;
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -28px;
-            top: 8px;
-            width: 9px;
-            height: 9px;
-            background: var(--white);
-            border: 2px solid var(--primary);
-            border-radius: 50%;
-        }
-
-        .timeline-date {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 4px;
-        }
-
-        .timeline-item h4 {
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--gray-900);
-            margin-bottom: 2px;
-        }
-
-        .timeline-item h5 {
-            font-size: 14px;
-            font-weight: 400;
-            color: var(--gray-600);
-            margin-bottom: 8px;
-        }
-
-        .timeline-item p {
-            font-size: 14px;
-            color: var(--gray-500);
-            line-height: 1.65;
-        }
-
-        /* Contact */
-        .contact-section {
-            background: var(--gray-50);
-            border-top: 1px solid var(--gray-100);
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 64px;
-        }
-
-        .contact-info h3 {
-            font-size: 24px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            color: var(--gray-900);
-            margin-bottom: 12px;
-        }
-
-        .contact-info > p {
-            font-size: 15px;
-            color: var(--gray-500);
-            line-height: 1.7;
-            margin-bottom: 32px;
-        }
-
-        .contact-links {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .contact-link {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 16px;
-            background: var(--white);
-            border: 1px solid var(--gray-200);
-            border-radius: 10px;
-            text-decoration: none;
-            transition: all 0.15s ease;
-        }
-
-        .contact-link:hover {
-            border-color: var(--primary);
-        }
-
-        .contact-link-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--green-50);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .contact-link-icon svg {
-            width: 18px;
-            height: 18px;
-            color: var(--primary);
-        }
-
-        .contact-link-text h4 {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--gray-900);
-            margin-bottom: 2px;
-        }
-
-        .contact-link-text span {
-            font-size: 13px;
-            color: var(--gray-500);
-        }
-
-        .contact-form {
-            background: var(--white);
-            border: 1px solid var(--gray-200);
-            border-radius: 12px;
-            padding: 32px;
-        }
-
-        .form-row {
-            margin-bottom: 20px;
-        }
-
-        .form-row:last-of-type {
-            margin-bottom: 24px;
-        }
-
-        .form-row label {
-            display: block;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--gray-700);
-            margin-bottom: 6px;
-        }
-
-        .form-row input,
-        .form-row textarea {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 14px;
-            font-family: inherit;
-            color: var(--gray-800);
-            background: var(--gray-50);
-            border: 1px solid var(--gray-200);
-            border-radius: 8px;
-            transition: all 0.15s ease;
-        }
-
-        .form-row input:focus,
-        .form-row textarea:focus {
-            outline: none;
-            background: var(--white);
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px var(--green-50);
-        }
-
-        .form-row input::placeholder,
-        .form-row textarea::placeholder {
-            color: var(--gray-400);
-        }
-
-        .form-row textarea {
-            min-height: 120px;
-            resize: vertical;
-        }
-
-        .form-submit {
-            width: 100%;
-            padding: 14px 20px;
-            font-size: 14px;
-            font-weight: 600;
-            font-family: inherit;
-            color: var(--white);
-            background: var(--primary);
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background 0.15s ease;
-        }
-
-        .form-submit:hover {
-            background: var(--primary-hover);
-        }
-
-        /* Footer */
-        footer {
-            padding: 32px 0;
-            border-top: 1px solid var(--gray-200);
-        }
-
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .footer-logo {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--gray-900);
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 24px;
-        }
-
-        .footer-links a {
-            font-size: 13px;
-            color: var(--gray-500);
-            text-decoration: none;
-            transition: color 0.15s ease;
-        }
-
-        .footer-links a:hover {
-            color: var(--gray-900);
-        }
-
-        .footer-copy {
-            font-size: 13px;
-            color: var(--gray-400);
-        }
-
-        /* Responsive */
-        @media (max-width: 900px) {
-            .nav-menu {
-                display: none;
-            }
-
-            .menu-toggle {
-                display: block;
-            }
-
-            .hero h1 {
-                font-size: 36px;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 32px;
-            }
-
-            .about-image {
-                max-width: 200px;
-            }
-
-            .about-stats {
-                gap: 32px;
-            }
-
-            .research-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .skills-grid {
-                grid-template-columns: 1fr;
-                gap: 32px;
-            }
-
-            .project-card {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .publication-item {
-                grid-template-columns: 50px 1fr;
-                gap: 16px;
-            }
-
-            .publication-link {
-                display: none;
-            }
-
-            .contact-grid {
-                grid-template-columns: 1fr;
-                gap: 32px;
-            }
-
-            .footer-content {
-                flex-direction: column;
-                gap: 16px;
-                text-align: center;
-            }
-        }
-
-        @media (max-width: 600px) {
-            section {
-                padding: 60px 0;
-            }
-
-            .hero {
-                padding: 120px 0 60px;
-            }
-
-            .hero h1 {
-                font-size: 28px;
-            }
-
-            .hero-description {
-                font-size: 16px;
-            }
-
-            .hero-actions {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .about-stats {
-                flex-direction: column;
-                gap: 20px;
-            }
-
-            .stat h4 {
-                font-size: 28px;
-            }
-
-            .section-title {
-                font-size: 24px;
-            }
-
-            .project-thumbnail {
-                height: 160px;
-            }
-
-            .contact-form {
-                padding: 24px;
-            }
-        }
-
-        /* Mobile Menu */
-        .mobile-nav {
-            display: none;
-            position: fixed;
-            top: 64px;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: var(--white);
-            z-index: 99;
-            padding: 24px;
-        }
-
-        .mobile-nav.active {
-            display: block;
-        }
-
-        .mobile-nav a {
-            display: block;
-            font-size: 16px;
-            font-weight: 500;
-            color: var(--gray-700);
-            padding: 16px 0;
-            border-bottom: 1px solid var(--gray-100);
-            text-decoration: none;
-        }
-
-        .mobile-nav a:hover {
-            color: var(--primary);
+        /* Responsive UI */
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .hero { padding-top: 140px; }
+            .publication-item { flex-direction: column; gap: 8px; }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
+
     <header>
         <div class="container">
             <div class="header-inner">
-                <a href="#" class="logo">Miral Amendra</a>
-                <nav>
-                    <ul class="nav-menu">
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#research">Research</a></li>
-                        <li><a href="#projects">Projects</a></li>
-                        <li><a href="#publications">Publications</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </nav>
-                <a href="#" class="nav-cta">Resume</a>
-                <button class="menu-toggle" aria-label="Menu">
-                    <span></span>
-                    <span></span>
-                </button>
+                <a href="#" class="logo">MIRAL AMENDRA</a>
+                <ul class="nav-menu">
+                    <li><a href="#research">Research</a></li>
+                    <li><a href="#projects">Work</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
             </div>
         </div>
     </header>
 
-    <!-- Mobile Navigation -->
-    <div class="mobile-nav">
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#projects">Projects</a>
-        <a href="#publications">Publications</a>
-        <a href="#contact">Contact</a>
-    </div>
-
-    <!-- Hero Section -->
     <section class="hero">
         <div class="container">
-            <div class="hero-content">
-                <p class="hero-label">Open to Research Opportunities</p>
-                <h1>Researching the intersection of biology and urban systems</h1>
-                <p class="hero-description">
-                    I'm Miral Amendra, a final-year undergraduate in Urban Informatics & Planning. 
-                    I work on computational approaches to understand cities—bridging life sciences 
-                    with urban analytics to build more sustainable environments.
-                </p>
-                <div class="hero-actions">
-                    <a href="#projects" class="btn btn-primary">
-                        View Projects
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                    </a>
-                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
-                </div>
+            <h1>Simulating <span>Urban Growth</span> via Mycelial Logic.</h1>
+            <p class="hero-description">
+                Urban Informatics Researcher at the University of Moratuwa. I apply bio-inspired algorithms to solve complex spatial challenges in Sri Lanka's urban fabric.
+            </p>
+            <div class="hero-actions">
+                <a href="#research" class="btn btn-primary">Explore Research</a>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about-section">
+    <section id="research" style="padding: 100px 0;">
         <div class="container">
-            <div class="section-header">
-                <p class="section-label">About</p>
-                <h2 class="section-title">Background</h2>
-            </div>
-            <div class="about-grid">
-                <div class="about-image">
-                    <!-- Add your image: <img src="your-photo.jpg" alt="Miral Amendra"> -->
-                </div>
-                <div class="about-content">
-                    <h3>From Biological Systems to Urban Ecosystems</h3>
-                    <p>
-                        My research journey began with a fascination for how living systems organize, 
-                        adapt, and evolve. This perspective now informs my work in urban informatics, 
-                        where I apply computational methods to understand cities as complex adaptive systems.
-                    </p>
-                    <p>
-                        I focus on data-driven approaches to urban challenges—analyzing mobility patterns, 
-                        modeling spatial dynamics, and developing tools that support evidence-based planning. 
-                        My work sits at the intersection of computational biology, GIS, and urban science.
-                    </p>
-                    <p>
-                        Currently, I'm working on machine learning applications for urban sustainability 
-                        and exploring how network analysis techniques from biology can reveal insights 
-                        about city infrastructure and human behavior.
-                    </p>
-                    <div class="about-stats">
-                        <div class="stat">
-                            <h4>3+</h4>
-                            <p>Research Projects</p>
-                        </div>
-                        <div class="stat">
-                            <h4>5</h4>
-                            <p>Publications</p>
-                        </div>
-                        <div class="stat">
-                            <h4>2+</h4>
-                            <p>Years in Research</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Research Section -->
-    <section id="research">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-label">Research</p>
-                <h2 class="section-title">Areas of Interest</h2>
-            </div>
+            <h2 class="section-title">Core Research</h2>
             <div class="research-grid">
                 <div class="research-card">
-                    <div class="research-icon">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
-                    </div>
-                    <h4>Computational Biology</h4>
-                    <p>
-                        Applying computational methods to biological data—from genomic analysis 
-                        to systems modeling and network biology approaches.
-                    </p>
+                    <h4>Physarum Polycephalum</h4>
+                    <p>Using slime mold transport network models to optimize Sri Lanka's road connectivity and urban sprawl.</p>
                 </div>
                 <div class="research-card">
-                    <div class="research-icon">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-                    </div>
+                    <h4>Spatial Data Science</h4>
+                    <p>Leveraging Python and GIS to translate biological efficiency into evidence-based urban planning.</p>
+                </div>
+                <div class="research-card">
                     <h4>Urban Informatics</h4>
-                    <p>
-                        Data-driven urban analysis using GIS, spatial statistics, and machine 
-                        learning to understand city dynamics and human mobility.
-                    </p>
-                </div>
-                <div class="research-card">
-                    <div class="research-icon">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    </div>
-                    <h4>Sustainable Cities</h4>
-                    <p>
-                        Research on environmental sustainability, green infrastructure planning, 
-                        and climate-resilient urban development strategies.
-                    </p>
+                    <p>Analyzing the metabolism of cities through the lens of complex adaptive systems.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Skills Section -->
-    <section class="skills-section">
+    <section id="publications" style="padding-bottom: 100px;">
         <div class="container">
-            <div class="section-header">
-                <p class="section-label">Skills</p>
-                <h2 class="section-title">Technical Toolkit</h2>
+            <h2 class="section-title">Selected Publications</h2>
+            
+            <div class="publication-item">
+                <div class="pub-year">2026</div>
+                <div class="pub-content">
+                    <h4>Bio-Inspired Urban Growth Simulation: A Sri Lankan Case Study</h4>
+                    <p class="pub-venue">Journal of Urban Analytics & Informatics (Forthcoming)</p>
+                </div>
             </div>
-            <div class="skills-grid">
-                <div class="skill-group">
-                    <h4>Programming</h4>
-                    <div class="skill-list">
-                        <span class="skill-item">Python</span>
-                        <span class="skill-item">R</span>
-                        <span class="skill-item">JavaScript</span>
-                        <span class="skill-item">SQL</span>
-                        <span class="skill-item">Julia</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <h4>Data Science</h4>
-                    <div class="skill-list">
-                        <span class="skill-item">Pandas</span>
-                        <span class="skill-item">NumPy</span>
-                        <span class="skill-item">Scikit-learn</span>
-                        <span class="skill-item">TensorFlow</span>
-                        <span class="skill-item">PyTorch</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <h4>Geospatial</h4>
-                    <div class="skill-list">
-                        <span class="skill-item">QGIS</span>
-                        <span class="skill-item">ArcGIS</span>
-                        <span class="skill-item">GeoPandas</span>
-                        <span class="skill-item">PostGIS</span>
-                        <span class="skill-item">Leaflet</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <h4>Visualization</h4>
-                    <div class="skill-list">
-                        <span class="skill-item">Matplotlib</span>
-                        <span class="skill-item">Plotly</span>
-                        <span class="skill-item">D3.js</span>
-                        <span class="skill-item">Kepler.gl</span>
-                        <span class="skill-item">Tableau</span>
-                    </div>
+
+            <div class="publication-item">
+                <div class="pub-year">2025</div>
+                <div class="pub-content">
+                    <h4>Mycelial Networks as Templates for Sustainable Infrastructure</h4>
+                    <p class="pub-venue">International Conference on Smart Cities</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects">
+    <footer style="padding: 60px 0; border-top: 1px solid var(--gray-light); text-align: center;">
         <div class="container">
-            <div class="section-header">
-                <p class="section-label">Projects</p>
-                <h2 class="section-title">Selected Work</h2>
-            </div>
-            <div class="projects-list">
-                <article class="project-card">
-                    <div class="project-thumbnail">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
-                    </div>
-                    <div class="project-content">
-                        <span class="project-label">Urban Analytics</span>
-                        <h4>Urban Mobility Pattern Analysis</h4>
-                        <p>
-                            Analyzing GPS trajectory data to understand human movement patterns 
-                            in metropolitan areas. Applied clustering and prediction models to 
-                            inform public transit optimization strategies.
-                        </p>
-                        <div class="project-tech">
-                            <span>Python</span>
-                            <span>TensorFlow</span>
-                            <span>QGIS</span>
-                            <span>PostgreSQL</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link">
-                                View Details
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                            </a>
-                            <a href="#" class="project-link">
-                                GitHub
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-                <article class="project-card">
-                    <div class="project-thumbnail">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
-                    </div>
-                    <div class="project-content">
-                        <span class="project-label">Computational Biology</span>
-                        <h4>Gene Expression Analysis Pipeline</h4>
-                        <p>
-                            Built an automated workflow for RNA-seq data processing, including 
-                            quality control, normalization, differential expression analysis, 
-                            and interactive visualization dashboards.
-                        </p>
-                        <div class="project-tech">
-                            <span>R</span>
-                            <span>Bioconductor</span>
-                            <span>Shiny</span>
-                            <span>Docker</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link">
-                                View Details
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                            </a>
-                            <a href="#" class="project-link">
-                                Paper
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-                <article class="project-card">
-                    <div class="project-thumbnail">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    </div>
-                    <div class="project-content">
-                        <span class="project-label">Sustainability</span>
-                        <h4>Green Space Accessibility Index</h4>
-                        <p>
-                            Developed an interactive mapping tool to assess equitable access to 
-                            urban green spaces across neighborhoods, integrating demographic data 
-                            with spatial analysis.
-                        </p>
-                        <div class="project-tech">
-                            <span>JavaScript</span>
-                            <span>Mapbox</span>
-                            <span>D3.js</span>
-                            <span>Node.js</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link">
-                                Live Demo
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                            </a>
-                            <a href="#" class="project-link">
-                                GitHub
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- Publications Section -->
-    <section id="publications" class="publications-section">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-label">Publications</p>
-                <h2 class="section-title">Research Output</h2>
-            </div>
-            <div class="publications-list">
-                <article class="publication-item">
-                    <span class="publication-year">2024</span>
-                    <div class="publication-info">
-                        <h4>Machine Learning Approaches for Urban Heat Island Prediction in Tropical Cities</h4>
-                        <p class="authors"><strong>M. Amendra</strong>, A. Author, B. Author</p>
-                        <p class="venue">Journal of Urban Informatics (Under Review)</p>
-                    </div>
-                    <a href="#" class="publication-link">PDF</a>
-                </article>
-                <article class="publication-item">
-                    <span class="publication-year">2024</span>
-                    <div class="publication-info">
-                        <h4>Integrating Biological Network Analysis with Urban Systems Modeling</h4>
-                        <p class="authors"><strong>M. Amendra</strong>, Advisor Name</p>
-                        <p class="venue">Proceedings of the International Conference on Computational Urban Science</p>
-                    </div>
-                    <a href="#" class="publication-link">PDF</a>
-                </article>
-                <article class="publication-item">
-                    <span class="publication-year">2023</span>
-                    <div class="publication-info">
-                        <h4>Spatial Analysis of Public Health Indicators Using Open Urban Data</h4>
-                        <p class="authors"><strong>M. Amendra</strong>, C. Collaborator, et al.</p>
-                        <p class="venue">International Journal of GeoInformatics</p>
-                    </div>
-                    <a href="#" class="publication-link">PDF</a>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- Education Section -->
-    <section>
-        <div class="container">
-            <div class="section-header">
-                <p class="section-label">Education</p>
-                <h2 class="section-title">Academic Background</h2>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <span class="timeline-date">2021 — Present</span>
-                    <h4>B.Tech Urban Informatics & Planning</h4>
-                    <h5>University Name, City</h5>
-                    <p>Focus on computational urban analysis, spatial data science, and sustainable city planning.</p>
-                </div>
-                <div class="timeline-item">
-                    <span class="timeline-date">2023 — Present</span>
-                    <h4>Research Assistant</h4>
-                    <h5>Urban Computing Lab</h5>
-                    <p>Working on machine learning applications for smart city initiatives and urban mobility research.</p>
-                </div>
-                <div class="timeline-item">
-                    <span class="timeline-date">Summer 2023</span>
-                    <h4>Research Intern</h4>
-                    <h5>Computational Biology Institute</h5>
-                    <p>Developed bioinformatics pipelines for large-scale genomic data analysis.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-label">Contact</p>
-                <h2 class="section-title">Get in Touch</h2>
-            </div>
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <h3>Let's Connect</h3>
-                    <p>
-                        I'm open to research collaborations, graduate opportunities, and 
-                        conversations about computational approaches to urban challenges. 
-                        Feel free to reach out.
-                    </p>
-                    <div class="contact-links">
-                        <a href="mailto:miral.amendra@email.com" class="contact-link">
-                            <div class="contact-link-icon">
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                            </div>
-                            <div class="contact-link-text">
-                                <h4>Email</h4>
-                                <span>miral.amendra@email.com</span>
-                            </div>
-                        </a>
-                        <a href="https://linkedin.com/in/miralamendra" class="contact-link" target="_blank">
-                            <div class="contact-link-icon">
-                                <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                            </div>
-                            <div class="contact-link-text">
-                                <h4>LinkedIn</h4>
-                                <span>in/miralamendra</span>
-                            </div>
-                        </a>
-                        <a href="https://github.com/miralamendra" class="contact-link" target="_blank">
-                            <div class="contact-link-icon">
-                                <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                            </div>
-                            <div class="contact-link-text">
-                                <h4>GitHub</h4>
-                                <span>miralamendra</span>
-                            </div>
-                        </a>
-                        <a href="https://scholar.google.com" class="contact-link" target="_blank">
-                            <div class="contact-link-icon">
-                                <svg fill="currentColor" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
-                            </div>
-                            <div class="contact-link-text">
-                                <h4>Google Scholar</h4>
-                                <span>View Profile</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-                <form class="contact-form">
-                    <div class="form-row">
-                        <label for="name">Name</label>
-                        <input type="text" id="name" placeholder="Your name" required>
-                    </div>
-                    <div class="form-row">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" placeholder="you@example.com" required>
-                    </div>
-                    <div class="form-row">
-                        <label for="subject">Subject</label>
-                        <input type="text" id="subject" placeholder="Research collaboration">
-                    </div>
-                    <div class="form-row">
-                        <label for="message">Message</label>
-                        <textarea id="message" placeholder="Your message..."></textarea>
-                    </div>
-                    <button type="submit" class="form-submit">Send Message</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <span class="footer-logo">Miral Amendra</span>
-                <div class="footer-links">
-                    <a href="https://twitter.com" target="_blank">Twitter</a>
-                    <a href="https://linkedin.com" target="_blank">LinkedIn</a>
-                    <a href="https://github.com" target="_blank">GitHub</a>
-                    <a href="https://scholar.google.com" target="_blank">Scholar</a>
-                </div>
-                <span class="footer-copy">© 2024</span>
-            </div>
+            <p style="font-size: 0.8rem; color: var(--gray-text);">© 2026 Miral Amendra. Built for the future of cities.</p>
         </div>
     </footer>
 
-    <script>
-        // Header scroll effect
-        const header = document.querySelector('header');
-        window.addEventListener('scroll', () => {
-            header.classList.toggle('scrolled', window.scrollY > 10);
-        });
-
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    const offset = 80;
-                    const top = target.getBoundingClientRect().top + window.scrollY - offset;
-                    window.scrollTo({ top, behavior: 'smooth' });
-                }
-                // Close mobile menu
-                document.querySelector('.mobile-nav').classList.remove('active');
-            });
-        });
-
-        // Mobile menu
-        const menuToggle = document.querySelector('.menu-toggle');
-        const mobileNav = document.querySelector('.mobile-nav');
-
-        menuToggle.addEventListener('click', () => {
-            mobileNav.classList.toggle('active');
-        });
-
-        // Form handling
-        document.querySelector('.contact-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const btn = this.querySelector('.form-submit');
-            const originalText = btn.textContent;
-            
-            btn.textContent = 'Sending...';
-            btn.disabled = true;
-            
-            setTimeout(() => {
-                btn.textContent = 'Sent!';
-                this.reset();
-                
-                setTimeout(() => {
-                    btn.textContent = originalText;
-                    btn.disabled = false;
-                }, 2000);
-            }, 1000);
-        });
-    </script>
 </body>
 </html>
