@@ -1,0 +1,151 @@
+---
+// Design 2 · Sidebar split. Who you are stays fixed on the left; the work scrolls on the right.
+import '@fontsource-variable/manrope';
+import Base from '../layouts/Base.astro';
+import { name, role, place, email, linkedin, intro, now, work, paper, record, tools } from '../data/cv';
+---
+<Base theme="#eef3ef">
+  <div class="s">
+    <aside class="side">
+      <div>
+        <p class="hi" data-fade>Hello, I'm</p>
+        <h1 data-fade>{name}</h1>
+        <p class="role" data-fade>{role}</p>
+        <p class="intro" data-fade>{intro}</p>
+        <nav class="toc" aria-label="Sections" data-fade>
+          <a href="#work"><i></i>Work</a>
+          <a href="#paper"><i></i>Publication</a>
+          <a href="#cv"><i></i>Experience</a>
+          <a href="#contact"><i></i>Contact</a>
+        </nav>
+      </div>
+      <div class="side-foot" data-fade>
+        <p class="now"><span></span>{now}</p>
+        <p class="links"><a href={`mailto:${email}`}>Email</a><a href={linkedin} rel="noopener">LinkedIn</a><span>{place}</span></p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section id="work" class="sec">
+        <h2 class="label" data-fade>Work</h2>
+        <div class="projects">
+          {work.map((w) => (
+            <article class="p" style={`--tone:${w.tone};--deep:${w.deep}`} data-fade>
+              <div class="swatch" aria-hidden="true"></div>
+              <div>
+                <p class="meta">{w.kind}{w.year && <span>{w.year}</span>}</p>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+                <ul class="tags">{w.tags.map((t) => <li>{t}</li>)}</ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="paper" class="sec">
+        <h2 class="label" data-fade>Publication</h2>
+        <article class="paper" data-fade>
+          <p class="meta">{paper.venue}<span>{paper.date}</span></p>
+          <h3>{paper.title}</h3>
+          <p>{paper.authors}</p>
+        </article>
+      </section>
+
+      <section id="cv" class="sec">
+        <h2 class="label" data-fade>Experience</h2>
+        <ol class="time">
+          {record.map((r) => (
+            <li data-fade><span class="when">{r.when}</span><div><h3>{r.role}</h3><p>{r.where}</p></div></li>
+          ))}
+        </ol>
+        <dl class="tools" data-fade>
+          {tools.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+      </section>
+
+      <section id="contact" class="sec last">
+        <h2 class="label" data-fade>Contact</h2>
+        <p class="big" data-fade>Open to research, collaboration and work in planning and GIS.</p>
+        <a class="btn" href={`mailto:${email}`} data-fade>{email} <span aria-hidden="true">→</span></a>
+      </section>
+    </main>
+  </div>
+</Base>
+
+<style is:global>
+  .s {
+    --bg: #f7f8f5; --ink: #1d2a26; --ink-2: #5e6b66; --hair: #e3e8e3; --accent: #2f6a5a;
+    font-family: 'Manrope Variable', system-ui, sans-serif;
+    font-size: 1rem; line-height: 1.7; color: var(--ink); background: var(--bg);
+    display: grid; grid-template-columns: minmax(20rem, 38%) 1fr;
+  }
+  .s .side {
+    position: sticky; top: 0; height: 100vh;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: clamp(3rem, 9vh, 6rem) clamp(2rem, 4vw, 4rem) 2.5rem;
+    background:
+      radial-gradient(30rem 22rem at 0% 0%, #d4e7dc, transparent 70%),
+      radial-gradient(26rem 20rem at 100% 100%, #e5e8f2, transparent 70%),
+      #ecf2ee;
+  }
+  .s .hi { color: var(--ink-2); font-size: .95rem; }
+  .s h1 { font-size: clamp(2.4rem, 4vw, 3.4rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; margin: .4rem 0 .75rem; }
+  .s .role { font-weight: 600; color: var(--accent); }
+  .s .intro { margin-top: 1rem; max-width: 22rem; color: var(--ink-2); font-size: 1.05rem; }
+  .s .toc { margin-top: 3rem; display: grid; gap: .35rem; font-size: .95rem; font-weight: 600; }
+  .s .toc a { display: flex; align-items: center; gap: .9rem; color: var(--ink-2); padding: .3rem 0; transition: color .3s; }
+  .s .toc i { display: block; width: 2rem; height: 1px; background: currentColor; opacity: .5; transition: width .4s, opacity .4s; }
+  .s .toc a:hover, .s .toc a.on { color: var(--ink); }
+  .s .toc a:hover i, .s .toc a.on i { width: 4rem; opacity: 1; }
+  .s .now { display: flex; gap: .6rem; align-items: center; font-size: .9rem; color: var(--ink-2); }
+  .s .now span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+  .s .links { display: flex; gap: 1.25rem; margin-top: .75rem; font-size: .9rem; font-weight: 600; }
+  .s .links span { color: var(--ink-2); font-weight: 400; margin-left: auto; }
+  .s .links a:hover { color: var(--accent); }
+
+  .s .main { padding: clamp(3rem, 9vh, 6rem) clamp(1.5rem, 5vw, 5rem) 3rem; max-width: 50rem; }
+  .s .sec { padding-bottom: 5rem; scroll-margin-top: 3rem; }
+  .s .label { font-size: .85rem; font-weight: 700; color: var(--accent); margin-bottom: 1.5rem; }
+  .s .projects { display: grid; gap: .75rem; }
+  .s .p { display: grid; grid-template-columns: 3.25rem 1fr; gap: 1.25rem; padding: 1.4rem; border-radius: 14px; transition: background .4s, box-shadow .4s; }
+  .s .p:hover { background: #fff; box-shadow: 0 0 0 1px var(--hair), 0 16px 40px -28px rgb(29 42 38 / .35); }
+  .s .swatch { width: 3.25rem; height: 3.25rem; border-radius: 12px; background: linear-gradient(140deg, var(--tone), color-mix(in oklab, var(--tone) 60%, var(--deep))); }
+  .s .meta { display: flex; gap: 1rem; justify-content: space-between; font-size: .85rem; color: var(--ink-2); }
+  .s .p h3, .s .paper h3 { font-size: 1.15rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.35; margin: .2rem 0 .4rem; }
+  .s .p p:not(.meta) { color: var(--ink-2); }
+  .s .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
+  .s .tags li { font-size: .75rem; font-weight: 600; padding: .2rem .65rem; border-radius: 999px; background: color-mix(in oklab, var(--tone) 70%, #fff); color: var(--deep); }
+  .s .paper { padding: 1.6rem; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--hair); }
+  .s .paper p:last-child { color: var(--ink-2); font-size: .9rem; }
+  .s .time li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--hair); }
+  .s .time li:first-child { padding-top: 0; }
+  .s .when { font-size: .85rem; color: var(--ink-2); padding-top: .15rem; }
+  .s .time h3 { font-size: 1rem; font-weight: 650; }
+  .s .time p { color: var(--ink-2); font-size: .95rem; }
+  .s .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 2rem; margin-top: 2.5rem; }
+  .s .tools dt { font-size: .8rem; font-weight: 700; color: var(--accent); }
+  .s .tools dd { color: var(--ink-2); font-size: .95rem; }
+  .s .big { font-size: clamp(1.4rem, 2.4vw, 1.85rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.35; max-width: 30rem; }
+  .s .btn { display: inline-flex; gap: .6rem; margin-top: 1.75rem; padding: .85rem 1.4rem; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; font-size: .95rem; }
+  .s .btn:hover { background: #24574a; }
+  .s .last { padding-bottom: 2rem; }
+
+  @media (max-width: 900px) {
+    .s { grid-template-columns: 1fr; }
+    .s .side { position: static; height: auto; gap: 2.5rem; }
+    .s .toc { display: none; }
+    .s .tools { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  // Mark the sidebar link for the section in view.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => {
+      if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.hash === `#${e.target.id}`));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('.main section').forEach((s) => io.observe(s));
+</script>

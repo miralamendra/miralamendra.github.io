@@ -1,0 +1,130 @@
+---
+/* Design 1 · Monument: everything on one centre axis. Projects play on a pinned stage, one at a time. */
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import Shell from '../../components/MeadowShell.astro';
+import { person, headline, projects, about, facts, experience, capabilities } from '../../data/meadow';
+---
+<Shell title="1 · Monument · Miral Seneviratne" bodyClass="d1">
+  <header class="bar" data-a>
+    <nav aria-label="Main" class="bar-l"><a href="#work">Work</a><a href="#about">About</a></nav>
+    <a class="brand" href="#main">{person.name}</a>
+    <nav aria-label="More" class="bar-r"><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" data-step="0">
+      <div class="hero-in">
+        <p class="kicker" data-a>{person.role} · {person.place}</p>
+        <h1 data-a><span class="l">{headline[0]}</span> <em class="l">{headline[1]}</em></h1>
+      </div>
+    </section>
+
+    <section class="stage" id="work" aria-label="Selected work">
+      <div class="frame">
+        <p class="count" aria-hidden="true"><span class="nums">{projects.map((p) => <span>{p.n}</span>)}</span><span class="of">/ 04</span></p>
+        {projects.map((p, i) => (
+          <article class="proj" data-step={i + 1} aria-labelledby={`p${i}`}>
+            <p class="kind">{p.kind} · {p.status}</p>
+            <h2 id={`p${i}`}>{p.title}</h2>
+            <p class="text">{p.text}</p>
+            <dl class="spec">{p.spec.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="ab">
+      <figure class="disc" data-a><img src="/img/miral.jpg" alt="Portrait of Miral Amendra Seneviratne" width="800" height="1000" loading="lazy" decoding="async"></figure>
+      <h2 id="ab" class="kicker" data-a>About</h2>
+      <p class="statement" data-a>{about}</p>
+      <dl class="facts">{facts.map(([k, v]) => <div data-a><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </section>
+
+    <section class="exp" id="experience" aria-labelledby="ex">
+      <h2 id="ex" class="kicker" data-a>Experience</h2>
+      <ol>{experience.map((e) => (
+        <li data-a><p class="when">{e.when}</p><h3>{e.role}</h3><p class="org">{e.org}</p><p class="text">{e.text}</p></li>
+      ))}</ol>
+    </section>
+
+    <section class="caps" aria-labelledby="sk">
+      <h2 id="sk" class="kicker" data-a>Capabilities</h2>
+      <dl>{capabilities.map(([k, v]) => <div data-a><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="ct">
+      <h2 id="ct" class="kicker" data-a>Contact</h2>
+      <p class="statement" data-a>Open to research collaboration and planning work.</p>
+      <a class="mail" href={`mailto:${person.email}`} data-a>{person.email}</a>
+      <p class="foot" data-a><a href={person.linkedin} rel="noopener">LinkedIn</a><span>© 2026 {person.full}</span></p>
+    </section>
+  </main>
+</Shell>
+
+<style is:global>
+  .d1{--ink:#eef2ff;--soft:rgba(226,234,255,.7);--faint:rgba(226,234,255,.55);--line:rgba(226,234,255,.2);
+      font-family:"Fraunces Variable",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:17px;line-height:1.6;color:var(--ink);
+      text-shadow:0 1px 24px rgba(2,6,20,.6)}
+  .d1 :is(h1,h2,h3,.statement,.mail,.brand){font-weight:300}
+  .d1 em{font-style:italic}
+  .d1 .kicker,.d1 dt,.d1 .kind,.d1 .when{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--faint);font-weight:400;font-variation-settings:"SOFT" 100}
+
+  .d1 .bar{position:fixed;inset:0 0 auto;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:clamp(18px,2.6vw,34px) clamp(20px,4vw,56px);font-size:15px}
+  .d1 .bar nav{display:flex;gap:clamp(18px,3vw,44px)}
+  .d1 .bar-r{justify-content:flex-end}
+  .d1 .bar a{transition:opacity .4s}.d1 .bar a:hover{opacity:.6}
+  .d1 .brand{font-size:22px;letter-spacing:-.01em;font-style:italic}
+
+  .d1 section{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px clamp(20px,5vw,64px)}
+  .d1 .hero h1{font-size:clamp(44px,7.4vw,140px);line-height:1;letter-spacing:-.035em;max-width:13ch;margin:28px auto 0;text-wrap:balance}
+  .d1 .hero h1 .l{display:block}
+
+  .d1 .stage{padding:0;display:block}
+  .d1 .frame{position:relative;height:100svh;overflow:hidden}
+  .d1 .count{position:absolute;left:50%;top:clamp(96px,16vh,150px);transform:translateX(-50%);display:flex;gap:.4em;align-items:baseline;font-size:15px;color:var(--faint);letter-spacing:.1em}
+  .d1 .nums{position:relative;display:inline-block;width:1.6em;height:1.3em;overflow:hidden;color:var(--ink)}
+  .d1 .nums span{position:absolute;left:0;top:0}
+  .d1 .proj{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 clamp(20px,6vw,96px)}
+  .d1 .proj h2{font-size:clamp(40px,6.4vw,120px);line-height:1;letter-spacing:-.035em;max-width:14ch;margin:22px auto 0;text-wrap:balance}
+  .d1 .proj .text{max-width:46ch;margin:28px auto 0;color:var(--soft);text-wrap:pretty}
+  .d1 .spec{display:flex;justify-content:center;flex-wrap:wrap;gap:12px clamp(24px,4vw,56px);margin-top:34px}
+  .d1 .spec dd{margin-top:6px;font-size:15px}
+
+  .d1 .disc{width:clamp(150px,18vw,230px);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:0 auto 40px;box-shadow:0 30px 80px -20px rgba(2,6,20,.8)}
+  .d1 .disc img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:brightness(.95)}
+  .d1 .statement{font-size:clamp(24px,2.7vw,44px);line-height:1.25;letter-spacing:-.015em;max-width:30ch;margin:26px auto 0;text-wrap:balance}
+  .d1 .facts{display:flex;justify-content:center;flex-wrap:wrap;gap:20px clamp(28px,5vw,72px);margin-top:48px;max-width:900px}
+  .d1 .facts>div{max-width:26ch}
+  .d1 .facts dd{margin-top:8px;font-size:15px;color:var(--soft)}
+
+  .d1 .exp ol{margin-top:40px;max-width:640px}
+  .d1 .exp li{padding:34px 0}
+  .d1 .exp li+li{border-top:1px solid var(--line)}
+  .d1 .exp h3{font-size:clamp(26px,2.6vw,40px);line-height:1.1;letter-spacing:-.02em;margin-top:12px}
+  .d1 .exp .org{margin-top:8px;font-size:15px;color:var(--ink)}
+  .d1 .exp .text{margin:10px auto 0;font-size:15px;color:var(--soft);max-width:48ch}
+
+  .d1 .caps dl{margin-top:40px;display:grid;gap:32px;max-width:760px}
+  .d1 .caps dd{margin-top:10px;font-size:clamp(22px,2.2vw,34px);line-height:1.25;letter-spacing:-.015em;font-weight:300}
+
+  .d1 .mail{display:inline-block;max-width:100%;overflow-wrap:anywhere;margin-top:34px;font-size:clamp(24px,5.4vw,96px);letter-spacing:-.035em;line-height:1;font-style:italic;
+            background:linear-gradient(currentColor,currentColor) 50% 100%/0 1px no-repeat;padding-bottom:.08em;transition:background-size .8s cubic-bezier(.19,1,.22,1)}
+  .d1 .mail:hover{background-size:100% 1px}
+  .d1 .foot{margin-top:72px;display:flex;gap:32px;justify-content:center;font-size:14px;color:var(--faint)}
+  .d1 .foot a{color:var(--ink)}
+
+  @media (max-width:760px){
+    .d1 .bar{grid-template-columns:1fr auto;row-gap:6px}
+    .d1 .bar .brand{grid-row:1;grid-column:1;justify-self:start}
+    .d1 .bar-l{display:none}
+    .d1 .bar-r{grid-column:2}
+  }
+  /* without motion the stage is a simple list */
+  html:not(.motion-ready) .d1 .frame{height:auto;overflow:visible}
+  html:not(.motion-ready) .d1 .proj{position:relative;min-height:100svh}
+  html:not(.motion-ready) .d1 .count{display:none}
+</style>
+<script>
+  import '../../scripts/designs/d1.js';
+</script>

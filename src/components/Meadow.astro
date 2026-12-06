@@ -1,0 +1,322 @@
+---
+/* The moonlit meadow page: grass field, content and motion. Pages pick fonts and a type variant. */
+interface Props { title?: string; description?: string; variant?: string }
+const {
+  title = 'Miral Seneviratne · Urban informatics and planning',
+  description = 'Miral Amendra Seneviratne studies how places change: urban growth models, land use change and human–elephant coexistence in Sri Lanka.',
+  variant,
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-variant={variant}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="theme-color" content="#0f1424">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style is:global>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto!important}
+  body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:hidden}
+  img,canvas,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ul,ol{list-style:none}
+  :focus-visible{outline:1.5px solid currentColor;outline-offset:6px}
+  .skip{position:absolute;left:-9999px;top:12px;z-index:100;padding:8px 12px;background:#fff;color:#000}
+  .skip:focus{left:12px}
+
+  :root{--ink:#eef2ff;--soft:rgba(226,234,255,.66);--faint:rgba(226,234,255,.58);--shade:rgba(2,6,20,.55);
+        --line:rgba(226,234,255,.22);--gx:clamp(20px,4vw,64px);--gut:clamp(16px,1.6vw,28px);
+        --serif:"Instrument Serif",Georgia,serif;--sans:"Geist Variable",system-ui,sans-serif;--ease:cubic-bezier(.19,1,.22,1)}
+  html{background:#0f1424;color:var(--ink);scroll-behavior:smooth;scrollbar-width:none}
+  html::-webkit-scrollbar{display:none}
+  body{font-family:var(--sans);font-size:16px;line-height:1.6;min-height:100%}
+  ::selection{background:rgba(226,234,255,.9);color:#0f1424}
+  #field{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:pan-y}
+  .fallback{position:fixed;inset:0;display:none;background:
+      radial-gradient(70% 55% at 72% 18%,rgba(150,170,220,.16),transparent 70%),
+      radial-gradient(90% 60% at 30% 70%,rgba(60,80,140,.22),transparent 70%),
+      repeating-linear-gradient(104deg,rgba(170,185,225,.035) 0 1px,transparent 1px 7px),
+      repeating-linear-gradient(98deg,rgba(10,14,30,.28) 0 2px,transparent 2px 11px),
+      linear-gradient(180deg,#1b2440 0%,#141b33 45%,#0c1122 100%)}
+  .no-gl .fallback{display:block}
+
+  /* ---------- grid ---------- */
+  .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
+
+  /* ---------- type ---------- */
+  .label,dt{font-family:var(--sans);font-size:11.5px;line-height:1.4;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:500}
+  dd{color:var(--ink);font-size:15px;line-height:1.5;margin-top:6px;text-wrap:pretty}
+  h1,h2,h3,.statement,.idx{font-family:var(--serif);font-weight:400}
+  .display{font-size:clamp(50px,7.7vw,150px);line-height:.93;letter-spacing:-.022em}
+  h2{font-size:clamp(42px,5.9vw,108px);line-height:.95;letter-spacing:-.02em;text-wrap:balance}
+  h3{font-size:clamp(24px,2.1vw,34px);line-height:1.08;letter-spacing:-.01em}
+  .statement{font-size:clamp(26px,2.7vw,46px);line-height:1.14;letter-spacing:-.012em;text-wrap:pretty}
+  em{font-style:italic}
+  .body{font-size:16.5px;line-height:1.62;color:var(--soft);max-width:44ch;text-wrap:pretty}
+  main,.top{text-shadow:0 1px 22px var(--shade)}
+  .rule{height:1px;background:var(--line);transform-origin:0 50%}
+
+  /* masked lines from SplitText: room for descenders and italic overhang */
+  .ln-mask{padding:0 .12em .1em 0;margin:0 -.12em -.1em 0}
+
+  /* ---------- header ---------- */
+  .top{position:fixed;inset:0 0 auto;z-index:10;padding:clamp(18px,2.4vw,34px) var(--gx) 0;pointer-events:none}
+  .top .g{align-items:baseline}
+  .top::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;pointer-events:none;
+     background:linear-gradient(180deg,rgba(10,14,30,.55),rgba(10,14,30,0))}
+  .top a{pointer-events:auto}
+  .brand{grid-column:1/5;font-family:var(--serif);font-size:23px;letter-spacing:-.01em;line-height:1}
+  .top nav{grid-column:7/13}
+  .top ul{display:flex;justify-content:flex-end;gap:clamp(18px,2.6vw,40px);font-size:14px;letter-spacing:.01em}
+  .u{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .7s var(--ease);padding-bottom:2px}
+  .u:hover,.u:focus-visible{background-size:100% 1px}
+
+  /* ---------- sections ---------- */
+  main{position:relative;z-index:1}
+  section{position:relative;padding:0 var(--gx)}
+  .hero,.work{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
+  .hero{padding-bottom:clamp(28px,4.5vh,56px)}
+  .hero .display{max-width:15ch}
+  .hero .rule{margin-top:clamp(28px,4.5vh,52px)}
+  .meta{margin-top:18px;row-gap:16px}
+  .meta>div{grid-column:span 3}
+  .meta>div:last-child{grid-column:10/13;text-align:right}
+
+  .work{padding-bottom:clamp(56px,10vh,120px)}
+  .work .g{align-items:start}
+  .idx{grid-column:1/3;font-size:clamp(28px,2.6vw,44px);line-height:1;font-style:italic;color:var(--soft);padding-top:.35em;font-variant-numeric:lining-nums}
+  .idx small{display:block;margin-top:14px;font-family:var(--sans);font-style:normal;font-size:11.5px;letter-spacing:.16em;color:var(--faint)}
+  .wb{grid-column:3/13}
+  .wb h2{max-width:13.5ch}
+  .wb .rule{margin:clamp(26px,3.6vh,40px) 0 22px}
+  .wrow{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));column-gap:var(--gut);row-gap:24px}
+  .wrow .body{grid-column:1/6}
+  .spec{grid-column:6/11;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gut)}
+
+  .sheet{padding-top:clamp(120px,22vh,240px);padding-bottom:clamp(40px,8vh,96px)}
+  .sheet>.g>.label{grid-column:1/4;padding-top:.6em}
+  .about-body{grid-column:4/9}
+  .facts{margin-top:clamp(36px,5vh,56px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px var(--gut);border-top:1px solid var(--line);padding-top:22px}
+  .facts>div:first-child{grid-column:1/3}
+  .portrait{grid-column:9/13;align-self:end;position:relative;overflow:hidden;border-radius:2px;aspect-ratio:4/5;
+            box-shadow:0 40px 90px -30px rgba(2,6,20,.8)}
+  .portrait picture{position:absolute;left:0;right:0;top:-7%;height:114%;display:block}
+  .portrait img{width:100%;height:100%;object-fit:cover;filter:brightness(.95)}
+
+  .list{grid-column:4/13;border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gut);padding:28px 0 30px;border-bottom:1px solid var(--line)}
+  .row .when{grid-column:1/3;font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums;padding-top:.5em;letter-spacing:.02em}
+  .row .role{grid-column:3/6}
+  .row .role p{margin-top:8px;font-size:14px;line-height:1.5;color:var(--soft)}
+  .row .what{grid-column:6/10;font-size:15px;line-height:1.6;color:var(--soft);padding-top:.35em;text-wrap:pretty}
+
+  .caps{grid-column:4/13;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gut)}
+  .caps>div{border-top:1px solid var(--line);padding:22px 0 40px}
+  .caps dd{font-family:var(--serif);font-size:clamp(22px,1.9vw,30px);line-height:1.22;letter-spacing:-.008em;margin-top:14px;max-width:22ch}
+
+  .contact{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(24px,4vh,40px)}
+  .contact .g{align-items:start}
+  .contact .label{grid-column:1/4;padding-top:1.2em}
+  .contact-body{grid-column:4/13}
+  .contact .statement{max-width:24ch;color:var(--soft)}
+  .mail{display:inline-block;margin-top:clamp(20px,3vh,36px);font-family:var(--serif);font-size:clamp(34px,5.6vw,100px);line-height:1;letter-spacing:-.02em}
+  .mail.u{background-size:0 2px;padding-bottom:.06em}
+  .mail.u:hover,.mail.u:focus-visible{background-size:100% 2px}
+  .foot{margin-top:clamp(64px,12vh,140px);padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+  .foot>*{grid-column:span 4}
+  .foot>:nth-child(2){text-align:center}
+  .foot>:last-child{text-align:right}
+
+  @media (max-width:860px){
+    .g{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .brand{grid-column:1/3}.top nav{grid-column:3/5}
+    .top ul{gap:16px;font-size:13px}.top li:nth-child(3){display:none}
+    .meta>div,.meta>div:last-child{grid-column:span 2;text-align:left}
+    .idx,.wb,.sheet>.g>.label,.about-body,.portrait,.list,.caps,.contact .label,.contact-body{grid-column:1/-1}
+    .idx{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding-top:0}.idx small{margin-top:0}
+    .wrow,.row{grid-template-columns:1fr}
+    .wrow .body,.spec,.row .when,.row .role,.row .what{grid-column:1/-1}
+    .spec{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .sheet>.g>.label,.contact .label{margin-bottom:22px;padding-top:0}
+    .portrait{margin-top:48px;max-width:420px}
+    .row .when{padding-top:0;margin-bottom:6px}.row .what{padding-top:10px}
+    .caps{grid-template-columns:1fr}
+    .foot>*{grid-column:1/-1;text-align:left!important}
+  }
+
+  /* motion: hide what GSAP will reveal, only once its script is confirmed */
+  .js-motion [data-split],.js-motion [data-fade],.js-motion .top{visibility:hidden}
+</style>
+<script is:inline>
+  // motion is opt-in: content stays visible if the motion script never runs
+  // ?nomotion previews the page as reduced-motion visitors see it
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]nomotion/.test(location.search)) {
+    document.documentElement.classList.add('js-motion');
+    setTimeout(() => { if (!document.documentElement.classList.contains('motion-ready')) document.documentElement.classList.remove('js-motion'); }, 3000);
+  }
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="fallback" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <div class="g">
+    <a class="brand" href="#main">Miral Seneviratne</a>
+    <nav aria-label="Main"><ul><li><a class="u" href="#work">Work</a></li><li><a class="u" href="#about">About</a></li><li><a class="u" href="#experience">Experience</a></li><li><a class="u" href="#contact">Contact</a></li></ul></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" data-step="0">
+    <div class="hero-inner">
+      <h1 class="display" data-split>I study how places change, <em>and build ways to see&nbsp;it.</em></h1>
+      <div class="rule"></div>
+      <dl class="meta g">
+        <div data-fade><dt>Discipline</dt><dd>Urban informatics and planning</dd></div>
+        <div data-fade><dt>Currently</dt><dd>Research Assistant, University of Moratuwa</dd></div>
+        <div data-fade><dt>Based in</dt><dd>Sri Lanka</dd></div>
+        <div data-fade><dt>Selected work</dt><dd>01 — 04</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="work" id="work" data-step="1" aria-labelledby="w1">
+    <div class="g">
+      <p class="idx" data-fade>01<small>Published</small></p>
+      <div class="wb">
+        <h2 id="w1" data-split>A bio-inspired model of regional growth</h2>
+        <div class="rule"></div>
+        <div class="wrow">
+          <p class="body" data-fade>An agent-based model built on the adaptive behaviour of <em>Physarum polycephalum</em>, comparing self-organised and regulated growth in the Western Province.</p>
+          <dl class="spec" data-fade>
+            <div><dt>Field</dt><dd>Agent-based modelling</dd></div>
+            <div><dt>Tools</dt><dd>Python</dd></div>
+            <div><dt>Outcome</dt><dd>IOCUS 2026, MDPI Sciforum</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" data-step="2" aria-labelledby="w2">
+    <div class="g">
+      <p class="idx" data-fade>02<small>Research</small></p>
+      <div class="wb">
+        <h2 id="w2" data-split>Land use change in Dambulla</h2>
+        <div class="rule"></div>
+        <div class="wrow">
+          <p class="body" data-fade>Multi-temporal satellite imagery used to map land use transformation, urban expansion and its environmental impact.</p>
+          <dl class="spec" data-fade>
+            <div><dt>Field</dt><dd>Remote sensing</dd></div>
+            <div><dt>Data</dt><dd>Sentinel, Landsat</dd></div>
+            <div><dt>Outcome</dt><dd>Land use change model</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" data-step="3" aria-labelledby="w3">
+    <div class="g">
+      <p class="idx" data-fade>03<small>Research</small></p>
+      <div class="wb">
+        <h2 id="w3" data-split>Human–elephant conflict in Sri&nbsp;Lanka</h2>
+        <div class="rule"></div>
+        <div class="wrow">
+          <p class="body" data-fade>The Land Use Conflict Identification Strategy applied to habitat fragmentation and conflict zones, informing conservation planning and mitigation.</p>
+          <dl class="spec" data-fade>
+            <div><dt>Field</dt><dd>Spatial assessment</dd></div>
+            <div><dt>Method</dt><dd>LUCIS, GIS</dd></div>
+            <div><dt>Outcome</dt><dd>Conservation planning inputs</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" data-step="4" aria-labelledby="w4">
+    <div class="g">
+      <p class="idx" data-fade>04<small>Current</small></p>
+      <div class="wb">
+        <h2 id="w4" data-split>Coexistence, learned through play</h2>
+        <div class="rule"></div>
+        <div class="wrow">
+          <p class="body" data-fade>An AI-integrated serious game grounded in behavioural ecology and spatial dynamics, evaluating decision-making and coexistence literacy across conflict-prone landscapes.</p>
+          <dl class="spec" data-fade>
+            <div><dt>Field</dt><dd>Serious games</dd></div>
+            <div><dt>Approach</dt><dd>AI, behavioural ecology</dd></div>
+            <div><dt>Status</dt><dd>In development</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="about" aria-labelledby="ab">
+    <div class="g">
+      <h2 class="label" id="ab" data-fade>About</h2>
+      <div class="about-body">
+        <p class="statement" data-split>I am an urban informatics and planning graduate of the University of Moratuwa and a Research Assistant with the Sustainable Coexistence Research &amp; Education Network. My work combines GIS, remote sensing, agent-based modelling and machine learning to study land use change and human–wildlife coexistence.</p>
+        <dl class="facts">
+          <div data-fade><dt>Education</dt><dd>BSc (Hons.) Urban Informatics and Planning, University of Moratuwa, 2026 · GPA 3.79</dd></div>
+          <div data-fade><dt>Membership</dt><dd>Institute of Town Planners Sri Lanka</dd></div>
+          <div data-fade><dt>Languages</dt><dd>Sinhala, English</dd></div>
+        </dl>
+      </div>
+      <figure class="portrait">
+        <picture><source srcset="/img/miral.webp" type="image/webp"><img src="/img/miral.jpg" alt="Portrait of Miral Amendra Seneviratne" width="800" height="1000" loading="lazy" decoding="async"></picture>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sheet" id="experience" aria-labelledby="ex">
+    <div class="g">
+      <h2 class="label" id="ex" data-fade>Experience</h2>
+      <ol class="list">
+        <li class="row" data-fade><span class="when">2026 — Present</span><div class="role"><h3>Research Assistant</h3><p>Sustainable Coexistence Research &amp; Education Network, University of Moratuwa</p></div><p class="what">An AI-integrated serious game for scenario-based decision-making and human–elephant coexistence literacy.</p></li>
+        <li class="row" data-fade><span class="when">2025</span><div class="role"><h3>GIS &amp; Spatial Planning Intern</h3><p>Mahaweli Authority of Sri Lanka</p></div><p class="what">Land-use assessments for the Thambuttegama and Weli Oya townships, cadastral documentation in SLD99, and drone and LiDAR surveys in Dambulla.</p></li>
+        <li class="row" data-fade><span class="when">2026 — Publication</span><div class="role"><h3>From Self-Organization to Regulation</h3><p>IOCUS 2026, MDPI Sciforum · with N.B.S. Madusanka and P.I. Singhapathirana</p></div><p class="what">A bio-inspired agent-based model for integrated urban planning and growth management in the Western Province.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sheet" id="skills" aria-labelledby="sk">
+    <div class="g">
+      <h2 class="label" id="sk" data-fade>Capabilities</h2>
+      <dl class="caps">
+        <div data-fade><dt>Geospatial analysis</dt><dd>ArcGIS Pro, QGIS, Google Earth Engine, spatial statistics</dd></div>
+        <div data-fade><dt>Modelling</dt><dd>Agent-based models, cellular automata, urban growth simulation</dd></div>
+        <div data-fade><dt>Remote sensing</dt><dd>Sentinel-2, Landsat, MODIS, LiDAR, DEM analysis</dd></div>
+        <div data-fade><dt>Data science</dt><dd>Python, GeoPandas, R, machine learning, SHAP</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="ct">
+    <div class="g">
+      <h2 class="label" id="ct" data-fade>Contact</h2>
+      <div class="contact-body">
+        <p class="statement" data-split>Open to research collaboration and planning work.</p>
+        <a class="mail u" href="mailto:miralamendra@gmail.com" data-fade>miralamendra@gmail.com</a>
+      </div>
+    </div>
+    <div class="foot g" data-fade>
+      <span>© 2026 Miral Amendra Seneviratne</span>
+      <span><a class="u" href="https://www.linkedin.com/in/miral-amendra" rel="noopener">LinkedIn</a></span>
+      <span>Sri Lanka</span>
+    </div>
+  </section>
+</main>
+<script>
+  import '../scripts/meadow.js';
+  import '../scripts/motion.js';
+</script>
+</body>
+</html>

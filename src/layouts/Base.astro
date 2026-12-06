@@ -1,0 +1,33 @@
+---
+import { name } from '../data/cv';
+interface Props { title?: string; theme?: string }
+const { title = `${name} · Urban planner & spatial analyst`, theme = '#f5f6f2' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content="Miral Seneviratne is an urban planner and spatial analyst in Sri Lanka, working on urban growth models, land-use change and human–elephant coexistence." />
+    <meta name="theme-color" content={theme} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/fade.ts';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; overflow-x: clip; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  h1, h2, h3, h4, p, ol, ul, dl, dd, figure, blockquote { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+</style>

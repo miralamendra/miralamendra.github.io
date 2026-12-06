@@ -1,0 +1,15 @@
+---
+/* Five hybrids of Monument, Reel and Cinema. Fraunces for display, Inter for text. */
+import MixPage from '../../components/MixPage.astro';
+const MIXES = {
+  1: { name: 'Monument reel',   bars: 'none',   hero: 'serif', reel: 'left',    rest: 'columns' },
+  2: { name: 'Feature film',    bars: 'always', hero: 'serif', reel: 'caption', rest: 'caption' },
+  3: { name: 'Inter reel',      bars: 'none',   hero: 'sans',  reel: 'left',    rest: 'columns' },
+  4: { name: 'Cinema reel',     bars: 'reel',   hero: 'serif', reel: 'caption', rest: 'caption' },
+  5: { name: 'Centre axis',     bars: 'reel',   hero: 'sans',  reel: 'center',  rest: 'centered' },
+};
+export function getStaticPaths() { return ['1', '2', '3', '4', '5'].map((n) => ({ params: { n } })); }
+const { n } = Astro.params;
+const m = MIXES[n];
+---
+<MixPage n={n} {...m} />

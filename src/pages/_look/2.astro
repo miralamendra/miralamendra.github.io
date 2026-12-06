@@ -1,0 +1,133 @@
+---
+/* Design 2 · Index: a fixed left column holds name and a live index; content scrolls on the right. */
+import '@fontsource-variable/nunito/wght.css';
+import '@fontsource-variable/nunito/wght-italic.css';
+import Shell from '../../components/MeadowShell.astro';
+import { person, headline, projects, about, facts, experience, capabilities } from '../../data/meadow';
+const index = [
+  ...projects.map((p, i) => ({ id: `w${i}`, n: p.n, label: p.kind })),
+  { id: 'about', n: '05', label: 'About' },
+  { id: 'experience', n: '06', label: 'Experience' },
+  { id: 'contact', n: '07', label: 'Contact' },
+];
+---
+<Shell title="2 · Index · Miral Seneviratne" bodyClass="d2">
+  <aside class="side" data-a>
+    <a class="brand" href="#main">{person.name}</a>
+    <p class="role">{person.role}<br>{person.place}</p>
+    <nav aria-label="Index">
+      <span class="ind" aria-hidden="true"></span>
+      <ol>{index.map((x) => <li><a href={`#${x.id}`} data-for={x.id}><span>{x.n}</span>{x.label}</a></li>)}</ol>
+    </nav>
+    <a class="side-mail" href={`mailto:${person.email}`}>{person.email}</a>
+  </aside>
+
+  <main id="main">
+    <section class="hero" data-step="0">
+      <h1 data-a>{headline[0]} <em>{headline[1]}</em></h1>
+      <p class="now" data-a>{person.now}</p>
+    </section>
+
+    {projects.map((p, i) => (
+      <section class="panel" id={`w${i}`} data-step={i + 1} aria-labelledby={`t${i}`}>
+        <p class="big" aria-hidden="true">{p.n}</p>
+        <p class="pill" data-a>{p.kind} · {p.status}</p>
+        <h2 id={`t${i}`} data-a>{p.title}</h2>
+        <p class="text" data-a>{p.text}</p>
+        <ul class="chips">{p.spec.map(([, v]) => <li data-a>{v}</li>)}</ul>
+      </section>
+    ))}
+
+    <section class="panel about" id="about" aria-labelledby="ab">
+      <h2 id="ab" class="pill" data-a>About</h2>
+      <div class="about-g">
+        <figure class="photo" data-a><img src="/img/miral.jpg" alt="Portrait of Miral Amendra Seneviratne" width="800" height="1000" loading="lazy" decoding="async"></figure>
+        <div>
+          <p class="statement" data-a>{about}</p>
+          <dl class="facts">{facts.map(([k, v]) => <div data-a><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="experience" aria-labelledby="ex">
+      <h2 id="ex" class="pill" data-a>Experience</h2>
+      <ol class="cards">{experience.map((e) => (
+        <li data-a><p class="when">{e.when}</p><h3>{e.role}</h3><p class="org">{e.org}</p><p class="text">{e.text}</p></li>
+      ))}</ol>
+      <h2 class="pill caps-h" data-a>Capabilities</h2>
+      <ul class="chips caps">{capabilities.flatMap(([, v]) => v.split(', ')).map((c) => <li data-a>{c}</li>)}</ul>
+    </section>
+
+    <section class="panel contact" id="contact" aria-labelledby="ct">
+      <h2 id="ct" class="pill" data-a>Contact</h2>
+      <p class="statement" data-a>Open to research collaboration and planning work.</p>
+      <a class="mail" href={`mailto:${person.email}`} data-a>{person.email}</a>
+      <p class="foot" data-a><a href={person.linkedin} rel="noopener">LinkedIn</a><span>© 2026 {person.full}</span></p>
+    </section>
+  </main>
+</Shell>
+
+<style is:global>
+  .d2{--ink:#eef2ff;--soft:rgba(226,234,255,.7);--faint:rgba(226,234,255,.5);--line:rgba(226,234,255,.18);--side:clamp(260px,27vw,400px);
+      font-family:"Nunito Variable",system-ui,sans-serif;font-size:16.5px;line-height:1.6;font-weight:500;color:var(--ink);text-shadow:0 1px 22px rgba(2,6,20,.55)}
+  .d2 em{font-style:italic;font-weight:300}
+
+  .d2 .side{position:fixed;z-index:10;left:0;top:0;bottom:0;width:var(--side);padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;
+            background:linear-gradient(90deg,rgba(8,11,24,.72),rgba(8,11,24,.35) 75%,rgba(8,11,24,0));border-right:1px solid var(--line)}
+  .d2 .brand{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .d2 .role{margin-top:12px;font-size:14px;color:var(--soft);line-height:1.5}
+  .d2 .side nav{position:relative;margin-top:auto;margin-bottom:auto;padding-left:18px}
+  .d2 .ind{position:absolute;left:0;top:0;width:3px;height:28px;border-radius:3px;background:var(--ink)}
+  .d2 .side li a{display:flex;gap:14px;align-items:baseline;padding:7px 0;font-size:15px;color:var(--faint);transition:color .4s,transform .5s cubic-bezier(.19,1,.22,1)}
+  .d2 .side li a span{font-size:11px;font-weight:800;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+  .d2 .side li a:hover{color:var(--ink)}
+  .d2 .side li a.on{color:var(--ink);transform:translateX(6px)}
+  .d2 .side-mail{font-size:14px;color:var(--soft)}
+  .d2 .side-mail:hover{color:var(--ink)}
+
+  .d2 main{margin-left:var(--side)}
+  .d2 section{min-height:100svh;padding:clamp(80px,12vh,140px) clamp(24px,6vw,110px);display:flex;flex-direction:column;justify-content:center;position:relative}
+  .d2 .hero{justify-content:flex-end;padding-bottom:clamp(48px,10vh,110px)}
+  .d2 .hero h1{font-size:clamp(46px,6.6vw,128px);line-height:.98;letter-spacing:-.045em;font-weight:800;max-width:12ch}
+  .d2 .now{margin-top:28px;font-size:15px;color:var(--soft)}
+
+  .d2 .big{position:absolute;right:clamp(16px,4vw,64px);top:clamp(40px,10vh,110px);font-size:clamp(120px,19vw,320px);line-height:.8;font-weight:200;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(226,234,255,.28);text-shadow:none}
+  .d2 .pill{align-self:flex-start;display:inline-block;padding:7px 16px;border:1px solid rgba(226,234,255,.35);border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1.4}
+  .d2 .panel h2:not(.pill){margin-top:26px;font-size:clamp(38px,4.8vw,88px);line-height:1;letter-spacing:-.04em;font-weight:800;max-width:14ch}
+  .d2 .panel .text{margin-top:24px;max-width:46ch;color:var(--soft);font-size:17px}
+  .d2 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .d2 .chips li{padding:8px 16px;border-radius:999px;background:rgba(226,234,255,.1);border:1px solid rgba(226,234,255,.14);font-size:14px;font-weight:600}
+
+  .d2 .about-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);margin-top:36px;align-items:start}
+  .d2 .photo{border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 80px -24px rgba(2,6,20,.85)}
+  .d2 .photo img{width:100%;height:100%;object-fit:cover;filter:brightness(.95)}
+  .d2 .statement{font-size:clamp(22px,2.1vw,34px);line-height:1.3;letter-spacing:-.02em;font-weight:600;text-wrap:pretty}
+  .d2 .facts{margin-top:32px;display:grid;gap:18px}
+  .d2 dt{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  .d2 dd{margin-top:4px;font-size:15px}
+
+  .d2 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+  .d2 .cards li{padding:26px 24px 28px;border-radius:24px;background:rgba(8,11,24,.5);border:1px solid var(--line)}
+  .d2 .when{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+  .d2 .cards h3{margin-top:14px;font-size:22px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+  .d2 .cards .org{margin-top:8px;font-size:14px;color:var(--ink)}
+  .d2 .cards .text{margin-top:10px;font-size:14px;color:var(--soft)}
+  .d2 .caps-h{margin-top:56px}
+
+  .d2 .contact .statement{margin-top:28px;max-width:20ch;font-size:clamp(28px,3vw,52px);font-weight:800;letter-spacing:-.035em;line-height:1.05}
+  .d2 .mail{margin-top:28px;align-self:flex-start;font-size:clamp(22px,2.4vw,38px);font-weight:300;font-style:italic;padding:14px 28px;border-radius:999px;border:1px solid rgba(226,234,255,.4);transition:background .5s,color .5s}
+  .d2 .mail:hover{background:var(--ink);color:#0f1424;text-shadow:none}
+  .d2 .foot{margin-top:auto;padding-top:64px;display:flex;gap:28px;font-size:14px;color:var(--faint)}
+  .d2 .foot a{color:var(--ink)}
+
+  @media (max-width:900px){
+    .d2 .side{position:relative;width:auto;bottom:auto;background:none;border:0;padding:20px}
+    .d2 .side nav,.d2 .side-mail{display:none}
+    .d2 main{margin-left:0}
+    .d2 .about-g,.d2 .cards{grid-template-columns:1fr}
+    .d2 .photo{max-width:340px}
+  }
+</style>
+<script>
+  import '../../scripts/designs/d2.js';
+</script>

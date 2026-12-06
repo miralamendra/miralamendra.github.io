@@ -1,0 +1,40 @@
+---
+/* Picker for the five meadow redesigns. */
+import '@fontsource-variable/geist/wght.css';
+const studies = [
+  ['1', 'Monument', 'Everything on one centre axis. Projects take turns on a pinned stage; letters gather from the centre.'],
+  ['2', 'Index', 'A fixed index column tracks where you are. Panels slide in from the right; rounded pills and cards.'],
+  ['3', 'Reel', 'Projects run sideways on a pinned film strip. The headline slides in from both sides; letters flip up.'],
+  ['4', 'Cinema', 'Letterbox bars frame the field. Text arrives line by line like subtitles in the lower third.'],
+  ['5', 'Giant', 'Your name set edge to edge, a band of methods that runs with the scroll, and project rows that open.'],
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five designs · Miral Seneviratne</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0f1424;color:#eef2ff;font-family:"Geist Variable",system-ui,sans-serif;min-height:100svh;padding:clamp(40px,8vw,112px) clamp(20px,6vw,96px)}
+  h1{font-weight:400;font-size:clamp(30px,4vw,52px);letter-spacing:-.02em}
+  p{color:rgba(226,234,255,.66);margin-top:10px;max-width:48ch;line-height:1.55}
+  ol{list-style:none;margin-top:48px;border-top:1px solid rgba(226,234,255,.18);max-width:760px}
+  a{display:grid;grid-template-columns:3rem 12rem 1fr;gap:16px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(226,234,255,.18);color:inherit;text-decoration:none;transition:padding .5s cubic-bezier(.19,1,.22,1)}
+  a:hover,a:focus-visible{padding-left:12px}
+  span{color:rgba(226,234,255,.5);font-variant-numeric:tabular-nums}
+  strong{font-weight:500;font-size:20px}
+  em{font-style:normal;color:rgba(226,234,255,.66)}
+  @media (max-width:640px){a{grid-template-columns:2rem 1fr}em{grid-column:2}}
+</style>
+</head>
+<body>
+  <h1>Five designs</h1>
+  <p>The same grass and content in five different layouts, each with its own motion. Open each, then tell me the number you like.</p>
+  <ol>
+    {studies.map(([n, name, note]) => <li><a href={`/look/${n}`}><span>0{n}</span><strong>{name}</strong><em>{note}</em></a></li>)}
+  </ol>
+</body>
+</html>

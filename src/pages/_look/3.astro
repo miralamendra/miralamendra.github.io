@@ -1,0 +1,140 @@
+---
+/* Design 3 · Reel: projects run sideways on a pinned film strip; the rest reads left to right. */
+import '@fontsource-variable/rubik/wght.css';
+import '@fontsource-variable/rubik/wght-italic.css';
+import Shell from '../../components/MeadowShell.astro';
+import { person, headline, projects, about, facts, experience, capabilities } from '../../data/meadow';
+---
+<Shell title="3 · Reel · Miral Seneviratne" bodyClass="d3">
+  <header class="top" data-a>
+    <a class="brand" href="#main">{person.name}</a>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" data-step="0">
+      <h1><span class="l1" data-a>{headline[0]}</span><span class="l2" data-a><em>{headline[1]}</em></span></h1>
+      <dl class="meta">
+        <div data-a><dt>Field</dt><dd>{person.role}</dd></div>
+        <div data-a><dt>Now</dt><dd>{person.now}</dd></div>
+        <div data-a><dt>Based in</dt><dd>{person.place}</dd></div>
+      </dl>
+    </section>
+
+    <section class="reel" id="work" aria-label="Selected work">
+      <div class="track">
+        {projects.map((p, i) => (
+          <article class="frame" data-step={i + 1} aria-labelledby={`r${i}`}>
+            <p class="num" aria-hidden="true">{p.n}</p>
+            <div class="copy">
+              <p class="tag">{p.kind} — {p.status}</p>
+              <h2 id={`r${i}`}>{p.title}</h2>
+              <p class="text">{p.text}</p>
+              <dl class="spec">{p.spec.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="progress" aria-hidden="true"><span></span></div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="ab">
+      <figure class="photo" data-a><img src="/img/miral.jpg" alt="Portrait of Miral Amendra Seneviratne" width="800" height="1000" loading="lazy" decoding="async"></figure>
+      <div class="about-copy">
+        <h2 id="ab" class="tag" data-a>About</h2>
+        <p class="statement" data-a>{about}</p>
+        <dl class="facts">{facts.map(([k, v]) => <div data-a><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+    </section>
+
+    <section class="exp" id="experience" aria-labelledby="ex">
+      <h2 id="ex" class="tag" data-a>Experience</h2>
+      <ol>{experience.map((e) => (
+        <li data-a><p class="when">{e.when}</p><h3>{e.role}</h3><p class="org">{e.org}</p><p class="text">{e.text}</p></li>
+      ))}</ol>
+      <h2 class="tag" data-a>Capabilities</h2>
+      <dl class="caps">{capabilities.map(([k, v]) => <div data-a><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="ct">
+      <h2 id="ct" class="tag" data-a>Contact</h2>
+      <a class="mail" href={`mailto:${person.email}`} data-a>{person.email}</a>
+      <p class="foot" data-a><span>Open to research collaboration and planning work.</span><a href={person.linkedin} rel="noopener">LinkedIn</a><span>© 2026 {person.full}</span></p>
+    </section>
+  </main>
+</Shell>
+
+<style is:global>
+  .d3{--ink:#eef2ff;--soft:rgba(226,234,255,.7);--faint:rgba(226,234,255,.5);--line:rgba(226,234,255,.18);--gx:clamp(20px,4vw,64px);
+      font-family:"Rubik Variable",system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--ink);text-shadow:0 1px 22px rgba(2,6,20,.55)}
+  .d3 em{font-style:italic;font-weight:300}
+  .d3 dt,.d3 .tag,.d3 .when{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:500}
+  .d3 dd{margin-top:6px;font-size:15px}
+
+  .d3 .top{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:24px var(--gx);font-size:14px}
+  .d3 .brand{font-weight:600;font-size:18px;letter-spacing:-.02em}
+  .d3 .top nav{display:flex;gap:6px}
+  .d3 .top nav a{padding:8px 14px;border-radius:999px;transition:background .4s}
+  .d3 .top nav a:hover{background:rgba(226,234,255,.12)}
+
+  .d3 section{position:relative;padding:0 var(--gx)}
+  .d3 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:80px}
+  .d3 .hero h1{font-size:clamp(48px,8.2vw,160px);line-height:.94;letter-spacing:-.05em;font-weight:500}
+  .d3 .hero h1 span{display:block}
+  .d3 .hero .l2{text-align:right}
+  .d3 .meta{display:flex;gap:clamp(24px,6vw,96px);margin-top:clamp(40px,8vh,80px);padding-top:18px;border-top:1px solid var(--line)}
+
+  .d3 .reel{padding:0;height:100svh;overflow:hidden}
+  .d3 .track{display:flex;height:100%;width:max-content}
+  .d3 .frame{position:relative;width:min(78vw,1180px);height:100%;flex:none;display:flex;align-items:center;padding:0 var(--gx) 0 calc(var(--gx) + 2vw);border-right:1px solid var(--line)}
+  .d3 .num{position:absolute;left:var(--gx);top:50%;transform:translateY(-50%);font-size:clamp(200px,34vw,560px);line-height:.8;font-weight:300;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px rgba(226,234,255,.16);text-shadow:none;pointer-events:none}
+  .d3 .copy{position:relative;max-width:640px;margin-left:clamp(40px,12vw,200px)}
+  .d3 .frame h2{margin-top:18px;font-size:clamp(36px,4.4vw,80px);line-height:.98;letter-spacing:-.045em;font-weight:500}
+  .d3 .frame .text{margin-top:22px;color:var(--soft);max-width:44ch}
+  .d3 .w{perspective:600px}
+  .d3 :is(.statement,.mail){perspective:800px}
+  .d3 .spec{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:28px}
+  .d3 .progress{position:absolute;left:var(--gx);right:var(--gx);bottom:clamp(20px,5vh,48px);height:1px;background:var(--line)}
+  .d3 .progress span{display:block;height:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+
+  .d3 .about{min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,88px);align-items:center;padding-top:120px;padding-bottom:80px}
+  .d3 .photo{border-radius:20px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 90px -30px rgba(2,6,20,.85)}
+  .d3 .photo img{width:100%;height:100%;object-fit:cover;filter:brightness(.95)}
+  .d3 .statement{margin-top:20px;font-size:clamp(24px,2.5vw,42px);line-height:1.18;letter-spacing:-.03em;font-weight:400;text-wrap:pretty}
+  .d3 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
+
+  .d3 .exp{padding-top:120px;padding-bottom:60px}
+  .d3 .exp ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin:24px 0 96px}
+  .d3 .exp li{padding-top:20px;border-top:1px solid rgba(226,234,255,.5)}
+  .d3 .exp h3{margin-top:14px;font-size:clamp(22px,2vw,32px);line-height:1.08;letter-spacing:-.03em;font-weight:500}
+  .d3 .exp .org{margin-top:10px;font-size:14px}
+  .d3 .exp .text{margin-top:10px;font-size:14.5px;color:var(--soft)}
+  .d3 .caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:24px}
+  .d3 .caps dd{font-size:clamp(18px,1.5vw,24px);line-height:1.3;letter-spacing:-.02em;margin-top:12px}
+
+  .d3 .contact{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:32px}
+  .d3 .mail{margin-top:18px;overflow-wrap:anywhere;font-size:clamp(24px,7.2vw,140px);line-height:1;letter-spacing:-.055em;font-weight:500}
+  .d3 .mail:hover{font-style:italic;font-weight:300}
+  .d3 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:clamp(48px,10vh,120px);padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--faint)}
+  .d3 .foot a{color:var(--ink)}
+
+  @media (max-width:900px){
+    .d3 .top nav a:nth-child(2),.d3 .top nav a:nth-child(3){display:none}
+    .d3 .top nav a{padding:8px 10px}
+    .d3 .hero .l2{text-align:left}
+    .d3 .meta{flex-direction:column;gap:14px}
+    .d3 .reel{height:auto;overflow:visible}
+    .d3 .track{flex-direction:column;width:auto}
+    .d3 .frame{width:auto;min-height:100svh;border-right:0;border-bottom:1px solid var(--line);padding:0 var(--gx)}
+    .d3 .copy{margin-left:0}
+    .d3 .progress{display:none}
+    .d3 .about,.d3 .exp ol,.d3 .caps,.d3 .facts{grid-template-columns:1fr}
+    .d3 .photo{max-width:340px}
+  }
+  html:not(.motion-ready) .d3 .reel{height:auto;overflow:visible}
+  html:not(.motion-ready) .d3 .track{flex-direction:column;width:auto}
+  html:not(.motion-ready) .d3 .frame{width:auto;min-height:100svh;border-right:0}
+</style>
+<script>
+  import '../../scripts/designs/d3.js';
+</script>

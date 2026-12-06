@@ -1,0 +1,205 @@
+---
+import '@fontsource-variable/onest/wght.css';
+import '../styles/global.css';
+
+const email = 'miralamendra@gmail.com';
+const linkedin = 'https://www.linkedin.com/in/miral-amendra';
+
+// Short, scannable project cards. Each has one soft land tone.
+const work = [
+  {
+    title: 'Human–elephant coexistence',
+    kind: 'Serious game · Spatial assessment',
+    year: '2026 – present',
+    tone: '#cfe3d6',
+    text: 'An AI-integrated serious game, grounded in behavioural ecology, that evaluates scenario-based decisions in conflict-prone landscapes. It builds on a LUCIS assessment of human–elephant conflict zones.',
+    tags: ['LUCIS', 'Behavioural ecology'],
+  },
+  {
+    title: 'Bio-inspired urban growth model',
+    kind: 'Agent-based model · Published',
+    year: '2026',
+    tone: '#efdcd0',
+    text: 'A Python agent-based simulation of market-driven growth in the Western Province, testing self-organised growth against planning regulation.',
+    tags: ['Python', 'Simulation'],
+  },
+  {
+    title: 'Land-use change in Dambulla',
+    kind: 'Remote sensing',
+    year: '2025',
+    tone: '#efe6c8',
+    text: 'Multi-temporal Sentinel and Landsat imagery used to trace land-use change and urban expansion around Dambulla.',
+    tags: ['Sentinel-2', 'Landsat', 'Earth Engine'],
+  },
+  {
+    title: 'Urban expansion with cellular automata',
+    kind: 'Cellular automata',
+    year: '',
+    tone: '#e4e1d9',
+    text: 'A spatially explicit model that predicts future land use from socio-economic and environmental factors.',
+    tags: ['Land-use prediction'],
+  },
+  {
+    title: 'Citizen reporting app',
+    kind: 'Mobile app · GIS',
+    year: '',
+    tone: '#d3e0ee',
+    text: 'A mobile app for reporting urban issues in real time, with GIS analysis to support participatory urban management.',
+    tags: ['Citizen science', 'GIS'],
+  },
+];
+
+const record = [
+  { when: '2026 – now', role: 'Research Assistant', where: 'SCREEN, University of Moratuwa' },
+  { when: '2025', role: 'GIS & Spatial Planning Intern', where: 'Mahaweli Authority of Sri Lanka' },
+  { when: '2022 – 2026', role: 'BSc (Hons) Urban Informatics and Planning', where: 'University of Moratuwa · GPA 3.79' },
+  { when: '2023 – now', role: 'Student Member', where: 'Institute of Town Planners Sri Lanka' },
+];
+
+const tools = [
+  ['GIS', 'ArcGIS Pro, QGIS, Google Earth Engine'],
+  ['Modelling', 'Agent-based models, cellular automata'],
+  ['Data', 'Python, R, Random Forest, SHAP'],
+  ['Remote sensing', 'Sentinel-2, Landsat, MODIS, LiDAR'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Miral Seneviratne · Urban planner and spatial analyst</title>
+    <meta name="description" content="Miral Seneviratne is an urban planner and spatial analyst in Sri Lanka, working on urban growth models, land-use change and human–elephant coexistence." />
+    <meta name="theme-color" content="#f5f6f2" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      if (!/[?&]still(=|&|$)/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js');
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to work</a>
+
+    <header class="head">
+      <div class="wrap head-inner">
+        <a class="name-mark" href="#top">Miral Seneviratne</a>
+        <nav aria-label="Sections">
+          <a href="#work">Work</a>
+          <a href="#publication">Publication</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="top" aria-labelledby="hello">
+        <div class="wrap">
+          <p class="role" data-fade>Urban planner · Spatial analyst · Sri Lanka</p>
+          <h1 id="hello" data-fade>Miral Seneviratne</h1>
+          <p class="lead" data-fade>
+            I study how land use changes, using simulation, satellite imagery and GIS.
+          </p>
+          <div class="actions" data-fade>
+            <a class="btn" href="#work">See my work</a>
+            <a class="btn ghost" href={`mailto:${email}`}>Email me</a>
+          </div>
+          <p class="now" data-fade><span class="dot" aria-hidden="true"></span>Research Assistant at SCREEN, University of Moratuwa</p>
+        </div>
+      </section>
+
+      <section class="block" id="work" aria-labelledby="work-h">
+        <div class="wrap">
+          <header class="block-head" data-fade>
+            <span class="num">01</span>
+            <h2 id="work-h">Selected work</h2>
+          </header>
+          <div class="cards">
+            {work.map((w) => (
+              <article class="card" style={`--tone:${w.tone}`} data-fade>
+                <div class="card-top">
+                  <span class="kind">{w.kind}</span>
+                  {w.year && <span class="year">{w.year}</span>}
+                </div>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+                <ul class="tags" aria-label="Methods">
+                  {w.tags.map((t) => <li>{t}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="publication" aria-labelledby="pub-h">
+        <div class="wrap">
+          <header class="block-head" data-fade>
+            <span class="num">02</span>
+            <h2 id="pub-h">Publication</h2>
+          </header>
+          <figure class="paper" data-fade>
+            <p class="paper-title"><cite>From Self-Organization to Regulation: A Bio-Inspired Agent-Based Model for Integrated Urban Planning and Growth Management in Western Province, Sri Lanka</cite></p>
+            <figcaption>
+              Miral Seneviratne, N.B.S. Madusanka, Priyanwada I. Singhapathirana<br />
+              IOCUS 2026, MDPI Sciforum · May 2026
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="block" id="experience" aria-labelledby="exp-h">
+        <div class="wrap">
+          <header class="block-head" data-fade>
+            <span class="num">03</span>
+            <h2 id="exp-h">Experience</h2>
+          </header>
+          <div class="two">
+            <ol class="timeline" data-fade>
+              {record.map((r) => (
+                <li>
+                  <span class="when">{r.when}</span>
+                  <div>
+                    <p class="what">{r.role}</p>
+                    <p class="where">{r.where}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <dl class="tools" data-fade>
+              {tools.map(([k, v]) => (
+                <div><dt>{k}</dt><dd>{v}</dd></div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="block contact" id="contact" aria-labelledby="contact-h">
+        <div class="wrap">
+          <header class="block-head" data-fade>
+            <span class="num">04</span>
+            <h2 id="contact-h">Contact</h2>
+          </header>
+          <p class="contact-line" data-fade>Open to research, collaboration and work in planning and GIS.</p>
+          <div class="actions" data-fade>
+            <a class="btn" href={`mailto:${email}`}>{email}</a>
+            <a class="btn ghost" href={linkedin} rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-inner">
+        <span>© 2026 Miral Seneviratne</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/sheet.ts';
+    </script>
+  </body>
+</html>

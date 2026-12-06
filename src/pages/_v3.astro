@@ -1,0 +1,141 @@
+---
+// Design 3 · Night forest. A deep, low-light page that is easy on the eyes, with soft serif type.
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/manrope';
+import Base from '../layouts/Base.astro';
+import { name, role, place, email, linkedin, intro, now, work, paper, record, tools } from '../data/cv';
+---
+<Base theme="#0f1c19">
+  <div class="n">
+    <div class="sky" aria-hidden="true"></div>
+    <header class="top">
+      <a href="#">{name}</a>
+      <nav><a href="#work">Work</a><a href="#paper">Publication</a><a href="#cv">Experience</a><a href="#contact">Contact</a></nav>
+    </header>
+
+    <section class="hero wrap">
+      <p class="eyebrow" data-fade>{role} · {place}</p>
+      <h1 data-fade>{name}</h1>
+      <p class="lead" data-fade>{intro}</p>
+      <p class="now" data-fade><span></span>{now}</p>
+    </section>
+
+    <section id="work" class="wrap sec">
+      <div class="sec-head" data-fade><span>01</span><h2>Selected work</h2></div>
+      <div class="rows">
+        {work.map((w) => (
+          <article class="row" style={`--tone:${w.tone}`} data-fade>
+            <span class="glow" aria-hidden="true"></span>
+            <div class="row-l">
+              <p class="kind">{w.kind}</p>
+              <h3>{w.title}</h3>
+            </div>
+            <div class="row-r">
+              <p>{w.text}</p>
+              <ul>{w.tags.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="paper" class="wrap sec">
+      <div class="sec-head" data-fade><span>02</span><h2>Publication</h2></div>
+      <figure class="paper" data-fade>
+        <cite>{paper.title}</cite>
+        <figcaption>{paper.authors}<br />{paper.venue} · {paper.date}</figcaption>
+      </figure>
+    </section>
+
+    <section id="cv" class="wrap sec">
+      <div class="sec-head" data-fade><span>03</span><h2>Experience</h2></div>
+      <div class="cvgrid">
+        <ol class="time">
+          {record.map((r) => (
+            <li data-fade><span>{r.when}</span><div><h3>{r.role}</h3><p>{r.where}</p></div></li>
+          ))}
+        </ol>
+        <dl class="tools" data-fade>
+          {tools.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap sec contact">
+      <div class="sec-head" data-fade><span>04</span><h2>Contact</h2></div>
+      <p class="ask" data-fade>Let's talk about planning, GIS or research.</p>
+      <div class="cta" data-fade>
+        <a class="btn" href={`mailto:${email}`}>{email}</a>
+        <a class="btn line" href={linkedin} rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+
+    <footer class="wrap foot"><span>© 2026 {name}</span><a href="#">Back to top ↑</a></footer>
+  </div>
+</Base>
+
+<style is:global>
+  .n {
+    --bg: #0f1c19; --ink: #e7ede8; --ink-2: #9fb1aa; --hair: rgb(231 237 232 / .1); --accent: #9fd1bb;
+    position: relative; min-height: 100vh; overflow: hidden;
+    font-family: 'Manrope Variable', system-ui, sans-serif;
+    font-size: 1rem; line-height: 1.7; color: var(--ink); background: var(--bg);
+  }
+  .n .sky {
+    position: absolute; inset: 0 0 auto 0; height: 110vh; pointer-events: none;
+    background:
+      radial-gradient(50rem 30rem at 80% -10%, rgb(110 160 140 / .28), transparent 70%),
+      radial-gradient(40rem 26rem at 5% 30%, rgb(90 120 160 / .16), transparent 70%),
+      radial-gradient(30rem 20rem at 60% 90%, rgb(200 180 120 / .08), transparent 70%);
+  }
+  .n > * { position: relative; }
+  .n .wrap { max-width: 70rem; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 3rem); }
+  .n .top { max-width: 70rem; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1.75rem clamp(1.25rem, 5vw, 3rem); font-size: .95rem; font-weight: 600; }
+  .n .top nav { display: flex; gap: 1.75rem; color: var(--ink-2); font-weight: 500; }
+  .n .top nav a:hover { color: var(--ink); }
+  .n .hero { padding-top: clamp(6rem, 22vh, 12rem); padding-bottom: clamp(5rem, 16vh, 9rem); }
+  .n .eyebrow { color: var(--accent); font-size: .95rem; }
+  .n h1, .n h2, .n h3, .n cite, .n .ask { font-family: 'Fraunces Variable', Georgia, serif; font-optical-sizing: auto; }
+  .n h1 { font-size: clamp(3.2rem, 9vw, 6.5rem); font-weight: 300; line-height: 1; letter-spacing: -0.03em; margin: 1.25rem 0 1.75rem; }
+  .n .lead { font-size: clamp(1.2rem, 2vw, 1.45rem); color: var(--ink-2); max-width: 32rem; line-height: 1.55; }
+  .n .now { display: flex; align-items: center; gap: .7rem; margin-top: 2.5rem; font-size: .9rem; color: var(--ink-2); }
+  .n .now span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); flex: none; }
+  .n .sec { padding-top: 5rem; padding-bottom: 3rem; }
+  .n .sec-head { display: flex; align-items: baseline; gap: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--hair); margin-bottom: 1rem; }
+  .n .sec-head span { color: var(--accent); font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .n .sec-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 350; }
+  .n .row { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem; padding: 2.25rem 0; border-bottom: 1px solid var(--hair); overflow: hidden; }
+  .n .glow { position: absolute; left: -10%; top: 50%; width: 40%; height: 180%; transform: translateY(-50%); background: radial-gradient(closest-side, color-mix(in oklab, var(--tone) 22%, transparent), transparent); opacity: 0; transition: opacity .8s; pointer-events: none; }
+  .n .row:hover .glow { opacity: 1; }
+  .n .row > div { position: relative; }
+  .n .kind { font-size: .85rem; color: var(--tone); opacity: .85; }
+  .n .row h3 { font-size: clamp(1.4rem, 2.4vw, 1.85rem); font-weight: 350; line-height: 1.2; margin-top: .35rem; }
+  .n .row-r p { color: var(--ink-2); }
+  .n .row-r ul { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+  .n .row-r li { font-size: .75rem; padding: .2rem .7rem; border-radius: 999px; border: 1px solid var(--hair); color: var(--ink-2); }
+  .n .paper { margin-top: 1.5rem; padding: clamp(1.75rem, 4vw, 2.75rem); border-radius: 20px; background: linear-gradient(140deg, rgb(159 209 187 / .1), rgb(159 209 187 / .02)); border: 1px solid var(--hair); }
+  .n .paper cite { display: block; font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-style: italic; font-weight: 300; line-height: 1.4; max-width: 46rem; }
+  .n .paper figcaption { margin-top: 1.25rem; font-size: .9rem; color: var(--ink-2); }
+  .n .cvgrid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(2rem, 6vw, 5rem); margin-top: 1.5rem; }
+  .n .time li { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding-bottom: 1.5rem; }
+  .n .time span { font-size: .85rem; color: var(--ink-2); padding-top: .25rem; }
+  .n .time h3 { font-family: 'Manrope Variable', sans-serif; font-size: 1rem; font-weight: 600; }
+  .n .time p { color: var(--ink-2); font-size: .95rem; }
+  .n .tools > div { padding: .9rem 0; border-top: 1px solid var(--hair); }
+  .n .tools > div:first-child { border-top: 0; padding-top: 0; }
+  .n .tools dt { font-size: .8rem; color: var(--accent); }
+  .n .tools dd { color: var(--ink-2); }
+  .n .ask { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 300; line-height: 1.15; letter-spacing: -0.02em; margin-top: 2rem; max-width: 36rem; }
+  .n .cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+  .n .btn { padding: .85rem 1.4rem; border-radius: 999px; background: var(--accent); color: #0f1c19; font-weight: 600; font-size: .95rem; transition: background .3s; }
+  .n .btn:hover { background: #b9e0cd; }
+  .n .btn.line { background: transparent; color: var(--ink); border: 1px solid rgb(231 237 232 / .25); }
+  .n .btn.line:hover { background: rgb(231 237 232 / .06); }
+  .n .contact { padding-bottom: 6rem; }
+  .n .foot { display: flex; justify-content: space-between; padding-top: 2rem; padding-bottom: 2.5rem; border-top: 1px solid var(--hair); font-size: .85rem; color: var(--ink-2); }
+  @media (max-width: 760px) {
+    .n .top nav a:not([href='#contact']) { display: none; }
+    .n .row, .n .cvgrid { grid-template-columns: 1fr; gap: .75rem; }
+    .n .time li { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>

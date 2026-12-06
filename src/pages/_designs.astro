@@ -1,0 +1,32 @@
+---
+import '@fontsource-variable/inter-tight';
+import Base from '../layouts/Base.astro';
+const options = [
+  ['v1', 'Editorial journal', 'Serif, single column, warm paper. Reads like a research journal.'],
+  ['v2', 'Sidebar split', 'Your name and menu stay on the left; work scrolls on the right.'],
+  ['v3', 'Night forest', 'Deep green dark mode with soft serif headings. Easy on the eyes.'],
+  ['v4', 'Soft bento', 'Everything in calm pastel tiles; most of it visible at a glance.'],
+  ['v5', 'Swiss index', 'Big type, strict grid, a project list that opens one row at a time.'],
+];
+---
+<Base title="Five designs · Miral Seneviratne">
+  <main class="pick">
+    <h1>Five designs</h1>
+    <p>Same content, five different directions. Open each one, then tell me which number you like.</p>
+    <ol>
+      {options.map(([href, t, d], i) => (
+        <li><a href={`/${href}`}><span>{i + 1}</span><strong>{t}</strong><em>{d}</em></a></li>
+      ))}
+    </ol>
+  </main>
+</Base>
+<style is:global>
+  .pick { font-family: 'Inter Tight Variable', sans-serif; max-width: 44rem; margin: 0 auto; padding: 5rem 1.5rem; color: #1d2a26; }
+  .pick h1 { font-size: 2.5rem; font-weight: 500; letter-spacing: -0.03em; }
+  .pick > p { color: #5e6b66; margin: .75rem 0 2.5rem; }
+  .pick li a { display: grid; grid-template-columns: 2rem 1fr; gap: .1rem 1rem; padding: 1.1rem 0; border-top: 1px solid #e3e8e3; }
+  .pick li a:hover strong { color: #2f6a5a; }
+  .pick span { grid-row: span 2; color: #2f6a5a; }
+  .pick strong { font-weight: 600; font-size: 1.15rem; }
+  .pick em { font-style: normal; color: #5e6b66; }
+</style>
