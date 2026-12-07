@@ -68,9 +68,14 @@ boot(({ gsap, ScrollTrigger, SplitText }) => {
       const st = i === 0 ? { trigger: '.reel', start: 'top 55%', once: true } : { trigger: f, containerAnimation: run, start: 'left 65%', once: true };
       revealCopy(f.querySelector('.copy'), { scrollTrigger: st });
     });
+    // with no letterbox to pass behind, the strip fades out before it can run into the menu
+    if (bars === 'none') gsap.to(['.track', '.progress'], { autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: '#about', start: 'top bottom', end: 'top 62%', scrub: true } });
   });
   mm.add('(max-width: 900px)', () => {
-    gsap.utils.toArray('.frame .copy').forEach((c) => revealCopy(c, { scrollTrigger: { trigger: c, start: 'top 80%', once: true } }));
+    gsap.utils.toArray('.frame .copy').forEach((c) => {
+      revealCopy(c, { scrollTrigger: { trigger: c, start: 'top 80%', once: true } });
+      if (bars === 'none') gsap.to(c, { autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: c, start: 'top 24%', end: 'top 11%', scrub: true } });
+    });
   });
 
   // ---------- the rest ----------
