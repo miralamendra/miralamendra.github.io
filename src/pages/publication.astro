@@ -1,0 +1,82 @@
+---
+/* The published paper: title, authors, venue, a plain summary, a link to the paper and a citation to copy.
+   Same meadow, header and type as the homepage (Fraunces for display, Inter for text). */
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource-variable/inter/opsz.css';
+import Shell from '../components/MeadowShell.astro';
+import { person, publication as p } from '../data/meadow';
+---
+<Shell title={`${p.short} · ${person.name}`} bodyClass="mxb"
+  description={`${p.short}: ${p.summary}`}>
+<div class="pb">
+  <header class="top">
+    <a class="brand" href="/">{person.name}</a>
+    <nav aria-label="Main"><a href="/#work">Work</a><a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#contact">Contact</a></nav>
+  </header>
+
+  <main id="main">
+    <article class="paper" aria-labelledby="t">
+      <h1 id="t">{p.title}</h1>
+      <p class="by">{p.authors.join(', ')}</p>
+      <p class="where">{p.venue}<br>{p.session} · {p.publisher} · {p.date}</p>
+      <p class="sum">{p.summary}</p>
+      <div class="act">
+        <a class="read" href={p.url} rel="noopener" target="_blank">Read the paper on Sciforum</a>
+        <button class="copy" type="button" data-cite={p.cite}>Copy citation</button>
+      </div>
+      <p class="cite" id="cite">{p.cite}</p>
+    </article>
+  </main>
+</div>
+</Shell>
+
+<style is:global>
+  .pb{--ink:#eef2ff;--soft:rgba(226,234,255,.76);--faint:rgba(226,234,255,.56);--line:rgba(226,234,255,.18);--gx:clamp(20px,4vw,64px);
+      --serif:"Fraunces Variable",Georgia,serif;--sans:"Inter Variable",system-ui,sans-serif;
+      font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--ink);text-shadow:0 1px 22px rgba(2,6,20,.6);font-feature-settings:"ss01","cv11"}
+  .pb .top{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:0 var(--gx);height:clamp(64px,10vh,96px);font-size:14px}
+  .pb .brand{font-size:18px;font-weight:500;letter-spacing:-.01em}
+  .pb .top nav{display:flex;gap:clamp(16px,2.6vw,36px);color:var(--soft)}
+  .pb .top nav a{transition:color .4s}.pb .top nav a:hover{color:var(--ink)}
+
+  .pb main{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:clamp(120px,18vh,180px) var(--gx) clamp(64px,10vh,120px)}
+  .pb .paper{max-width:820px;text-align:center}
+  .pb h1{font-family:var(--serif);font-weight:300;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:clamp(30px,3.6vw,56px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+  .pb .by{margin-top:28px;font-size:16px;font-weight:500}
+  .pb .where{margin-top:8px;font-size:14.5px;color:var(--soft);text-wrap:balance}
+  .pb .sum{margin:36px auto 0;max-width:54ch;font-size:clamp(16px,1.25vw,18px);color:var(--soft);text-wrap:pretty}
+
+  .pb .act{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;margin-top:40px;font-size:15px;font-weight:500}
+  .pb .act :is(a,button){font:inherit;color:var(--ink);background:none;border:0;cursor:pointer;text-shadow:inherit;
+      padding:10px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:var(--faint);transition:text-decoration-color .4s}
+  .pb .act :is(a,button):hover{text-decoration-color:var(--ink)}
+  .pb .cite{margin:48px auto 0;padding-top:20px;max-width:64ch;border-top:1px solid var(--line);font-size:13.5px;line-height:1.65;color:var(--faint);overflow-wrap:anywhere;text-wrap:pretty}
+
+  @media (prefers-reduced-motion:no-preference){
+    .pb .paper>*{animation:pb-in 1.2s cubic-bezier(.22,1,.36,1) both}
+    .pb .paper>:nth-child(2){animation-delay:.08s}.pb .paper>:nth-child(3){animation-delay:.14s}
+    .pb .paper>:nth-child(4){animation-delay:.2s}.pb .paper>:nth-child(5){animation-delay:.26s}.pb .paper>:nth-child(6){animation-delay:.32s}
+    @keyframes pb-in{from{opacity:0;transform:translateY(14px)}}
+  }
+  @media (max-width:900px){.pb .top nav a:nth-child(2),.pb .top nav a:nth-child(3){display:none}}
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.pb .copy');
+  btn?.addEventListener('click', async () => {
+    const text = btn.dataset.cite ?? '';
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = 'Copied';
+    } catch {
+      // clipboard blocked: select the citation so it can be copied by hand
+      const r = document.createRange();
+      r.selectNodeContents(document.getElementById('cite')!);
+      getSelection()?.removeAllRanges();
+      getSelection()?.addRange(r);
+      btn.textContent = 'Citation selected';
+    }
+    setTimeout(() => { btn.textContent = 'Copy citation'; }, 2200);
+  });
+</script>
