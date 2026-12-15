@@ -605,11 +605,11 @@ addEventListener('pointerdown', e => {
    swatches show the 60 / 30 / 10 split the eye actually sees: dominant, secondary, accent. */
 const PALETTES = [
   { id:'moon', name:'Moonlight', theory:'Monochromatic',
-    sw:['#1b2340','#33436a','#aab7d8'],
-    a:[.024,.03,.058], b:[.042,.054,.098], c:[.014,.019,.04], d:[.095,.108,.15], dry:[.11,.125,.17],
-    trans:[1.05,1.2,1.5], sun:[-.34,.52,-.78], sunC:[1.75,1.95,2.45], sky:[.1,.125,.22], fog:[.045,.055,.1], ground:[.004,.005,.012],
-    shadowT:[.94,.98,1.07], hiT:[1.02,1.02,1.03], exposure:1.23, sat:.74, mote:[.62,.78,1.], introC:[.02,.03,.06],
-    sheen:[.035,.042,.065], moteN:46, vig:.08, grain:.014,
+    sw:['#1d3a22','#2f5a33','#a9c9a0'],
+    a:[.018,.052,.02], b:[.032,.085,.03], c:[.01,.034,.014], d:[.07,.105,.05], dry:[.09,.115,.06],
+    trans:[1.05,1.45,.95], sun:[-.34,.52,-.78], sunC:[1.85,2.0,2.1], sky:[.08,.12,.14], fog:[.03,.055,.05], ground:[.004,.008,.004],
+    shadowT:[.94,.98,1.07], hiT:[1.02,1.02,1.03], exposure:1.23, sat:.9, mote:[.75,.95,.7], introC:[.02,.04,.03],
+    sheen:[.03,.05,.035], moteN:46, vig:.08, grain:.014,
     ink:'#eaf0ff', soft:'rgba(226,234,255,.74)', shade:'rgba(2,6,20,.6)' },
   { id:'dusk', name:'Dusk Violet', theory:'Analogous cool',
     sw:['#33275f','#2c3f72','#2a6470'],
