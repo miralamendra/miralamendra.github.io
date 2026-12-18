@@ -38,6 +38,9 @@ document.fonts.ready.then(() => {
     tl.set({}, {}, 1);
   }
 
+  /* The maps are small files: fetch them before the long films ask for the line. */
+  setTimeout(() => ['growth.png', 'forest.png', 'streets.json'].forEach((f) => fetch('/data/' + f, { priority: 'high' }).catch(() => {})), 1200);
+
   /* 2 Streets */
   near($('.walk'), async () => {
     const S = await streets($('#streets'), innerWidth > 900 ? { centre: [0.64, 0.6], clear: [0.3, 0.46] } : { centre: [0.5, 0.45], sink: [0.2, 0.27, 0.55, 0.63] });
@@ -93,7 +96,7 @@ document.fonts.ready.then(() => {
       if (n !== shown) { shown = n; gsap.to(step, { y: n, duration: motionOK ? 0.6 : 0, ease: 'power3.out', overwrite: true, onUpdate: () => roll(step.y) }); }
     } }));
     ScrollTrigger.refresh();
-  });
+  }, '700%');
 
   /* 7 More work: the picture follows the pointer down the list */
   {
