@@ -104,7 +104,8 @@ html:not(.js) .lake .say{color:var(--moon);font-size:var(--t-m)}
 /* 5 Crossing */
 .cross{height:540vh;background:var(--night);color:#fff}
 .cross h2{position:absolute;left:var(--mx);top:12vh;font-size:14vw;letter-spacing:-.045em;line-height:.9}
-.gl .cross h2{opacity:0}
+.cross h2{transition:opacity .9s}
+.gl .cross .on~h2{opacity:0}
 .cross .say{position:absolute;left:calc(50vw + var(--gap)/2);right:var(--mx);bottom:clamp(24px,4.6vh,48px)}
 .cross .say .m{max-width:20em;margin-bottom:10px;font-size:clamp(22px,1.95vw,36px)}
 .js .cross .say{visibility:hidden}
@@ -258,6 +259,7 @@ html:not(.js) .lake .say{color:var(--moon);font-size:var(--t-m)}
   .trees .map{left:var(--mx);width:auto;padding:38vh 0 17vh}
   .live.streets>canvas{height:64vh}
   .trees .year{font-size:31vw}
+  .cross h2{font-size:27vw;top:15vh;right:0}
   .lake .who{flex-direction:column;gap:2px}
   .more ul{grid-column:1/-1;border:0}
   .more .view{display:none}
