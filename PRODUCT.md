@@ -20,7 +20,7 @@ Personal website of Miral Seneviratne (full name Miral Amendra Seneviratne), an 
 
 ## Positioning
 
-A Sri Lankan planner who models how land is shared and how it changes: towns growing (agent-based and cellular-automata models), fields changing (satellite land-use analysis) and people and elephants living side by side (human–elephant conflict and coexistence). Few planning graduates cover simulation, remote sensing and a serious game at once.
+A Sri Lankan planner who models how land is shared and how it changes: towns growing (agent-based and cellular-automata models), fields changing (satellite land-use analysis) and people and elephants living side by side (human–elephant conflict and coexistence). Few planning graduates cover simulation, remote sensing and interactive learning research at once.
 
 ## Operating Context
 
@@ -32,7 +32,7 @@ All facts come from the user's CV (supplied 2026-12-06). Never add results, metr
 
 - Education: BSc (Hons) Urban Informatics and Planning, University of Moratuwa, May 2022 – May 2026, GPA 3.79. Editor, Town & Country Planning Students' Society (2023–2024). Student Member, Institute of Town Planners Sri Lanka (2023–present). Coursework: spatial analysis & GIS, urban ecology, environmental planning, urban simulation, remote sensing.
 - Experience:
-  - Research Assistant, Sustainable Coexistence Research & Education Network (SCREEN), University of Moratuwa, June 2026 – present. Developing an AI-integrated serious game grounded in behavioural ecology and spatial dynamics, to evaluate scenario-based decision-making and human–elephant coexistence literacy across conflict-prone landscapes.
+  - Research Assistant, Sustainable Coexistence Research & Education Network (SCREEN), University of Moratuwa, June 2026 – present. Research on human–elephant coexistence literacy through interactive, scenario-based learning grounded in behavioural ecology and spatial dynamics.
   - GIS & Spatial Planning Intern, Mahaweli Authority of Sri Lanka, Colombo, Apr – Aug 2025. Land-use assessments and spatial planning inputs for the Thambuttegama and Weli Oya township projects; cadastral boundary documentation and CAD drawings for gazette records (SLD99); GIS mapping, drone imagery processing and LiDAR field surveys in Dambulla.
 - Publication: "From Self-Organization to Regulation: A Bio-Inspired Agent-Based Model for Integrated Urban Planning and Growth Management in Western Province, Sri Lanka." Miral Seneviratne, N.B.S. Madusanka, Priyanwada I. Singhapathirana. Proceedings of the 1st International Online Conference on Urban Sciences (IOCUS 2026), Urban Planning and Design Session, MDPI Sciforum, May 2026. The model is based on the adaptive behaviour of Physarum polycephalum.
 - Research projects:
@@ -49,15 +49,15 @@ All facts come from the user's CV (supplied 2026-12-06). Never add results, metr
 
 ## Brand Commitments
 
-Display name: Miral Seneviratne, leading the first screen. The user wants a soothing, not overwhelming, fully professional page with softly blended colour, plain copy (no clever statements), soft typography (no boxy wide caps) and GSAP motion used gently. Binding exclusions from the user: nothing that looks generated or "AI-sloppy", and no Physarum-, slime-mould-, vein- or network-growth visuals. No logo or palette exists.
+Display name: Miral Amendra, leading the first screen (the paper uses Miral Seneviratne). Present Miral as an urban researcher and planner first. Unreleased project titles and sponsors are never named. The user wants a soothing, not overwhelming, fully professional page with softly blended colour, plain copy (no clever statements), soft typography (no boxy wide caps) and GSAP motion used gently. Binding exclusions from the user: nothing that looks generated or "AI-sloppy", and no Physarum-, slime-mould-, vein- or network-growth visuals. No logo or palette exists.
 
 ## Evidence on Hand
 
-No model outputs, maps, game footage or portrait have been supplied. Do not fabricate project results, collaborators, quotes or awards. Imagery, if any, waits for the user's real material.
+Films, maps, drawings and posters in `public/` are Miral's own project material, supplied for this site. Do not fabricate project results, collaborators, quotes or awards.
 
 ## Product Principles
 
-- Type carries the page; the work is told plainly and specifically.
+- The real films, maps and drawings carry the page; the work is told plainly and specifically.
 - Calm over loud. Nothing competes for attention.
 - Every claim is true and traceable to the CV.
 - The work leads; the person stays plain and reachable.

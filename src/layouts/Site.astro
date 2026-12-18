@@ -1,0 +1,40 @@
+---
+import '@fontsource-variable/inter/opsz.css';
+import '../styles/site.css';
+import font from '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url';
+import { person } from '../data/site';
+interface Props { title: string; description: string; tone?: 'dark' | 'light'; image?: string; page?: string; home?: boolean }
+const { title, description, tone = 'light', image = '/share.jpg', page = '', home = false } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site), at = home ? '' : '/';
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: person.full, alternateName: [person.name, 'Miral Seneviratne'], jobTitle: person.role, url: Astro.site, sameAs: [person.linkedin, person.github], alumniOf: 'University of Moratuwa' });
+---
+<!doctype html>
+<html lang="en" data-tone={tone}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content={new URL(image, Astro.site)}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content={tone === 'dark' ? '#0b1013' : '#ecebe7'}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href={font} as="font" type="font/woff2" crossorigin>
+<slot name="head" />
+{home && <script type="application/ld+json" set:html={ld} is:inline />}
+<script is:inline>document.documentElement.classList.add('js')</script>
+</head>
+<body class={page}>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" id="bar">
+  <a class="brand" href={home ? '#top' : '/'}>{person.name}</a>
+  <nav aria-label="Main"><a href={at + '#work'}>Work</a><a href={at + '#about'}>About</a><a href={at + '#contact'}>Contact</a></nav>
+</header>
+<slot />
+</body>
+</html>

@@ -1,0 +1,16 @@
+---
+import Site from '../../layouts/Site.astro';
+import { work, more } from '../../data/work';
+import { person } from '../../data/site';
+---
+<Site title={`All projects, ${person.name}`} description="Urban planning, spatial analysis, environmental mapping, simulation, film and design work by Miral Amendra." page="case all">
+  <main id="main" class="wrap">
+    <header class="top"><h1 class="d rv">All projects</h1></header>
+    <ul class="tiles">
+      {work.map((w, i) => <li><a href={`/work/${w.slug}/`}><figure class:list={{ contain: w.contain, light: w.light }}><img src={w.thumb} alt={w.alt} width="1600" height="1000" loading={i ? 'lazy' : 'eager'}></figure><div class="tt"><h2 class="n">{w.title}</h2><span class="s">{w.field}</span></div></a></li>)}
+    </ul>
+    {more.map((g) => <section class="rows"><h3>{g.group}</h3><div class="g">{g.items.map(([a, b]) => <div class="r"><span>{a}</span><span>{b}</span></div>)}</div></section>)}
+  </main>
+  <footer class="mini wrap"><a class="link" href="/">{person.name}</a><ul><li><a class="link" href={`mailto:${person.email}`}>Email</a></li><li><a class="link" href={person.linkedin}>LinkedIn</a></li><li><a class="link" href={person.github}>GitHub</a></li></ul></footer>
+  <script>import '../../scripts/site.js';</script>
+</Site>
