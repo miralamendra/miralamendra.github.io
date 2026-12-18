@@ -28,7 +28,7 @@ void main(){
 }`;
 
 let cache;
-const network = () => (cache ||= fetch('/data/streets.json').then((r) => r.json()).then(([pts, edges]) => {
+export const network = () => (cache ||= fetch('/data/streets.json').then((r) => r.json()).then(([pts, edges]) => {
   const g = pts.map(() => []); edges.forEach(([a, b, d]) => { g[a].push([b, d]); g[b].push([a, d]); });
   return { pts, edges, g };
 }));

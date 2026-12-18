@@ -26,7 +26,7 @@ function reel(dir, count) {
   const decode = (i) => { if (!blobs[i] || maps.has(i) || wait.has(i)) return; wait.add(i); createImageBitmap(blobs[i]).then((b) => { wait.delete(i); if (Math.abs(i - want) > 9) b.close(); else maps.set(i, b); }); };
   const load = async () => {
     const order = [...Array(count).keys()].sort((a, b) => (a % 8 ? 1 : 0) - (b % 8 ? 1 : 0) || a - b); let k = 0;
-    await Promise.all(Array.from({ length: 6 }, async () => { while (k < count) { const i = order[k++]; try { blobs[i] = await (await fetch(`/film/${dir}/${pad(i)}.webp`)).blob(); if (Math.abs(i - want) < 7) decode(i); } catch {} } }));
+    await Promise.all(Array.from({ length: 6 }, async () => { while (k < count) { const i = order[k++]; try { blobs[i] = await (await fetch(`/film/${dir}/${pad(i)}.webp`, { priority: 'low' })).blob(); if (Math.abs(i - want) < 7) decode(i); } catch {} } }));
   };
   return { load, at(x) {
     want = Math.round(Math.min(1, Math.max(0, x)) * (count - 1));

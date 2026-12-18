@@ -1,7 +1,12 @@
 /* Maps drawn as dots, straight from the study rasters. */
 import { context, program, fit, whileVisible } from './gl.js';
 
-const load = (src) => new Promise((r) => { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d', { willReadFrequently: true, colorSpace: 'srgb' }); x.drawImage(i, 0, 0); r({ w: i.width, h: i.height, d: x.getImageData(0, 0, i.width, i.height).data }); }; i.src = src; });
+const kept = {};
+export const load = (src) => (kept[src] ||= fetch(src, { priority: 'high' }).then((r) => r.blob()).then((b) => createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })).then((i) => {
+  const c = document.createElement('canvas'); c.width = i.width; c.height = i.height;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0);
+  return { w: i.width, h: i.height, d: x.getImageData(0, 0, i.width, i.height).data };
+}));
 
 // One dot covers this many pixels of the study raster; coarser on phones so a dot is never a hairline.
 const STEP = innerWidth < 900 ? 4 : 3;

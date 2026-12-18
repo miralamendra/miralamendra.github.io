@@ -3,8 +3,8 @@ import { gsap, ScrollTrigger, lines, refreshTone } from './site.js';
 import { motionOK, near } from './gl.js';
 import { lake } from './lake.js';
 import { crossing } from './film.js';
-import { streets } from './streets.js';
-import { growth, forest } from './dots.js';
+import { streets, network } from './streets.js';
+import { growth, forest, load } from './dots.js';
 
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const root = document.documentElement;
@@ -39,7 +39,7 @@ document.fonts.ready.then(() => {
   }
 
   /* The maps are small files: fetch them before the long films ask for the line. */
-  setTimeout(() => ['growth.png', 'forest.png', 'streets.json'].forEach((f) => fetch('/data/' + f, { priority: 'high' }).catch(() => {})), 1200);
+  setTimeout(() => { network(); load('/data/growth.png'); load('/data/forest.png'); }, 900);
 
   /* 2 Streets */
   near($('.walk'), async () => {
