@@ -65,7 +65,7 @@ const here = (h: string) => path === h ? 'page' : kind === 'case' && h === '/' ?
   <div class="col">
     <header class="nav"><div>
       <nav aria-label="Main"><ul>{nav.map(([t, h]) => <li><a class="m" href={h} aria-current={here(h)}>{t}</a></li>)}</ul></nav>
-      <span class="reach"><a class="m mail" href={person.linkedin}>LinkedIn</a><a class="m mail" href={`mailto:${person.email}`}>{person.email}</a></span>
+      <span class="reach"><a class="m mail" href="/about/#contact">Contact</a></span>
     </div></header>
     <main id="main"><slot /></main>
   </div>
