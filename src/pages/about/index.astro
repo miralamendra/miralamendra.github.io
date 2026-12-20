@@ -2,7 +2,7 @@
 import Site from '../../layouts/Site.astro';
 import Me from '../../components/Me.astro';
 import Words from '../../components/Words.astro';
-import { person, experience, education, alongside, tools } from '../../data/site';
+import { person, experience, education, alongside, tools, paper } from '../../data/site';
 ---
 <Site kind="about" title={`About ${person.name}`} description={`${person.name} is a researcher working across urban informatics, immersive game development and graphic design, and a research assistant at the SCREEN Research Centre, University of Moratuwa.`} image="/art/me.webp">
   <Me slot="side" tall />
@@ -10,11 +10,13 @@ import { person, experience, education, alongside, tools } from '../../data/site
     <header class="head"><h1 class="big"><Words text={person.name} /></h1></header>
     <section class="pair"><h2 class="m">About</h2><div class="say">
       <p>I am Miral Seneviratne, a researcher working across urban informatics, immersive game development and graphic design, sometimes one at a time and sometimes all together.</p>
-      <p>I graduated in Urban Informatics and Planning from the University of Moratuwa, and I now work there as a research assistant at the SCREEN Research Centre. My current research looks at how places change and how people and wildlife live with those changes, using maps, models and games to make those changes easier to see.</p>
+      <p>I graduated in Urban Informatics and Planning from the University of Moratuwa, and I now work there as a research assistant at the SCREEN Research Centre. My current research looks at how knowledge of elephant behaviour and coexistence can become game-based learning for children and young professionals, so that development decisions in places shared with elephants are better informed.</p>
+      <p>I am interested in how principles seen in natural systems can help explain, model and improve human ones. My work draws on spatial analysis, computational models and systems thinking.</p>
       <p>Alongside research, I design posters and edit films. <a class="go" href="/work/design/">See design and film</a></p>
     </div></section>
     <section class="pair"><h2 class="m">Experience</h2><ul class="cv">{experience.map(([a, b, c]) => <li><span class="m">{a}</span><b>{b}</b><span>{c}</span></li>)}</ul></section>
     <section class="pair"><h2 class="m">Education</h2><ul class="cv">{education.map(([a, b, c]) => <li><span class="m">{a}</span><b>{b}</b><span>{c}</span></li>)}</ul></section>
+    <section class="pair"><h2 class="m">Publication</h2><ul class="cv"><li><span class="m">May 2026</span><b><a href={paper.url} rel="noopener">{paper.title}</a></b><span>{paper.by}. {paper.venue}</span></li></ul></section>
     <section class="pair"><h2 class="m">Alongside</h2><ul class="cv">{alongside.map(([a, b, c]) => <li><span class="m">{a}</span><b>{b}</b><span>{c}</span></li>)}</ul></section>
     <section class="pair"><h2 class="m">Methods</h2><ul class="cv">{tools.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul></section>
     <section class="pair" id="contact"><div><h2 class="m">Contact</h2></div><div class="say"><p>Write to me about research, planning work, or a project you have in mind.</p><p><a class="mailto" href={`mailto:${person.email}`}>{person.email}</a></p><p><a class="go" href={person.linkedin}>LinkedIn</a><a class="go" href={person.github}>GitHub</a></p></div></section>

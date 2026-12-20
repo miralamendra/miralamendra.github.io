@@ -22,12 +22,13 @@ export const alongside: [string, string, string][] = [
   ['2023 to now', 'Student Member', 'Institute of Town Planners Sri Lanka'],
   ['2024 to now', 'Video editor and graphic designer', 'Freelance'],
   ['2023 to 2024', 'Editor', 'Town and Country Planning Students’ Society'],
+  ['2024 to 2025', 'Media committee member', 'Young Planners Forum'],
 ];
 export const tools: [string, string][] = [
-  ['Spatial analysis', 'ArcGIS Pro, QGIS, Google Earth Engine, spatial statistics'],
-  ['Modelling', 'Agent-based models, cellular automata, network analysis'],
+  ['Spatial analysis', 'ArcGIS Pro, QGIS, Google Earth Engine, spatial statistics, suitability analysis'],
+  ['Modelling', 'Agent-based models, cellular automata, land use conflict analysis'],
   ['Remote sensing', 'Sentinel-2, Landsat, MODIS, LiDAR, elevation models'],
-  ['Code and data', 'Python, GeoPandas, R, machine learning'],
+  ['Code and data', 'Python, GeoPandas, R, machine learning, model explainability'],
   ['Design', 'AutoCAD, SketchUp, Blender, Illustrator, Photoshop'],
   ['Languages', 'Sinhala, English'],
 ];
