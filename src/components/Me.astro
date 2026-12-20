@@ -1,9 +1,16 @@
 ---
-/* The portrait: photograph, and contour lines that follow its outline */
+/* The portrait: the scene card, contour lines that follow the outline, and the photograph on top.
+   `tall` is the panel version: a 2:3 picture whose lines fill the dark space above the card. */
 import rings from '../data/rings.json';
+import tallRings from '../data/rings-tall.json';
+interface Props { tall?: boolean }
+const { tall } = Astro.props;
+const bg = tall ? 'me-tall-bg' : 'me-bg', cut = tall ? 'me-tall-cut' : 'me-cut', paths = tall ? tallRings : rings;
+const big = tall ? 1200 : 1600, small = tall ? 700 : 900, h = tall ? 1800 : 1600;
+const set = (n: string, x: string) => `/art/${n}-s.${x} ${small}w, /art/${n}.${x} ${big}w`;
 ---
-<div class="me">
-  <picture><source type="image/avif" srcset="/art/me-bg-s.avif 900w, /art/me-bg.avif 1600w" sizes="(max-width:860px) 120vw, 900px" /><img src="/art/me-bg.webp" srcset="/art/me-bg-s.webp 900w, /art/me-bg.webp 1600w" sizes="(max-width:860px) 120vw, 900px" alt="" width="1600" height="1600" fetchpriority="high"></picture>
-  <svg class="rings" viewBox="0 0 1700 1700" preserveAspectRatio="xMidYMin slice" aria-hidden="true">{rings.map((d, i) => <path d={d} pathLength="1" style={`--i:${i};opacity:${Math.max(0.2, 1 - i * 0.1)}`} />)}</svg>
-  <picture><source type="image/avif" srcset="/art/me-cut-s.avif 900w, /art/me-cut.avif 1600w" sizes="(max-width:860px) 120vw, 900px" /><img class="cut" src="/art/me-cut.webp" srcset="/art/me-cut-s.webp 900w, /art/me-cut.webp 1600w" sizes="(max-width:860px) 120vw, 900px" alt="Miral Seneviratne, smiling, in a graduation gown with an orange garland" width="1600" height="1600" fetchpriority="high"></picture>
+<div class:list={['me', { tall }]}>
+  <picture><source type="image/avif" srcset={set(bg, 'avif')} sizes="(max-width:860px) 100vw, 40vw" /><img src={`/art/${bg}.webp`} srcset={set(bg, 'webp')} sizes="(max-width:860px) 100vw, 40vw" alt="" width={big} height={h} fetchpriority="high"></picture>
+  <svg class="rings" viewBox={tall ? '0 0 1700 2550' : '0 0 1700 1700'} preserveAspectRatio={tall ? 'xMidYMax slice' : 'xMidYMin slice'} aria-hidden="true">{paths.map((d, i) => <path d={d} pathLength="1" style={`--i:${i};opacity:${Math.max(0.14, 1 - i * 0.055)}`} />)}</svg>
+  <picture><source type="image/avif" srcset={set(cut, 'avif')} sizes="(max-width:860px) 100vw, 40vw" /><img class="cut" src={`/art/${cut}.webp`} srcset={set(cut, 'webp')} sizes="(max-width:860px) 100vw, 40vw" alt="Miral Seneviratne, smiling, in a white T-shirt" width={big} height={h} fetchpriority="high"></picture>
 </div>

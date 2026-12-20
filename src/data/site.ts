@@ -14,13 +14,14 @@ export const nav: [string, string][] = [['Work', '/'], ['About', '/about/']];
 export const experience: [string, string, string][] = [
   ['2026 to now', 'Research Assistant', 'Sustainable Coexistence Research & Education Network, University of Moratuwa'],
   ['2025', 'GIS and Spatial Planning Intern', 'Mahaweli Authority of Sri Lanka'],
-  ['2022 to 2026', 'BSc (Hons) Urban Informatics and Planning', 'University of Moratuwa, GPA 3.79'],
+];
+export const education: [string, string, string][] = [
+  ['2022 to 2026', 'BSc (Hons) Urban Informatics and Planning, First Class', 'University of Moratuwa'],
 ];
 export const alongside: [string, string, string][] = [
   ['2023 to now', 'Student Member', 'Institute of Town Planners Sri Lanka'],
   ['2024 to now', 'Video editor and graphic designer', 'Freelance'],
   ['2023 to 2024', 'Editor', 'Town and Country Planning Students’ Society'],
-  ['2023 and 2024', 'Co-lead editor, then lead editor', 'Sankalana, the department’s event'],
 ];
 export const tools: [string, string][] = [
   ['Spatial analysis', 'ArcGIS Pro, QGIS, Google Earth Engine, spatial statistics'],
