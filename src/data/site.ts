@@ -1,24 +1,15 @@
 /* Who, where and when. Facts from the CV only. */
 export const person = {
-  name: 'Miral Amendra',
+  name: 'Miral Seneviratne',
   full: 'Miral Amendra Seneviratne',
-  role: 'Urban researcher and planner',
+  role: 'Researcher in urban informatics and planning',
   place: 'Sri Lanka',
   email: 'miralamendra@gmail.com',
   linkedin: 'https://www.linkedin.com/in/miral-amendra',
   github: 'https://github.com/miralamendra',
 };
 
-export const nav: [string, string][] = [['Work', '/'], ['Index', '/work/'], ['Research', '/research/'], ['About', '/about/']];
-
-/* The index is sorted by these. */
-export type StrandId = 'places' | 'people' | 'land' | 'making';
-export const strands: { id: StrandId; title: string; intro: string }[] = [
-  { id: 'places', title: 'How places grow', intro: 'Towns spread along roads and into fields. I map where that has happened, and build models that test why.' },
-  { id: 'people', title: 'How people move', intro: 'Commuters, hospital visitors and people on foot need different things from a street. I study what they can reach, and how long it takes.' },
-  { id: 'land', title: 'How we share the land', intro: 'Villages, farms, forests and elephants depend on the same ground. My current research looks at how children can learn to live there safely.' },
-  { id: 'making', title: 'Design, film and code', intro: 'Posters, short films and small programs, made alongside the planning work.' },
-];
+export const nav: [string, string][] = [['Work', '/'], ['About', '/about/']];
 
 export const experience: [string, string, string][] = [
   ['2026 to now', 'Research Assistant', 'Sustainable Coexistence Research & Education Network, University of Moratuwa'],

@@ -1,36 +1,29 @@
-/* Sri Lanka's forest, drawn cell by cell from the study raster. Ten decades, packed as bits. */
+/* Sri Lanka's forest, one decade at a time, in the study's own colours. The picture holds ten decades as bits, and the land
+   with its tanks cut out. A place turns red as its forest goes, and blue as it returns,
+   as a soft front passes from north to south. */
 import { context, program, fit, whileVisible } from './gl.js';
 
-async function raster(src) {
-  const i = await createImageBitmap(await (await fetch(src)).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
-  const c = document.createElement('canvas'); c.width = i.width; c.height = i.height;
-  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0);
-  return { w: i.width, h: i.height, d: x.getImageData(0, 0, i.width, i.height).data };
-}
-
 export async function forest(canvas) {
-  const { w, h, d } = await raster('/data/forest.png'), S = innerWidth < 900 ? 3 : 2, out = [];
-  for (let y = 0; y < h; y += S) for (let x = 0; x < w; x += S) {
-    const i = (y * w + x) * 4; if (d[i + 2] < 128) continue;
-    out.push(x / S, y / S, d[i] + (Math.round(d[i + 1] / 40) << 8), Math.random());
-  }
+  const map = await createImageBitmap(await (await fetch('/data/forest.png')).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
   const gl = context(canvas, { premultipliedAlpha: true }); if (!gl) return null;
-  const { p, u } = program(gl, `in vec4 aP; uniform vec2 uRes; uniform vec3 uGrid; uniform float uY; out vec3 vC;
-  float bit(int b,int i){return float((b>>i)&1);}
-  void main(){
-    int b=int(aP.z+.5), i=int(floor(uY)), j=min(i+1,9); float f=smoothstep(aP.w*.6,aP.w*.6+.4,fract(uY));
-    float was=bit(b,0), now=mix(bit(b,i),bit(b,j),f);
-    vC=mix(mix(vec3(.984,.851,.776),vec3(1.,.71,.18),was),vec3(.878,.129,.541),now);
-    float P=uGrid.z; vec2 o=(uRes-uGrid.xy*P)*.5, c=o+(aP.xy+.5)*P; gl_PointSize=ceil(P)+.5; gl_Position=vec4(c.x/uRes.x*2.-1.,1.-c.y/uRes.y*2.,0.,1.);
-  }`, `in vec3 vC; out vec4 o; void main(){o=vec4(vC,1.);}`);
-  gl.bindVertexArray(gl.createVertexArray()); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.STATIC_DRAW);
-  const l = gl.getAttribLocation(p, 'aP'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 0, 0);
-  const st = { year: 0 }, W = w / S, H = h / S; let key = '';
+  const { p, u } = program(gl, `void main(){ vec2 c=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.; gl_Position=vec4(c,0.,1.); }`, `
+  uniform highp sampler2D uMap; uniform vec2 uRes; uniform float uY; out vec4 o;
+  float bit(int b,int i){ return float((b>>i)&1); }
+  float hash(vec2 c){ return fract(sin(dot(c,vec2(127.1,311.7)))*43758.5453); }
+  vec4 at(vec2 q){
+    vec2 size=vec2(textureSize(uMap,0)); ivec2 c=ivec2(clamp(q,vec2(0.),vec2(.9999))*size); vec3 t=texelFetch(uMap,c,0).rgb;
+    int b=int(t.r*255.+.5)+(int(t.g*255./60.+.5)<<8), i=int(floor(uY)), j=min(i+1,9); float f=clamp((fract(uY)*1.4-(float(c.y)+.5)/size.y-hash(floor(vec2(c)/5.))*.05+.05)/.4,0.,1.);
+    float x=bit(b,i), y=bit(b,j), d=y-x; vec3 land=vec3(.286,.286,.294), wood=vec3(0.,1.,.53), from=mix(land,wood,x), to=mix(land,wood,y), mark=d<0.?vec3(1.,.294,.078):vec3(.23,.3,1.);
+    return vec4(abs(d)<.5?to:f<.35?mix(from,mark,f/.35):mix(mark,to,smoothstep(.55,1.,f)),1.)*t.b;
+  }
+  void main(){ vec4 s=vec4(0.); for(int k=0;k<4;k++) s+=at(vec2(gl_FragCoord.x+float(k&1)*.5-.25,uRes.y-gl_FragCoord.y+float(k>>1)*.5-.25)/uRes); o=s*.25; }`);
+  gl.bindVertexArray(gl.createVertexArray()); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, map); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
+  for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
+  const st = { year: 0 }; let key = '';
   whileVisible(canvas, () => {
     const f = fit(canvas, 2), k = [f.w, f.h, f.d, st.year].join(); if (k === key) return; key = k;
-    gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(p);
-    gl.uniform2f(u('uRes'), canvas.width, canvas.height); gl.uniform3f(u('uGrid'), W, H, Math.min(canvas.width / W, canvas.height / H)); gl.uniform1f(u('uY'), Math.min(8.999, st.year));
-    gl.drawArrays(gl.POINTS, 0, out.length / 4);
+    gl.viewport(0, 0, canvas.width, canvas.height); gl.useProgram(p); gl.uniform2f(u('uRes'), canvas.width, canvas.height); gl.uniform1f(u('uY'), Math.min(9, st.year)); gl.drawArrays(gl.TRIANGLES, 0, 3);
   });
   return st;
 }

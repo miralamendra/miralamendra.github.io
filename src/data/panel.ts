@@ -11,6 +11,6 @@ export const quotes: [string, string][] = [
   ['Houses make a town, but citizens a city.', 'Jean-Jacques Rousseau, The Social Contract'],
   ['The clearest way into the Universe is through a forest wilderness.', 'John Muir, John of the Mountains'],
 ];
-export const current = { text: 'Research on how children in Sri Lanka can learn to live alongside elephants.', by: 'Research Assistant, University of Moratuwa', href: '/work/coexistence/' };
-const card = ['BEGIN:VCARD', 'VERSION:3.0', 'N:Amendra;Miral', `FN:${person.name}`, 'TITLE:Urban researcher and planner', `EMAIL:${person.email}`, 'URL:https://miralamendra.github.io', 'END:VCARD', ''].join('\r\n');
+export const current = { text: 'A playable learning tool for knowledge of elephant behaviour and empathy for coexistence.', by: 'Research Assistant, SCREEN, University of Moratuwa', href: '/work/coexistence/' };
+const card = ['BEGIN:VCARD', 'VERSION:3.0', 'N:Amendra;Miral', `FN:${person.name}`, 'TITLE:Researcher in urban informatics and planning', `EMAIL:${person.email}`, 'URL:https://miralamendra.github.io', 'END:VCARD', ''].join('\r\n');
 export const vcard = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(card);

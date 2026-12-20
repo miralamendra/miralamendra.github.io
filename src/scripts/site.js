@@ -7,7 +7,7 @@ if (!still) document.querySelectorAll('.rows dt').forEach((e, i) => setTimeout((
 
 /* Tiles */
 const tiles = document.querySelectorAll('.tile:not(.hero)');
-const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); const i = e.target.querySelector(':scope > img'); i && !i.complete ? i.addEventListener('load', () => e.target.classList.add('seen'), { once: true }) : 0; i && !i.complete ? setTimeout(() => e.target.classList.add('seen'), 1500) : e.target.classList.add('seen'); } }, { rootMargin: '0px 0px -6% 0px' });
+const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); const i = e.target.querySelector(':scope > img, :scope > picture > img'); i && !i.complete ? i.addEventListener('load', () => e.target.classList.add('seen'), { once: true }) : 0; i && !i.complete ? setTimeout(() => e.target.classList.add('seen'), 1500) : e.target.classList.add('seen'); } }, { rootMargin: '0px 0px -6% 0px' });
 tiles.forEach((t) => io.observe(t));
 
 /* The menu steps aside on the way down and returns on the way up */
@@ -24,5 +24,11 @@ if (!body.classList.contains('home')) {
 }
 for (const v of document.querySelectorAll('video')) {
   if (still) { v.controls = true; continue; }
-  new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.25 }).observe(v);
+  new IntersectionObserver((es) => { const e = es[es.length - 1]; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.25 }).observe(v);
+}
+
+/* Steps: the pill follows the pressed button, whoever pressed it */
+for (const row of document.querySelectorAll('.years')) {
+  const place = () => { const b = row.querySelector('[aria-pressed="true"]'); if (!b || !row.offsetWidth) return; row.style.setProperty('--px', `${b.offsetLeft}px`); row.style.setProperty('--pw', `${b.offsetWidth}px`); row.style.setProperty('--po', '1'); };
+  new MutationObserver(place).observe(row, { subtree: true, attributeFilter: ['aria-pressed'] }); new ResizeObserver(place).observe(row); place();
 }

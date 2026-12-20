@@ -3,16 +3,33 @@ import Pic from './Pic.astro';
 import { legends, type Tile } from '../data/work';
 interface Props { t: Tile }
 const { t } = Astro.props, half = 'half' in t && t.half;
-const legend = t.t === 'maps' ? t.legend : t.t === 'streets' ? legends.streets : t.t === 'forest' ? legends.forest : undefined;
+const legend = t.t === 'maps' || t.t === 'seq' ? t.legend : t.t === 'streets' ? legends.streets : t.t === 'forest' ? legends.forest : undefined;
+const on = t.t === 'maps' || t.t === 'seq' ? t.on : undefined;
 const years = [...Array(10)].map((_, i) => 1929 + i * 10);
+/* A set of maps is never taller than the window. --k is its width for each unit of height, --row the height its captions need. */
+const size = (n: number, boxes: { w: number; h: number; cap?: string; scale?: string[] }[]) => {
+  let tall = 0, rows = 0; for (let i = 0; i < boxes.length; i += n) { tall += Math.max(...boxes.slice(i, i + n).map((b) => b.h / b.w)); rows++; }
+  return `--n:${n};--k:${(n / tall).toFixed(4)};--row:${rows * (boxes.some((b) => b.cap) ? 33 : 0) + rows * (boxes.some((b) => b.scale) ? 27 : 0) + (rows - 1) * 32}px`;
+};
+const single = (t.t === 'maps' && t.items.length === 1) || (t.t === 'seq' && t.rows.length === 1) || t.t === 'forest';
+const ramp = (c: string[]) => `background:linear-gradient(90deg,${c.join()})`;
 ---
-{t.t === 'pic' && <figure class:list={['tile', { half }]}><Pic p={t} sizes={half ? '(max-width:860px) 96vw, 29vw' : '(max-width:860px) 96vw, 58vw'} /></figure>}
-{t.t === 'text' && <section class:list={['tile txt', { half }]}><h2 class="mid">{t.h}</h2><div>{t.p.map((p) => <p>{p}</p>)}</div></section>}
-{t.t === 'video' && <div class:list={['tile', { half }]}><video src={t.src} poster={t.poster} width={t.w} height={t.h} muted loop playsinline preload="metadata" aria-label={t.alt}></video></div>}
-{(t.t === 'maps' || t.t === 'streets' || t.t === 'forest') && <div class="tile maps">
-  {t.t === 'maps' && <div class="set" style={`--n:${t.items.length}`}>{t.items.map((i) => <figure><img src={i.src} alt={i.alt} width={i.w} height={i.h} loading="lazy"><figcaption class="m">{i.cap}</figcaption></figure>)}</div>}
+{t.t === 'pic' && <figure class:list={['tile', { half, whole: t.whole }]}><Pic p={t} sizes={half ? '(max-width:860px) 96vw, 29vw' : '(max-width:860px) 96vw, 58vw'} /></figure>}
+{t.t === 'text' && <section class:list={['tile txt', { half }]}><h2 class="mid">{t.h}</h2><div>{t.p.map((p) => <p>{p}</p>)}{t.links && <p class="links">{t.links.map(([a, b]) => <a class="go" href={b}>{a}</a>)}</p>}</div></section>}
+{t.t === 'steps' && <section class="tile txt"><h2 class="mid">{t.h}</h2><dl class="steps-list">{t.items.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></section>}
+{t.t === 'list' && <section class="tile sheet shorter"><h2 class="mid">{t.h}</h2><ul class="list">{t.items.map(([a, b]) => <li><div><b>{a}</b><small>{b}</small></div></li>)}</ul></section>}
+{t.t === 'yt' && <figure class:list={['tile yt', { half: t.half }]}><button type="button" data-yt={t.id} aria-label={`Play: ${t.alt}`}><img src={`https://i.ytimg.com/vi/${t.id}/maxresdefault.jpg`} alt={t.alt} width="1280" height="720" loading="lazy" decoding="async"><i aria-hidden="true"></i></button></figure>}
+{t.t === 'video' && <div class:list={['tile', { half }]}><video src={t.src} poster={t.poster} width={t.w} height={t.h} muted loop playsinline preload="none" aria-label={t.alt}></video></div>}
+{(t.t === 'maps' || t.t === 'seq' || t.t === 'streets' || t.t === 'forest') && <div class:list={['tile maps', t.t === 'forest' ? 'night' : on, { single, keyed: !!legend, keys2: !!legend && legend.length > 4, stepped: t.t === 'seq' || t.t === 'forest', scaled: t.t === 'seq' && !!(t.scale || t.ramps) }]}>
+  {t.t === 'maps' && <div class:list={['set', { one: t.cols === 1 }]} style={size(t.cols ?? t.items.length, t.items)}>{t.items.map((i, n) => <figure style={`--i:${n}`}><img src={i.src} srcset={i.w > 1100 && i.src.includes('/m/') ? `${i.src.replace('.webp', '-s.webp')} 900w, ${i.src} ${i.w}w` : undefined} sizes={i.w > 1100 ? `(max-width:860px) 96vw, ${Math.round(58 / (t.cols ?? t.items.length))}vw` : undefined} alt={i.alt} width={i.w} height={i.h} loading="lazy" decoding="async">{i.cap && <figcaption class="m">{i.cap}</figcaption>}{i.scale && <p class="ramp m">{i.ends && <span>{i.ends[0]}</span>}<i style={ramp(i.scale)}></i>{i.ends && <span>{i.ends[1]}</span>}</p>}</figure>)}</div>}
+  {t.t === 'seq' && <div class:list={['seq', t.wipe]} data-seq data-pace={t.pace ?? 1800} style={size(t.rows.length, t.rows.map((r) => ({ w: t.w, h: t.h, cap: r.cap }))) + (t.rows.length === 1 && t.w < 900 ? `;max-width:${Math.round(t.w * 1.1)}px;margin-inline:auto;width:100%` : '')}>
+    <div class="set">{t.rows.map((r) => <figure role="img" aria-label={r.alt}><div class="stack" style={`aspect-ratio:${t.w}/${t.h}`}>{r.src.map((s, i) => <img src={s} class:list={{ on: i === 0 }} alt="" width={t.w} height={t.h} loading="lazy" decoding="async">)}</div>{r.cap && <figcaption class="m">{r.cap}</figcaption>}</figure>)}</div>
+    <div class:list={['years m', { few: t.steps.length < 7 }]} role="group" aria-label="Choose a map">{t.steps.map((y, i) => <button type="button" aria-pressed={String(i === 0)}>{y}</button>)}</div>
+    {t.scale && <p class="ramp m">{t.ends && <span>{t.ends[0]}</span>}<i style={ramp(t.scale)}></i>{t.ends && <span>{t.ends[1]}</span>}</p>}
+    {t.ramps && t.ramps.map((r, i) => <p class="ramp m" data-i={i} hidden={i > 0}><span>{r.ends[0]}</span><i style={ramp(r.scale)}></i><span>{r.ends[1]}</span></p>)}
+  </div>}
   {t.t === 'streets' && <div class="live streets" data-live="streets"><img src="/art/streets-flat.webp" alt="" width="1600" height="1100" loading="lazy"><canvas role="img" aria-label="Streets of central Colombo, coloured by how soon they can be reached on foot"></canvas><i class="from" aria-hidden="true"></i></div>}
-  {t.t === 'forest' && <div class="live forest" data-live="forest"><img src="/art/forest-flat.webp" alt="" width="960" height="1656" loading="lazy"><canvas role="img" aria-label="Forest cover in Sri Lanka, one decade at a time"></canvas></div>}
+  {t.t === 'forest' && <div class="live forest" data-live="forest"><img src="/art/m/for-2019.webp" alt="" width="640" height="1040" loading="lazy"><canvas role="img" aria-label="Forest cover in Sri Lanka, one decade at a time"></canvas></div>}
   {t.t === 'forest' && <div class="years m" role="group" aria-label="Year">{years.map((y) => <button type="button" aria-pressed={y === 2019 ? 'true' : 'false'}>{y}</button>)}</div>}
   {legend && <ul class="legend m">{legend.map(([n, c]) => <li><i style={`--c:${c}`}></i>{n}</li>)}</ul>}
 </div>}

@@ -15,9 +15,9 @@ Pushing to `main` builds and deploys the site to GitHub Pages (`.github/workflow
 
 - `src/data/site.ts` name, menu, experience, methods, paper
 - `src/data/work.ts` every project page, and the list of smaller projects
-- `src/pages/` home (the wheel), index (`work/`), project pages, research, about
+- `src/pages/` home (nine pictures), project pages, about
 - `src/components/Me.astro` the portrait with its contour lines and callouts
-- `src/scripts/home.js` the wheel and the opening
+- `src/scripts/home.js` the nine pictures and the opening
 - `src/components/Panel.astro`, `src/scripts/panel/` the left panel: quote, work now, year clock, contact
 - `src/scripts/streets.js`, `dots.js` the walking map and the forest map
 - `public/art/` pictures, each with a smaller `-s` copy for phones

@@ -37,7 +37,7 @@ export function panel(box) {
   const size = () => {
     const W = host.clientWidth, H = host.clientHeight, w = box.clientWidth, h = box.clientHeight, r = devicePixelRatio || 1, d = fine ? Math.min(3, r < 2 ? r * 2 : r) : Math.min(1.5, r); if (S.W === W && S.H === H && S.w === w && S.h === h && S.d === d) return;
     const p = box.getBoundingClientRect(), o = host.getBoundingClientRect(), small = innerWidth <= 860 && w < 420, y = p.top - o.top; Object.assign(S, { W, H, w, h, d, small }); c.width = Math.round(W * d); c.height = Math.round(H * d); c.style.cssText = `left:${o.left - p.left}px;top:${-y}px;width:${W}px;height:${H}px`;
-    S.R = Math.min(w * (small ? 0.5 : 0.49), h * (small ? 0.46 : 0.45)); S.cx = p.left - o.left + w / 2; S.cy = Math.min(y + h - S.R * (small ? 1.06 : 0.98), y + h * (small ? 0.54 : 0.57)); box.style.setProperty('--r', S.R + 'px'); box.style.setProperty('--cy', S.cy - y + 'px');
+    S.R = Math.min(w * (small ? 0.5 : 0.49), h * (small ? 0.46 : 0.45)); S.cx = p.left - o.left + w / 2; S.cy = Math.min(y + h - S.R * (small ? 1.06 : 0.98), y + h * (small ? 0.54 : 0.57)); box.style.setProperty('--ring', S.R + 'px'); box.style.setProperty('--cy', S.cy - y + 'px');
   };
   return (dt) => {
     if (!still && !paused) { t += dt; if (t > HOLD[i]) go(i + 1); }

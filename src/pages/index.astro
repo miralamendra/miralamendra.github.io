@@ -1,22 +1,21 @@
 ---
 import Site from '../layouts/Site.astro';
-import Pic from '../components/Pic.astro';
 import Panel from '../components/Panel.astro';
-import { work } from '../data/work';
+import { nine } from '../data/work';
 import { person } from '../data/site';
-const me = { src: '/art/me.webp', alt: '', w: 1600, h: 1600 };
-const wheel = [{ href: '/about/', cat: 'Profile', name: person.name, art: me }, ...work.map((w) => ({ href: `/work/${w.slug}/`, cat: w.cat, name: w.title, art: w.art }))];
+import fs from 'node:fs';
+const avif = (s: string) => ['-c', '-s', ''].every((k) => fs.existsSync(`public${s}${k}.avif`));
+/* The main colour of each picture stands in until it arrives */
+const tone: Record<string, string> = { about: '#564f7e', coexistence: '#653365', 'urban-growth': '#394099', 'forest-cover': '#413f93', overlap: '#202c34', 'aether-urban': '#7d4b97', other: '#b6728b', 'ragama-market': '#98798b', design: '#4c4c68' };
 ---
-<Site kind="home" title={`${person.name}, urban researcher and planner in Sri Lanka`} description="Miral Amendra is an urban researcher and planner in Sri Lanka, working with maps, models and film on how towns, farms and forests share the same land.">
+<Site kind="home" title={`${person.name}, researcher in urban informatics and planning`} description="Miral Seneviratne is a researcher in Sri Lanka working across urban informatics, immersive game development and graphic design.">
   <Fragment slot="side">
     <p class="ends m"><span>{person.name}</span><span>{person.place}</span></p>
     <Panel />
-    <div class="who"><h1>{person.name}</h1> is an urban researcher and planner. I study how towns, farms and forests share the same land.</div>
+    <div class="who"><h1>{person.name}</h1> is a researcher working across urban informatics, immersive game development and graphic design, sometimes one at a time and sometimes all together.</div>
   </Fragment>
-  <section class="stage" aria-label="Selected work">
-    <div class="slides">{wheel.map((s, i) => <div class="slide"><Pic p={s.art} sizes="(max-width:860px) 62vw, 60vw" alt="" eager={i === 0} /></div>)}</div>
-    <div class="shade"></div>
-    <ul class="names">{wheel.map((s) => <li><a href={s.href} draggable="false"><span>{s.cat}</span><span>{s.name}</span></a></li>)}</ul>
+  <section class="nine" aria-label="Projects">
+    {nine.map((c) => <a class:list={['cell', { mine: c.slug === 'about' }]} href={c.href} data-slug={c.slug} style={`background-color:${tone[c.slug]}`}><picture>{avif(c.src) && <source type="image/avif" srcset={`${c.src}-c.avif 600w, ${c.src}-s.avif 900w, ${c.src}.avif 1600w`} sizes="(max-width:860px) 34vw, max(34vw, 57vh)" />}<img src={`${c.src}-s.webp`} srcset={`${c.src}-c.webp 600w, ${c.src}-s.webp 900w, ${c.src}.webp 1600w`} sizes="(max-width:860px) 34vw, max(34vw, 57vh)" alt="" width="900" height="900" fetchpriority={c.slug === 'about' ? 'high' : undefined} decoding="async" draggable="false"></picture><span class="nm"><b>{c.name}</b><span class="m">{c.what}</span></span></a>)}
   </section>
   <script>import '../scripts/home.js';</script>
 </Site>

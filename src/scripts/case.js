@@ -26,7 +26,7 @@ if (el) near(el, async () => {
     if (!F) return;
     const press = (i) => buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
     const go = (i, s, ease) => to(F.year, i, s * T, ease, (v) => { F.year = v; press(Math.round(v)); }, () => press(i));
-    el.classList.add('on'); go(9, 6);
-    buttons.forEach((b, i) => b.addEventListener('click', () => go(i, Math.min(1.8, 0.4 + Math.abs(F.year - i) * 0.2), sine)));
+    el.classList.add('on'); go(9, 6.5);
+    buttons.forEach((b, i) => b.addEventListener('click', () => go(i, Math.min(3, 0.7 + Math.abs(F.year - i) * 0.35), sine)));
   }
 }, '0%');

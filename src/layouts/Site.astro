@@ -3,10 +3,10 @@ import '@fontsource-variable/inter/opsz.css';
 import '../styles/site.css';
 import font from '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url';
 import { person, nav } from '../data/site';
-interface Props { title: string; description: string; image?: string; kind: 'home' | 'case' | 'index' | 'research' | 'about' | 'lost'; sheet?: string }
+interface Props { title: string; description: string; image?: string; kind: 'home' | 'case' | 'about' | 'lost'; sheet?: string }
 const { title, description, image = '/share.jpg', kind, sheet } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site), path = Astro.url.pathname;
-const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: person.full, alternateName: [person.name, 'Miral Seneviratne'], jobTitle: person.role, image: new URL('/art/head.webp', Astro.site), url: Astro.site, sameAs: [person.linkedin, person.github], alumniOf: 'University of Moratuwa' });
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: person.full, alternateName: [person.name, 'Miral Amendra'], jobTitle: person.role, image: new URL('/art/head.webp', Astro.site), url: Astro.site, sameAs: [person.linkedin, person.github], alumniOf: 'University of Moratuwa' });
 const rules = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*.*' } }] }, eagerness: 'moderate' }] });
 const here = (h: string) => path === h ? 'page' : kind === 'case' && h === '/' ? 'true' : undefined;
 ---
@@ -34,20 +34,26 @@ const here = (h: string) => path === h ? 'page' : kind === 'case' && h === '/' ?
 {kind === 'home' && <script type="application/ld+json" set:html={ld} is:inline />}
 <script type="speculationrules" set:html={rules} is:inline />
 <script is:inline>
-/* Runs before the first paint: which picture the homepage starts on, and which one carries over to the next page. */
+/* Runs before the first paint: whether the homepage opens with the portrait, and which picture carries over to the next page. */
 (function () {
   var root = document.documentElement, S = sessionStorage, slug = function (u) { var m = u && new URL(u).pathname.match(/^\/work\/([^/]+)\/?$/); return m && m[1]; };
   root.classList.add('js');
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   try { if (location.pathname === '/' && !still && !S.getItem('seen')) root.classList.add('intro'); S.setItem('seen', '1'); } catch (_) {}
+  /* If the rest of the page is slow to arrive, the opening is left out and the picture simply shows */
+  if (location.pathname === '/') { root.classList.add('home-wait'); setTimeout(function () { if (root.classList.contains('home-wait')) root.classList.remove('intro'); }, 1500); }
   var seen = function (el) { if (!el) return false; var b = el.getBoundingClientRect(); return b.bottom > 40 && b.top < innerHeight - 40; };
   var move = function (from, to) { if (from) from.style.viewTransitionName = 'none'; if (to) to.style.viewTransitionName = 'stage'; };
   addEventListener('pageswap', function (e) {
-    var s = slug(location.href); try { if (s) S.setItem('at', s); } catch (_) {}
-    if (!e.viewTransition) return;
+        if (!e.viewTransition) return;
     var hero = document.querySelector('.hero'), next = document.querySelector('.next'), to = e.activation && slug(e.activation.entry.url);
     if (next && to && next.dataset.slug === to && seen(next)) { move(hero, next); e.viewTransition.finished.finally(function () { next.style.viewTransitionName = ''; hero.style.viewTransitionName = ''; }); }
     else if (hero && !seen(hero)) { move(hero); e.viewTransition.finished.finally(function () { hero.style.viewTransitionName = ''; }); }
+  });
+  /* Closing a project puts its picture back in its place among the nine */
+  addEventListener('pagereveal', function (e) {
+    var from = e.viewTransition && location.pathname === '/' && window.navigation && navigation.activation && navigation.activation.from, s = from && slug(from.url), c = s && document.querySelector('.cell[data-slug="' + s + '"]');
+    if (c) { c.style.viewTransitionName = 'stage'; e.viewTransition.finished.finally(function () { c.style.viewTransitionName = ''; }); }
   });
 })();
 </script>
@@ -59,7 +65,7 @@ const here = (h: string) => path === h ? 'page' : kind === 'case' && h === '/' ?
   <div class="col">
     <header class="nav"><div>
       <nav aria-label="Main"><ul>{nav.map(([t, h]) => <li><a class="m" href={h} aria-current={here(h)}>{t}</a></li>)}</ul></nav>
-      <a class="m mail" href={`mailto:${person.email}`}>{person.email}</a>
+      <span class="reach"><a class="m mail" href={person.linkedin}>LinkedIn</a><a class="m mail" href={`mailto:${person.email}`}>{person.email}</a></span>
     </div></header>
     <main id="main"><slot /></main>
   </div>

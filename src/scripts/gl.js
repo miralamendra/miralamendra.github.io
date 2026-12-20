@@ -28,13 +28,13 @@ export function fit(canvas, cap = 2) {
 export function whileVisible(el, fn, margin = '10%') {
   let on = false, id = 0;
   const loop = (t) => { if (!on) return; fn(t / 1000); id = requestAnimationFrame(loop); };
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting === on) return;
+  new IntersectionObserver((es) => {
+    const e = es[es.length - 1]; if (e.isIntersecting === on) return;
     on = e.isIntersecting; cancelAnimationFrame(id);
     if (on) id = requestAnimationFrame(loop);
   }, { rootMargin: margin }).observe(el);
 }
 export const near = (el, fn, margin = '150%') => {
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); fn(); } }, { rootMargin: margin });
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: margin });
   io.observe(el);
 };
