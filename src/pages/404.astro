@@ -1,7 +1,9 @@
 ---
 import Site from '../layouts/Site.astro';
+import { person } from '../data/site';
+import Pic from '../components/Pic.astro';
 ---
-<Site title="Page not found, Miral Amendra" description="This page does not exist." page="case">
-  <main id="main"><header class="top wrap grid"><h1 class="d">Nothing here</h1><p class="m">This page has moved or never existed.</p><p class="links"><a class="link" href="/">Home</a><a class="link" href="/work/">All projects</a></p></header></main>
-  <script>import '../scripts/site.js';</script>
+<Site kind="lost" title={`Page not found, ${person.name}`} description="This page does not exist.">
+  <Fragment slot="side"><p class="ends m"><span>404</span></p><div class="foot"><h1 class="big">This page does not exist</h1><p><a class="go" href="/">See the work</a><a class="go" href="/work/">All projects</a></p></div></Fragment>
+  <div class="tiles"><figure class="tile hero"><Pic p={{ src: '/art/night.webp', alt: '', w: 1600, h: 1600 }} sizes="(max-width:860px) 120vw, 60vw" eager /></figure></div>
 </Site>

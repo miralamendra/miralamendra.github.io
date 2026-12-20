@@ -1,0 +1,16 @@
+---
+/* The portrait: photograph, contour lines that follow its outline, and three facts */
+import rings from '../data/rings.json';
+/* Places are in the picture's own 1700 x 1700 units, so the lines stay on their marks at every size */
+const tags: { text: string[]; side: 'l' | 'r'; y: number; x: number; drop?: number }[] = [
+  { text: ['Urban researcher', 'and planner'], side: 'l', y: 930, x: 655 },
+  { text: ['BSc (Hons) Urban', 'Informatics and Planning'], side: 'l', y: 1250, x: 590, drop: 250 },
+  { text: ['University', 'of Moratuwa'], side: 'r', y: 1432, x: 905 },
+];
+---
+<div class="me">
+  <img src="/art/me-bg.webp" srcset="/art/me-bg-s.webp 900w, /art/me-bg.webp 1600w" sizes="(max-width:860px) 120vw, 900px" alt="" width="1600" height="1600" fetchpriority="high">
+  <svg class="rings" viewBox="0 0 1700 1700" preserveAspectRatio="xMidYMin slice" aria-hidden="true">{rings.map((d, i) => <path d={d} pathLength="1" style={`--i:${i};opacity:${Math.max(0.2, 1 - i * 0.1)}`} />)}</svg>
+  <img class="cut" src="/art/me-cut.webp" srcset="/art/me-cut-s.webp 900w, /art/me-cut.webp 1600w" sizes="(max-width:860px) 120vw, 900px" alt="Miral Amendra, smiling, in a graduation gown with an orange garland" width="1600" height="1600" fetchpriority="high">
+  <ul class="tags m">{tags.map((g, i) => <li class={g.side} style={`--i:${i};--x:${g.x};--y:${g.y};--drop:${g.drop ?? 0}`}><i></i>{g.drop && <i class="down"></i>}<b></b><span>{g.text.map((s, n) => <>{n > 0 && <br />}{s}</>)}</span></li>)}</ul>
+</div>

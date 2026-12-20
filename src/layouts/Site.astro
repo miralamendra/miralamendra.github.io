@@ -2,17 +2,22 @@
 import '@fontsource-variable/inter/opsz.css';
 import '../styles/site.css';
 import font from '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url';
-import { person } from '../data/site';
-interface Props { title: string; description: string; tone?: 'dark' | 'light'; image?: string; page?: string; home?: boolean }
-const { title, description, tone = 'light', image = '/share.jpg', page = '', home = false } = Astro.props;
-const url = new URL(Astro.url.pathname, Astro.site), at = home ? '' : '/';
-const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: person.full, alternateName: [person.name, 'Miral Seneviratne'], jobTitle: person.role, url: Astro.site, sameAs: [person.linkedin, person.github], alumniOf: 'University of Moratuwa' });
+import { person, nav } from '../data/site';
+interface Props { title: string; description: string; image?: string; kind: 'home' | 'case' | 'index' | 'research' | 'about' | 'lost'; sheet?: string }
+const { title, description, image = '/share.jpg', kind, sheet } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site), path = Astro.url.pathname;
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: person.full, alternateName: [person.name, 'Miral Seneviratne'], jobTitle: person.role, image: new URL('/art/head.webp', Astro.site), url: Astro.site, sameAs: [person.linkedin, person.github], alumniOf: 'University of Moratuwa' });
+const rules = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*.*' } }] }, eagerness: 'moderate' }] });
+const here = (h: string) => path === h ? 'page' : kind === 'case' && h === '/' ? 'true' : undefined;
 ---
 <!doctype html>
-<html lang="en" data-tone={tone}>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{/* In the page, not the stylesheet: the browser decides on a transition before the stylesheet has arrived */}
+<style is:inline>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="expect" href="#main" blocking="render">
 <title>{title}</title>
 <meta name="description" content={description}>
 <link rel="canonical" href={url}>
@@ -22,19 +27,43 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person',
 <meta property="og:url" content={url}>
 <meta property="og:image" content={new URL(image, Astro.site)}>
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content={tone === 'dark' ? '#0b1013' : '#ecebe7'}>
+<meta name="theme-color" content="#1f1d1c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href={font} as="font" type="font/woff2" crossorigin>
-<slot name="head" />
-{home && <script type="application/ld+json" set:html={ld} is:inline />}
-<script is:inline>document.documentElement.classList.add('js')</script>
+
+{kind === 'home' && <script type="application/ld+json" set:html={ld} is:inline />}
+<script type="speculationrules" set:html={rules} is:inline />
+<script is:inline>
+/* Runs before the first paint: which picture the homepage starts on, and which one carries over to the next page. */
+(function () {
+  var root = document.documentElement, S = sessionStorage, slug = function (u) { var m = u && new URL(u).pathname.match(/^\/work\/([^/]+)\/?$/); return m && m[1]; };
+  root.classList.add('js');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { if (location.pathname === '/' && !still && !S.getItem('seen')) root.classList.add('intro'); S.setItem('seen', '1'); } catch (_) {}
+  var seen = function (el) { if (!el) return false; var b = el.getBoundingClientRect(); return b.bottom > 40 && b.top < innerHeight - 40; };
+  var move = function (from, to) { if (from) from.style.viewTransitionName = 'none'; if (to) to.style.viewTransitionName = 'stage'; };
+  addEventListener('pageswap', function (e) {
+    var s = slug(location.href); try { if (s) S.setItem('at', s); } catch (_) {}
+    if (!e.viewTransition) return;
+    var hero = document.querySelector('.hero'), next = document.querySelector('.next'), to = e.activation && slug(e.activation.entry.url);
+    if (next && to && next.dataset.slug === to && seen(next)) { move(hero, next); e.viewTransition.finished.finally(function () { next.style.viewTransitionName = ''; hero.style.viewTransitionName = ''; }); }
+    else if (hero && !seen(hero)) { move(hero); e.viewTransition.finished.finally(function () { hero.style.viewTransitionName = ''; }); }
+  });
+})();
+</script>
 </head>
-<body class={page}>
+<body class={kind}>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar" id="bar">
-  <a class="brand" href={home ? '#top' : '/'}>{person.name}</a>
-  <nav aria-label="Main"><a href={at + '#work'}>Work</a><a href={at + '#about'}>About</a><a href={at + '#contact'}>Contact</a></nav>
-</header>
-<slot />
+<div class="frame">
+  <div class:list={['side', { paper: sheet }]} style={sheet && `--sheet:${sheet}`}><slot name="side" /></div>
+  <div class="col">
+    <header class="nav"><div>
+      <nav aria-label="Main"><ul>{nav.map(([t, h]) => <li><a class="m" href={h} aria-current={here(h)}>{t}</a></li>)}</ul></nav>
+      <a class="m mail" href={`mailto:${person.email}`}>{person.email}</a>
+    </div></header>
+    <main id="main"><slot /></main>
+  </div>
+</div>
+<script>import '../scripts/site.js';</script>
 </body>
 </html>

@@ -1,128 +1,22 @@
 ---
 import Site from '../layouts/Site.astro';
-import { person, experience, tools, paper } from '../data/site';
+import Pic from '../components/Pic.astro';
+import Panel from '../components/Panel.astro';
 import { work } from '../data/work';
-const rest = ['dambulla', 'moratuwa-3d', 'last-light', 'four-dimensions', 'print'].map((s) => work.find((w) => w.slug === s)!);
-const tens = [2, 3, 4, 5, 6, 7, 8, 9, 0, 1];
+import { person } from '../data/site';
+const me = { src: '/art/me.webp', alt: '', w: 1600, h: 1600 };
+const wheel = [{ href: '/about/', cat: 'Profile', name: person.name, art: me }, ...work.map((w) => ({ href: `/work/${w.slug}/`, cat: w.cat, name: w.title, art: w.art }))];
 ---
-<Site title="Miral Amendra, urban researcher in Sri Lanka" description="Urban researcher and creative technologist in Sri Lanka. Work on how places grow, how people move through them, and how we share the land with wildlife." tone="dark" page="home" home>
-  <Fragment slot="head">
-    <link rel="preload" as="image" href="/film/lake-night.webp" media="(min-aspect-ratio: 9/10)">
-    <link rel="preload" as="image" href="/film/lake-night-s.webp" media="(max-aspect-ratio: 9/10)">
-    <script is:inline>(function(){var c=document.createElement('canvas').getContext('webgl2');if(c){document.documentElement.classList.add('gl');var x=c.getExtension('WEBGL_lose_context');x&&x.loseContext()}})()</script>
+<Site kind="home" title={`${person.name}, urban researcher and planner in Sri Lanka`} description="Miral Amendra is an urban researcher and planner in Sri Lanka, working with maps, models and film on how towns, farms and forests share the same land.">
+  <Fragment slot="side">
+    <p class="ends m"><span>{person.name}</span><span>{person.place}</span></p>
+    <Panel />
+    <div class="who"><h1>{person.name}</h1> is an urban researcher and planner. I study how towns, farms and forests share the same land.</div>
   </Fragment>
-  <main id="main">
-    <section class="lake" id="top" data-tone="dark">
-      <div class="pin">
-        <picture><source media="(max-aspect-ratio: 9/10)" srcset="/film/lake-night-s.webp"><img class="still" src="/film/lake-night.webp" alt="Elephants beside a lake under the moon" width="1920" height="800" fetchpriority="high"></picture>
-        <canvas id="lake" aria-hidden="true"></canvas>
-        <h1>{person.name}</h1>
-        <p class="who"><span>{person.role}</span><span>{person.place}</span></p>
-        <p class="say h">I study how places grow, how people move through them, and how we share the land with wildlife.</p>
-      </div>
-    </section>
-
-    <section class="walk" id="work" data-tone="light">
-      <div class="pin">
-        <canvas id="streets" role="img" aria-label="Streets of central Colombo, raised by how soon they can be reached on foot from Pettah"></canvas>
-        <h2 class="d rv">Fifteen minutes{' '}<br>on foot</h2>
-        <div class="copy">
-          <p>Every street lit here can be reached on foot from one corner of Pettah, Colombo, in a quarter of an hour. The nearest stand highest.</p>
-          <p>Aether Urban, made by a team of three, answers planning questions like this one with a map.</p>
-          <a class="link" href="/work/aether-urban/">Aether Urban</a>
-        </div>
-        <p class="osm">Streets © OpenStreetMap contributors</p>
-      </div>
-    </section>
-
-    <section class="market" data-tone="light">
-      <div class="pin">
-        <h2 class="head d rv">Fast flow,{' '}<br>slow flow</h2>
-        <div class="copy">
-          <p>Two crowds share one street in Ragama. Commuters rush for the train. Hospital visitors wait for hours.</p>
-          <p>My studio proposal gives each its own level in a new market between the station and the hospital.</p>
-        </div>
-        <div class="draw">
-          <img src="/work/ragama-plan.webp" width="2000" height="1619" alt="Plan of three market blocks around a court" loading="lazy">
-          <img id="axon" src="/work/ragama-axon.webp" width="2200" height="1345" alt="The same blocks drawn in three dimensions, with upper terraces" loading="lazy">
-        </div>
-        <div class="built" id="built"><img src="/work/ragama-aerial.webp" width="2125" height="1227" alt="Aerial view of the proposed market beside the railway" loading="lazy"></div>
-        <div class="onpic"><p class="m">Quick shops on the ground. Shade, seats and a terrace above.</p><a class="link" href="/work/ragama-market/">Ragama market</a></div>
-      </div>
-    </section>
-
-    <section class="grow" data-tone="light">
-      <div class="pin">
-        <h2 class="d rv">How a{' '}<br>province{' '}<br>grows</h2>
-        <div class="steps">
-          <div><h3 class="num">1990</h3><p>143 square kilometres of Sri Lanka’s Western Province were built up.</p></div>
-          <div><h3 class="num">2025</h3><p>787 square kilometres. Growth followed the main roads and thickened around the older towns.</p></div>
-          <div><h3>2025, simulated</h3><p>A model starting from the 1990 towns placed 49 percent of that growth where it happened. The scattered fragments escaped it.</p><a class="link" href="/work/urban-growth/">The growth model</a></div>
-        </div>
-        <div class="map"><canvas id="growth" role="img" aria-label="Dot map of built-up land in the Western Province, spreading from 1990 to 2025"></canvas></div>
-      </div>
-    </section>
-
-    <section class="cross" data-tone="dark">
-      <div class="pin">
-        <picture><source media="(max-aspect-ratio: 9/10)" srcset="/film/herd-s.webp"><img class="still" src="/film/herd.webp" alt="Elephants crossing a forest clearing in early light" width="1600" height="666" loading="lazy"></picture>
-        <canvas id="crossing" aria-hidden="true"></canvas>
-        <h2>Shared ground</h2>
-        <div class="say"><p class="m">In Sri Lanka’s dry zone, people and elephants live from the same land. I research how children can learn to share it safely.</p><a class="link" href="/work/coexistence/">The research</a></div>
-      </div>
-    </section>
-
-    <section class="trees" data-tone="dark">
-      <div class="pin">
-        <div class="copy">
-          <h2 class="d rv">Ninety years{' '}<br>of forest</h2>
-          <p>Sri Lanka’s forest from 1929 to 2019, one decade at a time. What remains is smaller, and further apart.</p>
-          <a class="link" href="/work/forest-cover/">The forest study</a>
-        </div>
-        <p class="year" aria-hidden="true"><span class="col"><span><i>1</i><i>2</i></span></span><span class="col"><span><i>9</i><i>0</i></span></span><span class="col"><span>{tens.map((t) => <i>{t}</i>)}</span></span><span class="nine">9</span></p>
-        <div class="map"><canvas id="forest" role="img" aria-label="Dot map of forest cover in Sri Lanka, shrinking from 1929 to 2019"></canvas></div>
-      </div>
-    </section>
-
-    <section class="more wrap" data-tone="dark">
-      <div class="grid">
-        <div class="head"><h2 class="d rv">More work</h2><a class="link" href="/work/">All projects</a></div>
-        <ul>
-          {rest.map((w) => <li><a href={`/work/${w.slug}/`}><img class:list={{ contain: w.contain }} src={w.thumb} alt="" loading="lazy" width="800" height="500"><span class="n">{w.title}</span><span class="s">{w.field}</span></a></li>)}
-        </ul>
-        <div class="view" aria-hidden="true">{rest.map((w, i) => <img class:list={{ in: i === 0, contain: w.contain }} src={w.thumb} alt="" loading="lazy" width="800" height="900">)}</div>
-      </div>
-    </section>
-
-    <section class="about wrap" id="about" data-tone="light">
-      <div class="grid">
-        <h2 class="m rv">I am {person.full}, an urban planner by training. I work with maps, simulations and film to make slow changes visible.</h2>
-        <div class="face"><img src="/img/miral.webp" width="800" height="1000" alt="Miral smiling, with misty hills behind" loading="lazy"></div>
-        <div class="bio">
-          <p>I studied Urban Informatics and Planning at the University of Moratuwa, and I now research how people and wildlife can live side by side.</p>
-          <p>During an internship at the Mahaweli Authority I mapped farmland in Weli Oya on foot with a GPS receiver. I still like to see a place before I model it.</p>
-        </div>
-      </div>
-      <div class="rows"><h3>Experience</h3><div class="g">{experience.map((e) => <div class="r"><span class="num">{e.when}</span><span>{e.what}</span><span>{e.where}</span></div>)}</div></div>
-      <div class="rows two"><h3>Methods</h3><div class="g">{tools.map(([a, b]) => <div class="r"><span>{a}</span><span>{b}</span></div>)}</div></div>
-      <div class="pub grid"><h3>Publication</h3><div><p class="m">{paper.title}</p><p>{paper.by}<br>{paper.venue}</p><p><a class="link" href={paper.url}>Read the paper</a></p></div></div>
-    </section>
-
-    <section class="contact" id="contact" data-tone="light">
-      <img class="still" src="/film/lake-dawn.webp" alt="" width="1920" height="800" loading="lazy">
-      <canvas id="shore" aria-hidden="true"></canvas>
-      <div class="in">
-        <h2>Write to me</h2>
-        <a class="mail" href={`mailto:${person.email}`}>{person.email}</a>
-        <div class="foot"><span>{person.name}, {person.place}</span><ul><li><a class="link" href={person.linkedin}>LinkedIn</a></li><li><a class="link" href={person.github}>GitHub</a></li></ul></div>
-      </div>
-    </section>
-  </main>
+  <section class="stage" aria-label="Selected work">
+    <div class="slides">{wheel.map((s, i) => <div class="slide"><Pic p={s.art} sizes="(max-width:860px) 62vw, 60vw" alt="" eager={i === 0} /></div>)}</div>
+    <div class="shade"></div>
+    <ul class="names">{wheel.map((s) => <li><a href={s.href} draggable="false"><span>{s.cat}</span><span>{s.name}</span></a></li>)}</ul>
+  </section>
   <script>import '../scripts/home.js';</script>
 </Site>
-<style>
-  .year .col{display:inline-block;height:.745em;clip-path:inset(-.03em -.2em);vertical-align:bottom}
-  .year .col>span{display:block;transform:translateY(-.131em)}
-  .year i{display:block;font-style:normal;height:1em;line-height:1em}
-  .year .nine{display:inline-block;height:.745em;vertical-align:bottom;line-height:1em;margin-top:0;transform:translateY(-.131em)}
-</style>

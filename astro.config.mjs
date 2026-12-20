@@ -5,5 +5,5 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://miralamendra.github.io',
   devToolbar: { enabled: false },
-  redirects: { '/publication': '/work/urban-growth/' },
+  redirects: { '/publication': '/research/' },
 });

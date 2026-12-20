@@ -1,0 +1,21 @@
+---
+import Site from '../../layouts/Site.astro';
+import Me from '../../components/Me.astro';
+import Words from '../../components/Words.astro';
+import { person, experience, alongside, tools } from '../../data/site';
+---
+<Site kind="about" title={`About ${person.name}`} description={`${person.full} is an urban planner by training and a research assistant at the University of Moratuwa, Sri Lanka.`} image="/art/me.webp">
+  <Me slot="side" />
+  <div class="sheet top">
+    <header class="head"><h1 class="big"><Words text={person.name} /></h1></header>
+    <section class="pair"><h2 class="m">About</h2><div class="say">
+      <p>I am {person.full}, an urban planner by training. I work with maps, simulations and film to make slow changes visible.</p>
+      <p>I studied Urban Informatics and Planning at the University of Moratuwa, and I now research how people and wildlife can live side by side.</p>
+      <p>During an internship at the Mahaweli Authority I mapped farmland in Weli Oya on foot with a GPS receiver. I still like to see a place before I model it.</p>
+    </div></section>
+    <section class="pair"><h2 class="m">Experience</h2><ul class="cv">{experience.map(([a, b, c]) => <li><span class="m">{a}</span><b>{b}</b><span>{c}</span></li>)}</ul></section>
+    <section class="pair"><h2 class="m">Alongside</h2><ul class="cv">{alongside.map(([a, b, c]) => <li><span class="m">{a}</span><b>{b}</b><span>{c}</span></li>)}</ul></section>
+    <section class="pair"><h2 class="m">Methods</h2><ul class="cv">{tools.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul></section>
+    <section class="pair" id="contact"><div><h2 class="m">Contact</h2><img class="shot" src="/art/head-s.webp" srcset="/art/head-s.webp 500w, /art/head.webp 1000w" sizes="300px" alt="Portrait of Miral Amendra" width="500" height="500" loading="lazy" decoding="async"></div><div class="say"><p>Write to me about research, planning work, or a project you have in mind.</p><p><a class="mailto" href={`mailto:${person.email}`}>{person.email}</a></p><p><a class="go" href={person.linkedin}>LinkedIn</a><a class="go" href={person.github}>GitHub</a></p></div></section>
+  </div>
+</Site>

@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-A framework, chosen by the user; which one was left open. Delegated: Astro, static output. It builds a fast plain site that hosts free on GitHub Pages or Netlify. Motion is GSAP (with ScrollTrigger), as the user asked.
+A framework, chosen by the user; which one was left open. Delegated: Astro, static output. It builds a fast plain site that hosts free on GitHub Pages or Netlify. Page transitions are native to the browser.
 
 ## Users
 
@@ -49,7 +49,7 @@ All facts come from the user's CV (supplied 2026-12-06). Never add results, metr
 
 ## Brand Commitments
 
-Display name: Miral Amendra, leading the first screen (the paper uses Miral Seneviratne). Present Miral as an urban researcher and planner first. Unreleased project titles and sponsors are never named. The user wants a soothing, not overwhelming, fully professional page with softly blended colour, plain copy (no clever statements), soft typography (no boxy wide caps) and GSAP motion used gently. Binding exclusions from the user: nothing that looks generated or "AI-sloppy", and no Physarum-, slime-mould-, vein- or network-growth visuals. No logo or palette exists.
+Display name: Miral Amendra, leading the first screen (the paper uses Miral Seneviratne). Present Miral as an urban researcher and planner first. Unreleased project titles and sponsors are never named. The user wants a soothing, not overwhelming, fully professional page with plain copy (no clever statements). Since 2026-12-19 the chosen reference is quynh.moe: its layout, motion, type, colour and picture style, with Miral's own content. Binding exclusions from the user: nothing that looks generated or "AI-sloppy", and no Physarum-, slime-mould-, vein- or network-growth visuals. No logo or palette exists.
 
 ## Evidence on Hand
 

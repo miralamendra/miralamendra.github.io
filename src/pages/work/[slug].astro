@@ -1,42 +1,30 @@
 ---
 import Site from '../../layouts/Site.astro';
-import { work } from '../../data/work';
+import Pic from '../../components/Pic.astro';
+import Tile from '../../components/Tile.astro';
+import Words from '../../components/Words.astro';
+import { work, two } from '../../data/work';
 import { person, paper } from '../../data/site';
-export const getStaticPaths = () => work.map((w, i) => ({ params: { slug: w.slug }, props: { w, next: work[(i + 1) % work.length] } }));
-const { w, next } = Astro.props;
-const steps: Record<string, string[]> = { growth: ['1990', '2025', '2025, simulated'], forest: [...Array(10)].map((_, i) => String(1929 + i * 10)), cover: ['2000', '2005', '2010', '2015', '2020'] };
-const label: Record<string, string> = { streets: 'Streets of central Colombo, raised by how soon they can be reached on foot', growth: 'Dot map of built-up land in the Western Province', forest: 'Dot map of forest cover in Sri Lanka' };
-const legend = [['Vegetation', '#3e5c42'], ['Paddy', '#d6c87a'], ['Bare land', '#b09678'], ['Water', '#3a688c'], ['Built-up', '#c8502b']];
+export const getStaticPaths = () => work.map((w, i) => ({ params: { slug: w.slug }, props: { w, i, next: work[(i + 1) % work.length] } }));
+const { w, i, next } = Astro.props, facts: [string, string][] = [['About', w.lead], ...w.facts];
+const live = w.tiles.some((t) => t.t === 'streets' || t.t === 'forest');
 ---
-<Site title={`${w.title}, ${person.name}`} description={w.lead} image={w.thumb} page="case">
-  <main id="main">
-    <article>
-      <header class="top wrap grid">
-        <h1 class="d rv">{w.title}</h1>
-        <p class="m rv">{w.lead}</p>
-        <div class="facts"><dl>{w.facts.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>{w.links && <p class="links">{w.links.map(([a, b]) => <a class="link" href={b}>{a}</a>)}</p>}</div>
-      </header>
-      <div class="blocks">
-        {w.blocks.map((b, i) => {
-          const load = i ? 'lazy' : 'eager';
-          if (b.t === 'text') return <section class="txt wrap grid"><h2 class="rv">{b.h}</h2><div>{b.p.map((p) => <p>{p}</p>)}</div></section>;
-          if (b.t === 'img') return b.as === 'full' ? <figure class="full"><img src={b.src} alt={b.alt} width={b.w} height={b.h} loading={load}></figure>
-            : b.as === 'paper' ? <figure class="paperfig"><img src={b.src} alt={b.alt} width={b.w} height={b.h} loading={load}></figure>
-            : <figure class="wide wrap"><img src={b.src} alt={b.alt} width={b.w} height={b.h} loading={load}></figure>;
-          if (b.t === 'pair') return <div class:list={['pair wrap', { crop: b.crop }]} style={`--n:${b.items.length}`}>{b.items.map((p) => <figure><img src={p.src} alt={p.alt} width={p.w} height={p.h} loading={load}>{p.cap && <figcaption class="cap">{p.cap}</figcaption>}</figure>)}</div>;
-          if (b.t === 'video') return <figure class:list={['vid full', { tall: b.tall }]}><video src={b.src} poster={b.poster} width={b.w} height={b.h} muted loop playsinline controls preload="metadata" aria-label={b.alt}></video></figure>;
-          return <div class:list={['live', b.id]} data-live={b.id} data-tone={b.id === 'forest' ? 'dark' : 'light'}>
-            {b.id === 'cover' ? <div class="stack wrap">{steps.cover.map((y) => <img class:list={{ in: y === '2000' }} src={`/work/dambulla-${y}.webp`} alt={`Land cover around Dambulla in ${y}`} width="1100" height="1793">)}</div> : <canvas role="img" aria-label={label[b.id]}></canvas>}
-            {b.id === 'cover' && <div class="legend wrap">{legend.map(([n, c]) => <span><i style={`--c:${c}`}></i>{n}</span>)}</div>}
-            {steps[b.id] && <div class="pick wrap num" role="group" aria-label="Year">{steps[b.id].map((y, j) => <button type="button" aria-pressed={j ? 'false' : 'true'}>{y}</button>)}</div>}
-          </div>;
-        })}
-        {w.slug === 'urban-growth' && <section class="paper wrap grid"><h2>Publication</h2><div><p>{paper.by}</p><p><strong>{paper.title}</strong></p><p>{paper.venue}</p></div></section>}
-      </div>
-      {w.credit && <footer class="credit wrap"><p>{w.credit}</p></footer>}
-    </article>
-    <a class:list={['next', { contain: next.contain, light: next.light }]} href={`/work/${next.slug}/`}><img src={next.thumb} alt="" loading="lazy" width="1600" height="900"><div><p class="s">Next project</p><p class="h">{next.title}</p></div></a>
-  </main>
-  <footer class="mini wrap"><a class="link" href="/work/">All projects</a><ul><li><a class="link" href={`mailto:${person.email}`}>Email</a></li><li><a class="link" href={person.linkedin}>LinkedIn</a></li><li><a class="link" href={person.github}>GitHub</a></li></ul></footer>
-  <script>import '../../scripts/case.js';</script>
+<Site kind="case" title={`${w.title}, ${person.name}`} description={w.lead} image={w.art.src} sheet={w.paper}>
+  <Fragment slot="side">
+    <a class="shut" href="/" aria-label="Close the project"></a>
+    <h1 class="big"><Words text={w.title} /></h1>
+    <dl class="rows">
+      {facts.map(([a, b], n) => <div style={`--i:${n}`}><dt class="m">{a}</dt><dd>{b}</dd></div>)}
+      {w.links && <div style={`--i:${facts.length}`}><dt class="m">Links</dt><dd>{w.links.map(([a, b]) => <a class="go" href={b}>{a}</a>)}</dd></div>}
+    </dl>
+    <p class="ends m" aria-hidden="true"><span>{two(i + 1)}</span><span>{w.cat}</span></p>
+  </Fragment>
+  <article class="tiles">
+    <figure class="tile hero"><Pic p={w.art} sizes="(max-width:860px) 120vw, 60vw" eager /></figure>
+    {w.tiles.map((t) => <Tile t={t} />)}
+    {w.slug === 'urban-growth' && <section class="tile txt"><h2 class="mid">Publication</h2><div class="cite"><p><b>{paper.title}</b></p><p>{paper.by}</p><p>{paper.venue}</p><p><a class="go" href={paper.url}>Read the paper</a></p></div></section>}
+    <p class="tile fine">{w.credit}</p>
+    <a class="tile next" href={`/work/${next.slug}/`} data-slug={next.slug}><Pic p={next.art} sizes="(max-width:860px) 120vw, 60vw" alt="" /><div><h2 class="big">{next.title}</h2><span class="m">Next</span></div></a>
+  </article>
+  {live && <script>import '../../scripts/case.js';</script>}
 </Site>

@@ -1,0 +1,18 @@
+---
+import Pic from './Pic.astro';
+import { legends, type Tile } from '../data/work';
+interface Props { t: Tile }
+const { t } = Astro.props, half = 'half' in t && t.half;
+const legend = t.t === 'maps' ? t.legend : t.t === 'streets' ? legends.streets : t.t === 'forest' ? legends.forest : undefined;
+const years = [...Array(10)].map((_, i) => 1929 + i * 10);
+---
+{t.t === 'pic' && <figure class:list={['tile', { half }]}><Pic p={t} sizes={half ? '(max-width:860px) 96vw, 29vw' : '(max-width:860px) 96vw, 58vw'} /></figure>}
+{t.t === 'text' && <section class:list={['tile txt', { half }]}><h2 class="mid">{t.h}</h2><div>{t.p.map((p) => <p>{p}</p>)}</div></section>}
+{t.t === 'video' && <div class:list={['tile', { half }]}><video src={t.src} poster={t.poster} width={t.w} height={t.h} muted loop playsinline preload="metadata" aria-label={t.alt}></video></div>}
+{(t.t === 'maps' || t.t === 'streets' || t.t === 'forest') && <div class="tile maps">
+  {t.t === 'maps' && <div class="set" style={`--n:${t.items.length}`}>{t.items.map((i) => <figure><img src={i.src} alt={i.alt} width={i.w} height={i.h} loading="lazy"><figcaption class="m">{i.cap}</figcaption></figure>)}</div>}
+  {t.t === 'streets' && <div class="live streets" data-live="streets"><img src="/art/streets-flat.webp" alt="" width="1600" height="1100" loading="lazy"><canvas role="img" aria-label="Streets of central Colombo, coloured by how soon they can be reached on foot"></canvas><i class="from" aria-hidden="true"></i></div>}
+  {t.t === 'forest' && <div class="live forest" data-live="forest"><img src="/art/forest-flat.webp" alt="" width="960" height="1656" loading="lazy"><canvas role="img" aria-label="Forest cover in Sri Lanka, one decade at a time"></canvas></div>}
+  {t.t === 'forest' && <div class="years m" role="group" aria-label="Year">{years.map((y) => <button type="button" aria-pressed={y === 2019 ? 'true' : 'false'}>{y}</button>)}</div>}
+  {legend && <ul class="legend m">{legend.map(([n, c]) => <li><i style={`--c:${c}`}></i>{n}</li>)}</ul>}
+</div>}

@@ -1,16 +1,25 @@
 ---
 import Site from '../../layouts/Site.astro';
-import { work, more } from '../../data/work';
-import { person } from '../../data/site';
+import Words from '../../components/Words.astro';
+import { inStrand, more, total, two, work } from '../../data/work';
+import { person, strands } from '../../data/site';
+let n = work.length;
+const groups = strands.map((s) => ({ ...s, own: inStrand(s.id).map((w) => ({ w, no: two(work.indexOf(w) + 1) })), rest: more[s.id].map(([a, b]) => ({ a, b, no: two(++n) })) }));
 ---
-<Site title={`All projects, ${person.name}`} description="Urban planning, spatial analysis, environmental mapping, simulation, film and design work by Miral Amendra." page="case all">
-  <main id="main" class="wrap">
-    <header class="top"><h1 class="d rv">All projects</h1></header>
-    <ul class="tiles">
-      {work.map((w, i) => <li><a href={`/work/${w.slug}/`}><figure class:list={{ contain: w.contain, light: w.light }}><img src={w.thumb} alt={w.alt} width="1600" height="1000" loading={i ? 'lazy' : 'eager'}></figure><div class="tt"><h2 class="n">{w.title}</h2><span class="s">{w.field}</span></div></a></li>)}
-    </ul>
-    {more.map((g) => <section class="rows"><h3>{g.group}</h3><div class="g">{g.items.map(([a, b]) => <div class="r"><span>{a}</span><span>{b}</span></div>)}</div></section>)}
-  </main>
-  <footer class="mini wrap"><a class="link" href="/">{person.name}</a><ul><li><a class="link" href={`mailto:${person.email}`}>Email</a></li><li><a class="link" href={person.linkedin}>LinkedIn</a></li><li><a class="link" href={person.github}>GitHub</a></li></ul></footer>
-  <script>import '../../scripts/site.js';</script>
+<Site kind="index" title={`All projects, ${person.name}`} description={`${total} projects by Miral Amendra in urban research, planning, mapping and design.`}>
+  <Fragment slot="side">
+    <div class="peek" aria-hidden="true">{work.map((w) => <img data-peek={w.slug} data-src={w.art.src.replace('.webp', '-s.webp')} alt="">)}</div>
+    <p class="ends m"><span>Index</span><span>{total} projects</span></p>
+    <div class="foot"><h1 class="big"><Words text="All projects" /></h1><p>The ten with pictures open into full pages. The others are shorter studies, listed by subject.</p></div>
+  </Fragment>
+  <div class="sheet top">{groups.map((g) => <section id={g.id}><h2 class="m">{g.title}</h2><ul class="list">
+    {g.own.map(({ w, no }) => <li><a href={`/work/${w.slug}/`} data-slug={w.slug}><span class="m">{no}</span><div><b>{w.title}</b><small>{w.lead}</small></div><span class="m">{w.cat}</span></a></li>)}
+    {g.rest.map(({ a, b, no }) => <li><div><span class="m">{no}</span><div><b>{a}</b><small>{b}</small></div></div></li>)}
+  </ul></section>)}</div>
+  <script>
+    const pics = [...document.querySelectorAll<HTMLImageElement>('.peek img')];
+    const show = (s?: string) => pics.forEach((p) => { const on = p.dataset.peek === s; if (on && !p.src) p.src = p.dataset.src!; p.classList.toggle('on', on); });
+    document.querySelectorAll<HTMLElement>('.list a').forEach((a) => { a.addEventListener('pointerenter', () => show(a.dataset.slug)); a.addEventListener('focus', () => show(a.dataset.slug)); });
+    if (matchMedia('(min-width: 861px)').matches) { show(pics[0].dataset.peek); (window.requestIdleCallback || setTimeout)(() => pics.forEach((p) => { if (!p.src) p.src = p.dataset.src!; })); }
+  </script>
 </Site>

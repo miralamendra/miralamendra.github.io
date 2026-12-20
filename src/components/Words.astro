@@ -1,0 +1,6 @@
+---
+/* A heading whose words rise one after another */
+interface Props { text: string }
+const words = Astro.props.text.split(' ');
+---
+{words.map((w, i) => <><span class="w"><span style={`--i:${i}`}>{w}</span></span>{i < words.length - 1 && ' '}</>)}

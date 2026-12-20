@@ -1,0 +1,16 @@
+---
+import { person } from '../data/site';
+import { quotes, current, vcard } from '../data/panel';
+const names = ['Quote', 'Working on now', 'The year', 'Contact'];
+---
+<div class="panel" data-quotes={JSON.stringify(quotes)}>
+  <canvas class="flow" aria-hidden="true"></canvas>
+  <div class="item on"><div><p class="say">{quotes[0][0]}</p><p class="by">{quotes[0][1]}</p></div></div>
+  <div class="item"><div><p class="say"><a href={current.href}>{current.text}</a></p><p class="by">{current.by}</p></div></div>
+  <div class="item year">
+    <div><p class="pct"><b></b><i></i><small>%</small></p><p class="by">of <span class="which"></span> has passed</p><p class="by rest"></p></div>
+    <ul aria-hidden="true">{['Year', 'Month', 'Day', 'Hour', 'Minute'].map((s, k) => <li style={`--k:${(0.985 - k * 0.093).toFixed(3)}`}>{s}</li>)}</ul>
+  </div>
+  <div class="item"><div><p class="say"><a href={`mailto:${person.email}`}>{person.email}</a></p><p class="by"><a href={person.linkedin}>LinkedIn</a><a href={person.github}>GitHub</a><a href={vcard} download={`${person.name}.vcf`}>Save contact</a></p></div></div>
+  <div class="steps">{names.map((s) => <button type="button">{s}</button>)}</div>
+</div>

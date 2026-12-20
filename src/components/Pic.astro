@@ -1,0 +1,7 @@
+---
+/* One picture, with its smaller copy for phones and small panels */
+import type { Pic } from '../data/work';
+interface Props { p: Pic; sizes: string; eager?: boolean; alt?: string }
+const { p, sizes, eager, alt = p.alt } = Astro.props, small = p.w > 1100 ? `${p.src.replace('.webp', '-s.webp')} ${p.src.includes('film-path') ? 700 : 900}w, ${p.src} ${p.w}w` : undefined;
+---
+<img src={p.src} srcset={small} sizes={small && sizes} alt={alt} width={p.w} height={p.h} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async">

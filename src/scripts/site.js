@@ -1,56 +1,28 @@
-/* Shared by every page: smooth scrolling, the bar, and lines of text that rise into place. */
-import Lenis from 'lenis';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
-import { motionOK } from './gl.js';
+/* On every page: tiles that settle in, labels that resolve, smooth wheel scrolling on project pages. */
+import { swap, still } from './type.js';
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
-gsap.defaults({ ease: 'power3.out' });
-ScrollTrigger.config({ ignoreMobileResize: true });
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-export { gsap, ScrollTrigger, SplitText };
+if (!still) document.querySelectorAll('.rows dt').forEach((e, i) => setTimeout(() => swap(e), 520 + i * 80));
 
-if (motionOK) {
-  const lenis = new Lenis({ lerp: 0.11, anchors: true });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
+/* Tiles */
+const tiles = document.querySelectorAll('.tile:not(.hero)');
+const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); const i = e.target.querySelector(':scope > img'); i && !i.complete ? i.addEventListener('load', () => e.target.classList.add('seen'), { once: true }) : 0; i && !i.complete ? setTimeout(() => e.target.classList.add('seen'), 1500) : e.target.classList.add('seen'); } }, { rootMargin: '0px 0px -6% 0px' });
+tiles.forEach((t) => io.observe(t));
+
+/* The menu steps aside on the way down and returns on the way up */
+const body = document.body;
+if (!body.classList.contains('home')) {
+  let last = scrollY, run = 0;
+  const look = () => {
+    const y = scrollY, d = y - last; last = y; run = Math.sign(d) === Math.sign(run) ? run + d : d;
+    body.classList.toggle('over', y > 60 && (body.classList.contains('case') || body.classList.contains('research')));
+    if (y < 90 || run < -24) body.classList.remove('away'); else if (run > 8) body.classList.add('away');
+  };
+  addEventListener('scroll', look, { passive: true }); look();
+  if (fine && !still && document.documentElement.scrollHeight > innerHeight * 1.6) import('lenis').then(({ default: Lenis }) => { new Lenis({ autoRaf: true, lerp: 0.12, anchors: true }); });
 }
-
-/* --mx as plain pixels, for the canvases that line type up with the page margin. */
-const root = document.documentElement, probe = document.createElement('i');
-probe.style.cssText = 'position:absolute;visibility:hidden;width:var(--mx);height:0';
-document.body.append(probe);
-const measure = () => root.style.setProperty('--mx-px', probe.getBoundingClientRect().width + 'px');
-measure();
-addEventListener('resize', measure);
-
-/* The bar takes the tone of whatever is behind it, and leaves while reading downwards. */
-const bar = document.getElementById('bar'), parts = [...document.querySelectorAll('[data-tone]')].filter((e) => e !== root);
-const fallback = root.dataset.tone;
-let last = scrollY;
-const onScroll = () => {
-  const y = scrollY;
-  let tone = fallback;
-  for (const s of parts) { const b = s.getBoundingClientRect(); if (b.top <= 38 && b.bottom > 38) tone = s.dataset.tone; }
-  if (root.dataset.tone !== tone) root.dataset.tone = tone;
-  if (Math.abs(y - last) > 6) { bar.classList.toggle('up', y > last && y > innerHeight * 0.5); last = y; }
-};
-addEventListener('scroll', onScroll, { passive: true });
-export const refreshTone = onScroll;
-onScroll();
-
-/* Split into lines and slide them up from behind their own edge. */
-export function lines(el) {
-  return SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'ln' });
+for (const v of document.querySelectorAll('video')) {
+  if (still) { v.controls = true; continue; }
+  new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.25 }).observe(v);
 }
-document.fonts.ready.then(() => {
-  for (const el of document.querySelectorAll('.rv')) {
-    if (!motionOK) { el.style.visibility = 'visible'; continue; }
-    const s = lines(el);
-    gsap.set(el, { visibility: 'visible' });
-    gsap.from(s.lines, { yPercent: 112, duration: 1.15, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true }, onComplete: () => s.revert() });
-  }
-  ScrollTrigger.refresh();
-});

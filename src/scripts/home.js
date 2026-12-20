@@ -1,119 +1,76 @@
-/* The homepage. Each section is a tall track with one pinned screen; scrolling plays it. */
-import { gsap, ScrollTrigger, lines, refreshTone } from './site.js';
-import { motionOK, near } from './gl.js';
-import { lake } from './lake.js';
-import { crossing } from './film.js';
-import { streets, network } from './streets.js';
-import { growth, forest, load } from './dots.js';
+/* The homepage wheel. One number, `p`, is the position on the wheel. The pictures and the names are
+   both drawn from it, so they always move together. */
+import { still } from './type.js';
+import { panel } from './panel/index.js';
 
-const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
-const root = document.documentElement;
-const track = (trigger, extra) => ({ trigger, start: 'top top', end: 'bottom bottom', scrub: true, ...extra });
-const clamp = (x) => Math.min(1, Math.max(0, x));
+const $ = (s) => document.querySelector(s), stage = $('.stage'), slides = [...document.querySelectorAll('.slide')], pics = slides.map((s) => s.firstElementChild);
+const rows = [...document.querySelectorAll('.names li')], links = rows.map((r) => r.firstElementChild), left = panel($('.panel'));
+const N = slides.length, wrap = (d) => d - N * Math.round(d / N), mod = (i) => ((i % N) + N) % N, root = document.documentElement;
+let start = 0; try { const s = sessionStorage.getItem('at'); start = Math.max(0, links.findIndex((a) => s && a.pathname.includes(`/${s}/`))); } catch {}
+let p = start, goal = start, now = -1, live = !root.classList.contains('intro'), H = 46, small = false;
 
-/* Text inside a pinned screen: in at one point of the timeline, and out again at another. */
-function say(tl, el, at, out) {
-  const own = el.matches('p'), s = motionOK ? lines(own ? el : el.querySelectorAll('h3,p')) : null, link = el.querySelector('.link');
-  tl.set(el, { visibility: 'visible' }, at);
-  if (s) tl.from(s.lines, { yPercent: 115, duration: 0.07, stagger: 0.012, ease: 'power3.out' }, at);
-  else tl.from(el, { opacity: 0, duration: 0.03 }, at);
-  if (link) tl.from(link, { opacity: 0, duration: 0.05 }, at + 0.05);
-  if (out) tl.to(el, { autoAlpha: 0, duration: 0.04, ease: 'none' }, out);
+const size = () => { small = innerWidth <= 860; H = small ? 38 : Math.max(44, Math.min(56, innerHeight * 0.058)); };
+function name(i) {
+  if (i === now) return; now = i;
+  links.forEach((l, j) => l.setAttribute('aria-current', String(j === i)));
+  for (const j of [i, mod(i + 1), mod(i - 1)]) pics[j].loading = 'eager';
+}
+/* The next picture is drawn up over the one before it, and both drift a little slower than the edge between them */
+function place() {
+  for (let i = 0; i < N; i++) {
+    const d = wrap(i - p), s = slides[i], far = Math.abs(d) >= 0.999;
+    s.style.visibility = far ? 'hidden' : 'visible';
+    if (!far) { s.style.zIndex = d > 0 ? 2 : 1; s.style.clipPath = d > 0 ? `inset(${d * 100}% 0 0 0)` : 'none'; pics[i].style.transform = d ? `translate3d(0,${d * (d > 0 ? 30 : 22)}%,0)` : 'none'; }
+    const a = Math.abs(d), r = rows[i]; r.style.visibility = a > 1.9 ? 'hidden' : 'visible';
+    r.style.transform = `translate3d(0,${d * H}px,0) scale(${small ? 1 : 1.14 - Math.min(1, a) * 0.14})`; r.style.opacity = a < 1 ? 1 - a * 0.42 : Math.max(0, 0.58 * (2 - a));
+  }
+  name(mod(Math.round(p)));
 }
 
-document.fonts.ready.then(() => {
-  /* 1 Lake: moonlight to dawn */
-  const L = lake($('#lake'), { name: $('.lake h1').textContent.trim() }), hero = $('.lake');
-  if (!L) root.classList.remove('gl');
-  else if (motionOK) L.ready.then(() => gsap.to(L.st, { rise: 1, duration: 2.1, ease: 'expo.out', delay: 0.15 }));
-  if (motionOK) gsap.from('.lake .who span', { autoAlpha: 0, y: 14, duration: 1.2, stagger: 0.1, delay: 1 });
-  {
-    const tl = gsap.timeline({ scrollTrigger: track(hero, {
-      onUpdate: (s) => { hero.dataset.tone = s.progress > 0.42 ? 'light' : 'dark'; document.body.classList.toggle('past', s.progress > 0.5); refreshTone(); },
-      onLeave: () => document.body.classList.add('past'),
-    }), defaults: { ease: 'none' } });
-    tl.to('.lake .who', { autoAlpha: 0, duration: 0.1 }, 0.06);
-    if (L) tl.to(L.st, { dawn: 1, duration: 0.68 }, 0.04);
-    say(tl, $('.lake .say'), 0.66);
-    tl.set({}, {}, 1);
-  }
+/* Wheel, drag and keys all move the goal; it then rests on a whole project. */
+let rest = 0, drag = null, t0 = performance.now(), raf = 0;
+const turn = (n) => { goal = Math.round(goal) + n; };
+const settle = (ms) => { clearTimeout(rest); rest = setTimeout(() => { goal = Math.round(goal); }, ms); };
+function frame(t) {
+  const dt = Math.max(0, Math.min(0.05, (t - t0) / 1000)); t0 = t; const was = p;
+  if (live) { p += (goal - p) * (still ? 1 : 1 - Math.exp(-dt * 6.5)); if (Math.abs(goal - p) < 0.0004) p = goal; if (p !== was || now < 0) place(); }
+  left(dt); raf = requestAnimationFrame(frame);
+}
+let sum = 0, lastWheel = 0;
+addEventListener('wheel', (e) => {
+  if (e.ctrlKey) return; e.preventDefault(); if (!live) return finish();
+  const t = performance.now(), d = e.deltaMode === 1 ? e.deltaY * 34 : e.deltaY; if (t - lastWheel > 220) sum = 0; lastWheel = t;
+  if (Math.abs(d) >= 90) { sum += Math.sign(d); if (Math.abs(sum) === 1 || Math.abs(sum) % 2 === 1) turn(Math.sign(d)); } else { goal += d / 420; settle(130); }
+}, { passive: false });
+stage.addEventListener('pointerdown', (e) => { if (e.button) return; drag = { y: e.clientY, g: goal, far: 0, id: e.pointerId }; });
+addEventListener('pointermove', (e) => { if (!drag || e.pointerId !== drag.id) return; const d = e.clientY - drag.y; drag.far = Math.max(drag.far, Math.abs(d)); if (drag.far > 6 && live) { goal = drag.g - d / (small ? 190 : 260); } });
+const up = (e) => { if (!drag) return; const d = drag; drag = null; if (d.far > 6) { const k = goal - d.g; goal = Math.abs(k) > 0.16 && Math.abs(k) < 0.5 ? d.g + Math.sign(k) : Math.round(goal); } else if (live && e.type === 'pointerup' && !e.target.closest('a')) links[now].click(); else if (!live) finish(); };
+addEventListener('pointerup', up); addEventListener('pointercancel', up);
+stage.addEventListener('dragstart', (e) => e.preventDefault());
+/* A name that is not in the middle comes to the middle first */
+links.forEach((a, i) => { a.addEventListener('click', (e) => { if (i !== now && e.detail) { e.preventDefault(); goal = Math.round(p) + wrap(i - Math.round(p)); } }); a.addEventListener('focus', () => { if (a.matches(':focus-visible')) goal = Math.round(p) + wrap(i - Math.round(p)); }); });
+addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 }[e.key]; if (k) { e.preventDefault(); live ? turn(k) : finish(); } else if (e.key === 'Enter' && document.activeElement === document.body) links[now].click(); });
 
-  /* The maps are small files: fetch them before the long films ask for the line. */
-  setTimeout(() => { network(); load('/data/growth.png'); load('/data/forest.png'); }, 900);
-
-  /* 2 Streets */
-  near($('.walk'), async () => {
-    const S = await streets($('#streets'), innerWidth > 900 ? { centre: [0.64, 0.6], clear: [0.3, 0.46] } : { centre: [0.5, 0.45], sink: [0.2, 0.27, 0.55, 0.63] });
-    if (!S) return;
-    gsap.timeline({ scrollTrigger: track('.walk', { start: 'top 45%' }), defaults: { ease: 'none' } })
-      .to(S.st, { time: 15, duration: 0.8, ease: 'sine.inOut' }, 0.02)
-      .to(S.st, { tilt: 0.98, duration: 0.62, ease: 'sine.inOut' }, 0.2)
-      .to(S.st, { turn: -0.42, duration: 0.95 }, 0.05);
-    if (motionOK) S.st.onplace = () => gsap.fromTo(S.st, { boost: 0 }, { boost: 1, duration: 1.5, ease: 'power2.out', overwrite: 'auto' });
+/* First visit: the pictures arrive as a loose pile, straighten into a column, and the middle one opens. */
+let running = [], done = live;
+function finish() { if (done) return; done = true; running.forEach((a) => a.cancel()); slides.forEach((s) => { s.style.cssText = ''; }); live = true; place(); root.classList.remove('intro'); }
+async function intro() {
+  await Promise.race([Promise.all(pics.slice(0, N).map((i) => { i.loading = 'eager'; return i.decode().catch(() => {}); })), new Promise((r) => setTimeout(r, 1200))]);
+  if (done) return; const h = stage.clientHeight, w = stage.clientWidth, k = small ? 0.24 : 0.17, gap = h * k + 8, order = slides.map((_, i) => i).sort((a, b) => Math.abs(wrap(b - p)) - Math.abs(wrap(a - p))), E = 'cubic-bezier(.76,0,.24,1)';
+  order.forEach((i, n) => {
+    const s = slides[i], d = wrap(i - p), me = d === 0, rx = Math.sin(i * 12.9) * w * 0.07, ry = Math.cos(i * 7.7) * h * 0.06, sx = Math.sin(i * 5.1) * w * 0.018, c = `translate(${me ? 0 : sx}px,${d * gap}px) scale(${k})`;
+    s.style.visibility = 'visible'; s.style.zIndex = n + 1; s.style.borderRadius = '18px';
+    running.push(s.animate([
+      { transform: `translate(${rx}px,${ry + 26}px) scale(${k * 0.9})`, opacity: 0, offset: 0, easing: 'cubic-bezier(.16,1,.3,1)' },
+      { transform: `translate(${rx}px,${ry}px) scale(${k})`, opacity: 1, offset: 0.16 + n * 0.012, easing: 'linear' },
+      { transform: `translate(${rx}px,${ry}px) scale(${k})`, opacity: 1, offset: 0.34, easing: E },
+      { transform: c, opacity: 1, offset: 0.62, easing: E },
+      { transform: me ? 'none' : `translate(${sx}px,${d * gap + Math.sign(d) * h * 0.62}px) scale(${k})`, opacity: 1, offset: 1 },
+    ], { duration: 2350, delay: n * 34, fill: 'both' }));
   });
-
-  /* 3 Market: plan, then volume, then the place itself */
-  {
-    const tl = gsap.timeline({ scrollTrigger: track('.market', { onUpdate: (s) => { $('.market').dataset.tone = s.progress > 0.83 ? 'dark' : 'light'; refreshTone(); } }), defaults: { ease: 'none' } });
-    tl.fromTo('#axon', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.3 }, 0.12)
-      .fromTo('#built', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.32 }, 0.52)
-      .fromTo('#built img', { scale: 1.12 }, { scale: 1, duration: 0.48 }, 0.52);
-    say(tl, $('.market .onpic'), 0.82);
-    tl.set({}, {}, 1);
-  }
-
-  /* 4 Growth */
-  near($('.grow'), async () => {
-    const G = await growth($('#growth')), steps = $$('.grow .steps>div');
-    const tl = gsap.timeline({ scrollTrigger: track('.grow'), defaults: { ease: 'none' } });
-    if (G) tl.to(G, { grow: 1, duration: 0.36 }, 0.12).to(G, { sim: 1, duration: 0.2 }, 0.62);
-    tl.to(steps[0], { autoAlpha: 0, duration: 0.03 }, 0.14);
-    say(tl, steps[1], 0.2, 0.6);
-    say(tl, steps[2], 0.66);
-    tl.set({}, {}, 1);
-    ScrollTrigger.refresh();
-  });
-
-  /* 5 The crossing: the herd at first light, then the paddy into night */
-  {
-    const C = crossing($('#crossing'), $('.cross h2').textContent.trim()), tl = gsap.timeline({ scrollTrigger: track('.cross'), defaults: { ease: 'none' } });
-    if (C) {
-      ScrollTrigger.create({ trigger: '.cross', start: 'top bottom', end: 'bottom bottom', onUpdate: (s) => { C.herd = clamp(s.progress / 0.56); C.dusk = clamp((s.progress - 0.46) / 0.5); } });
-      tl.to(C, { mix: 1, duration: 0.14 }, 0.42).to(C, { fade: 1, duration: 0.07 }, 0.93);
-    } else root.classList.remove('gl');
-    say(tl, $('.cross .say'), 0.74, 0.93);
-    tl.set({}, {}, 1);
-  }
-
-  /* 6 Forest */
-  near($('.trees'), async () => {
-    const F = await forest($('#forest')), cols = $$('.year .col');
-    const roll = (y) => cols.forEach((c, i) => { c.firstElementChild.style.transform = `translateY(${-0.131 - (i < 2 ? clamp(y - 7) : y)}em)`; });
-    const step = { y: 0 }; let shown = 0;
-    ScrollTrigger.create(track('.trees', { onUpdate: (s) => {
-      const y = clamp((s.progress - 0.06) / 0.84) * 9, n = Math.min(9, Math.floor(y + 0.35));
-      if (F) F.year = y;
-      if (n !== shown) { shown = n; gsap.to(step, { y: n, duration: motionOK ? 0.6 : 0, ease: 'power3.out', overwrite: true, onUpdate: () => roll(step.y) }); }
-    } }));
-    ScrollTrigger.refresh();
-  }, '700%');
-
-  /* 7 More work: the picture follows the pointer down the list */
-  {
-    const imgs = $$('.more .view img'); let z = 1, now = 0;
-    $$('.more li a').forEach((a, i) => {
-      const show = () => {
-        if (i === now) return; now = i;
-        gsap.set(imgs[i], { zIndex: ++z });
-        gsap.fromTo(imgs[i], { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: motionOK ? 0.75 : 0, ease: 'expo.out', overwrite: true });
-      };
-      a.addEventListener('pointerenter', show); a.addEventListener('focus', show);
-    });
-  }
-
-  /* 8 About */
-  if (motionOK) gsap.fromTo('.about .face img', { scale: 1.14, yPercent: -3 }, { scale: 1, yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.about .face', start: 'top bottom', end: 'bottom 40%', scrub: true } });
-
-  /* 9 Contact: the same water, at dawn */
-  near($('.contact'), () => lake($('#shore'), { night: false, dawn: 1, top: 1, foot: 1 }));
-});
+  await running[running.length - 1].finished.catch(() => {}); finish();
+}
+size(); addEventListener('resize', size); if (live) place(); else { place(); slides.forEach((s) => (s.style.visibility = 'hidden')); intro(); }
+raf = requestAnimationFrame(frame);
+document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden) { t0 = performance.now(); raf = requestAnimationFrame(frame); } });
+addEventListener('pagehide', () => { try { const s = links[now].pathname.split('/')[2]; sessionStorage.setItem('at', s || ''); } catch {} });
