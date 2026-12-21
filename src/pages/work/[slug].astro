@@ -26,7 +26,7 @@ const { w, next } = Astro.props, at = w.other ? 'other' : w.slug, facts: [string
     <figure class="tile hero"><Pic p={w.art} sizes="(max-width:860px) 120vw, 60vw" eager /></figure>
     {w.tiles.map((t) => <Tile t={t} />)}
     {w.slug === 'urban-growth' && <section class="tile txt"><h2 class="mid">Conference poster and abstract</h2><div class="cite"><p><b>{paper.title}</b></p><p>{paper.by}</p><p>{paper.venue}</p><p><a class="go" href={paper.url}>Read the abstract</a></p></div></section>}
-    <p class="tile fine">{w.credit}</p>
+    {w.credit && <p class="tile fine">{w.credit}</p>}
     <a class="tile next" href={`/work/${next.slug}/`} data-slug={next.slug}><Pic p={next.art} sizes="(max-width:860px) 120vw, 60vw" alt="" /><div><h2 class="big">{next.title}</h2><span class="m">Next</span></div></a>
     <nav class="tile every" aria-label="All projects"><h2 class="mid">All projects</h2><ul>{main.map((x) => <li><a href={`/work/${x.slug}/`} aria-current={x.slug === at ? 'page' : undefined}><b>{x.title}</b><span class="m">{plain[x.slug]}</span></a></li>)}</ul></nav>
   </article>

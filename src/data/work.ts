@@ -37,7 +37,6 @@ const size = sizes as unknown as Record<string, [number, number]>;
 const m = (n: string, alt: string, cap?: string, scale?: string[], ends?: [string, string]): Pic => ({ src: `/art/m/${n}.webp`, alt, w: size[n][0], h: size[n][1], cap, scale, ends });
 const show = (n: string, alt: string, half = false): Tile => ({ t: 'pic', whole: true, half, ...m(n, alt) });
 const film = (n: string, alt: string, half = false): Tile => ({ t: 'video', src: `/film/${n}.mp4`, poster: `/art/m/${n}.webp`, alt, w: size[n][0], h: size[n][1], half });
-const infra = 'Colours follow infrared satellite images, where living plants show as magenta.';
 
 const cover: Key = [['Vegetation', '#e0157f'], ['Paddy', '#ffbf24'], ['Bare land', '#ffe6d4'], ['Water', '#62c8ff'], ['Built up', '#ff5610']];
 export const legends: Record<'streets' | 'forest', Key> = {
@@ -55,23 +54,24 @@ export const work: Work[] = [
   {
     slug: 'coexistence', title: 'Behavioural learning for human–wildlife coexistence', cat: 'Field research', where: 'Galgamuwa', paper: '#ffd7e6',
     lead: 'My research on a playable learning tool that builds knowledge of elephant behaviour, and empathy for living beside elephants.',
-    facts: [['Role', 'Research Assistant, 2026 to now'], ['With', 'Sustainable Coexistence Research & Education Network, University of Moratuwa'], ['Status', 'Funded, in progress']],
+    facts: [['Role', 'Research Assistant and Game Developer, 2026 to now'], ['With', 'Sustainable Coexistence Research & Education Network, University of Moratuwa'], ['Status', 'Funded, in progress']],
     art: art('land', 'A thatched watch hut on stilts beside a large magenta tree, in open fields under a cobalt sky'),
     tiles: [
       text('The same forests, tanks and fields', ['In the dry zone, people and elephants depend on the same land. Children grow up beside elephants, yet few lessons explain how a wild elephant behaves or how to keep a safe distance.', 'Nobody can practise meeting a wild elephant. My study builds a learning application, with AI inside it, set in a dry-zone landscape shared with elephants. Children and young professionals learn by noticing signs, making decisions and seeing what follows.']),
       { t: 'pic', ...art('film-home', 'A village home among palms and large trees', 1920, 800) },
       { t: 'steps', h: 'The study', items: [['Question', 'Whether learning by doing raises knowledge of elephant behaviour and empathy for coexistence, and how to measure it.'], ['Fieldwork', 'Visits to villages, paddy fields and tanks beside elephant habitat in the Galgamuwa area.'], ['Landscape', 'Terrain, vegetation and settlement layout, built in 3D from what was recorded there.']] },
+      film('teaser-land', 'Elephants by a misty tank at dawn, a village home, a calf and its herd in tall grass, then the tank at night'),
       film('way-home', 'Walking a dirt track towards the paddy fields at sunset', true),
       film('borrowed-sky', 'Palms and evening sky reflected in a village tank', true),
       text('Not published yet', ['The study has not been released. Its methods and findings will be added here once they are published.']),
       { t: 'pic', ...art('film-family', 'A family of elephants walking through tall grass', 1920, 800) },
     ],
-    credit: `Computer-generated scenes. ${infra}`,
+    credit: '',
   },
   {
     slug: 'urban-growth', title: 'Physarum-inspired modelling of urban growth', cat: 'Urban model', where: 'Western Province', paper: '#ffd8bf',
     lead: 'An agent-based model that grows the towns of the Western Province from 1990 to 2025, using the way Physarum, a slime mould, searches for food.',
-    facts: [['Role', 'Undergraduate thesis, and first of three authors'], ['Presented', 'Conference poster and published abstract, IOCUS 2026'], ['Method', 'Agent-based modelling in Python']],
+    facts: [['Role', 'Main author'], ['Presented', 'Conference poster and published abstract, IOCUS 2026'], ['Method', 'Agent-based modelling in Python']],
     links: [['Abstract and poster', 'https://sciforum.net/paper/30979']],
     art: art('growth', 'The Western Province as a model: cream blocks for towns built by 1990, orange blocks for growth since'),
     tiles: [
@@ -123,8 +123,8 @@ export const work: Work[] = [
   },
   {
     slug: 'overlap', title: 'Where human–elephant conflict overlaps', cat: 'Conflict mapping', where: 'Dry zone', paper: '#f3e4cb',
-    lead: 'A land use model that finds the places suited to elephants, farming and homes all at once. I mapped the forest and the elephant habitat.',
-    facts: [['My part', 'Forest cover and elephant habitat suitability maps'], ['Team', 'Studio group. Farming and settlement suitability mapped by another member'], ['Method', 'LUCIS, land use conflict identification'], ['Built with', 'QGIS, satellite and terrain data']],
+    lead: 'A land use model that finds the places suited to elephants, farming and homes all at once. I worked on the land use and elephant habitat analysis.',
+    facts: [['Role', 'Land use analysis and elephant habitat analysis'], ['Team', 'Studio group'], ['Method', 'LUCIS, land use conflict identification'], ['Built with', 'QGIS, satellite and terrain data']],
     art: art('overlap', 'Relief of Sri Lanka at night, with the elephant habitat suitability map laid over the dry zone in green'),
     tiles: [
       text('One piece of land, three claims', ['Conflict between people and elephants is often mapped after it happens. This model starts earlier. It asks how well each place suits elephants, farming and homes, then looks for land that suits all three.']),
@@ -141,7 +141,7 @@ export const work: Work[] = [
       text('A quarter of the incidents', ['In the team’s detailed study area in the north-west, land that suits all three covers 16 percent of the ground and holds 24 percent of the recorded incidents. Knowing where that land is gives planners a place to start.']),
       { t: 'maps', cols: 2, on: 'night', legend: [['Elephants only', '#5fbf42'], ['Elephants and farming', '#04b157'], ['Elephants and homes', '#f00c0c'], ['Farming and homes', '#ffa41c'], ['All three', '#c8e20a']], items: [m('luc-where', 'The detailed study area on the map of Sri Lanka', 'The study area'), m('luc-detail', 'The detailed study area in the north-west, coloured by which uses overlap', 'Close up')] },
     ],
-    credit: 'Eco-sensitive Regional Planning and Design Studio, Department of Town and Country Planning, University of Moratuwa. Forest cover and elephant habitat suitability maps by Miral Seneviratne. Farming and settlement suitability by another member of the studio. Individual incident locations are not shown.',
+    credit: 'Eco-sensitive Regional Planning and Design Studio, Department of Town and Country Planning, University of Moratuwa. Land use and elephant habitat analysis by Miral Seneviratne. Individual incident locations are not shown.',
   },
   {
     slug: 'aether-urban', title: 'Aether Urban, a conversational GIS for city planning', cat: 'Planning tool', where: 'Colombo', paper: '#ffe2a8',
@@ -203,7 +203,7 @@ export const work: Work[] = [
   {
     slug: 'design', title: 'Graphic design and film', cat: 'Graphic design, video', where: 'Since 2023', paper: '#ffe9b8',
     lead: 'Posters, greetings and short films, for planning students and for a series of my own.',
-    facts: [['Role', 'Graphic designer and video editor'], ['For', 'Town and Country Planning Students’ Society, Young Planners Forum, my own series'], ['Work', 'Posters, print, editing, motion graphics']],
+    facts: [['Role', 'Graphic designer and video editor'], ['For', 'My own series, Town and Country Planning Students’ Society (as editor), Young Planners Forum'], ['Work', 'Posters, print, editing, motion graphics']],
     art: art('print', 'Three of my posters, lit up and standing over dark water'),
     tiles: [
       text('Cold & Cloudy', ['My own poster series, made in Photoshop. Each one starts from a word or a feeling.']),
@@ -215,11 +215,17 @@ export const work: Work[] = [
       show('des-green', 'Poster 002: a portrait in green, with the eyes left in colour', true), show('des-soon', 'Coming soon: three blurred faces turning in the same body', true),
       text('Town and Country Planning Students’ Society', ['I was an editor of the society: posters for the degree and its events, greetings through the year, and Sankalana, the department’s stage event, whose editing I co-led in 2023 and led in 2024.']),
       show('des-planning', 'Poster introducing the Town and Country Planning degree, with a city and forest growing out of an open book', true), show('des-monk', 'Vesak poster: a monk walking down a temple colonnade, half in warm light and half in grey', true),
-      show('des-cricket', 'Cricket match poster with stumps as a path of light', true), show('des-sun', 'Sinhala and Tamil New Year greeting with a drawn sun on gold paper', true),
+      show('des-sankalana', 'Sankalana poster: the event mark cast in bronze over radios, cassettes and records', true), show('des-days', 'Sankalana countdown poster: dancers in warm light behind a large number two', true),
+      show('des-colours', 'Colours Awards 2023 poster congratulating the planning students honoured for sport', true), show('des-sun', 'Sinhala and Tamil New Year greeting with a drawn sun on gold paper', true),
       show('des-chapter', 'New Year greeting: two white books for 2024 and 2025', true), show('des-tree', 'Christmas greeting in glass lettering over a decorated tree', true),
-      film('sankalana-mark', 'The Sankalana mark assembling in 3D'),
-      text('Listen up, next president', ['A comic poster for the Young Planners Forum of the Institute of Town Planners, Sri Lanka, before the 2024 election: what is planted today is what the country eats tomorrow.'], true),
+      show('des-press', 'Poster sharing a newspaper story about planning students learning from elephant experts, laid over blurred newsprint'),
+      film('sankalana-reveal', 'The Sankalana mark coming out of the dark in gold light', true), film('sankalana-mark', 'The Sankalana mark assembling in 3D', true),
+      film('sankalana-grid', 'The opening of the Sankalana film, moving across a grid of stage photographs'),
+      text('Listen up, next president', ['Posters for the Young Planners Forum of the Institute of Town Planners, Sri Lanka, before the 2024 election: a call for volunteers, and a comic about how what is planted today is what the country eats tomorrow.']),
+      show('des-volunteers', 'Call for volunteers poster: three caped figures before a crowd under the flag of Sri Lanka', true),
       show('des-election', 'Comic poster: a young man ignoring the fields while a woman with a bowl of rice warns there will be no food left', true),
+      text('Game teaser', ['Cut from the teaser I made for the learning game in my current research.']),
+      film('teaser-day', 'A trunk above still water, an elephant close up, then golden fields turning to dusk'),
       text('Films for planning students', ['Two films I edited for the planning students’ channel: one walks through the university, the other explains the planning degree.']),
       { t: 'yt', id: 'xNQjYPs6uJU', alt: 'Beauty of Mora, a film about the University of Moratuwa', half: true }, { t: 'yt', id: 'QcZInLtYmFo', alt: 'Overview of the planning degree at the University of Moratuwa', half: true },
       text('Badulla', ['Animation and editing for a documentary about a planning studio in the hill town of Badulla.']),
@@ -236,12 +242,12 @@ export const work: Work[] = [
     links: [['GitHub', 'https://github.com/miralamendra']],
     art: art('campus', 'The University of Moratuwa in 3D, with buildings coloured by their number of floors'),
     tiles: [
-      show('screen-site', 'The research page of the SCREEN website, with a herd of elephants in evening light'),
-      text('SCREEN', ['The website of the Sustainable Coexistence Research & Education Network, which I developed. It holds the network’s research, talks, podcast and events.'], false, [['Visit screensl.org', 'https://screensl.org/']]),
       show('web-campus', 'The university register, with a list of buildings beside a 3D map'),
       text('University register', ['A 3D map of the University of Moratuwa that finds a faculty, laboratory or hostel by name.'], false, [['Open the map', 'https://miralamendra.github.io/Spatial-Planning-and-Asset-Information/'], ['Source code', 'https://github.com/miralamendra/Spatial-Planning-and-Asset-Information']]),
       show('web-conflict', 'The conflict map, with divisions coloured by number of incidents'),
       text('Conflict mapping', ['A web map of 1,754 recorded incidents between people and elephants, counted by division or drawn as density.'], false, [['Open the map', 'https://conflict-mapping-mu.vercel.app'], ['Source code', 'https://github.com/miralamendra/ConflictMapping']]),
+      show('screen-site', 'The opening of the SCREEN website, with a herd crossing open grassland at Kaudulla National Park'),
+      text('SCREEN', ['The website of the Sustainable Coexistence Research & Education Network, which I developed. It holds the network’s research, talks, podcast and events.'], false, [['Visit screensl.org', 'https://screensl.org/']]),
       sq('campus-top', 'The university from above, with roads, courts and the water’s edge'),
       text('Roof heights above sea level', ['Every roof at the University of Moratuwa measured from sea level, for height limits that are set the same way.'], true, [['See the project', '/work/moratuwa-3d/']]),
       text('Two decades of land cover change in Dambulla', ['Five land cover maps that show a market town spreading into its fields.'], true, [['See the project', '/work/dambulla/']]),
@@ -254,14 +260,13 @@ export const work: Work[] = [
         ['Badulla city centre', 'Street centrality and visibility, with a team proposal for public space'],
         ['Western Region flood exposure', 'Team model of urban growth and flooding together'],
         ['Urban heat and tree cover', 'Sky view from the street, with and without the canopy'],
-        ['Route 120 bus stops', 'Gaps along the Colombo to Piliyandala route, by a team of three'],
         ['Dambulla recreation plan', 'Team proposal for a 17-hectare site'],
         ['Thambuttegama development plan', 'Concept maps and 3D views made during an internship'],
         ['UrbanPulse', 'Team prototype that sends a resident’s report to the right authority'],
         ['Colombo air quality', 'Satellite aerosols beside fine particles near the ground'],
       ] },
     ],
-    credit: `Map data © OpenStreetMap contributors. ${infra} Elephant photograph on the SCREEN website © Chamara, CC BY-SA 4.0.`,
+    credit: `Map data © OpenStreetMap contributors. Elephant photograph on the SCREEN website © Rohitvarma, CC BY-SA 4.0.`,
   },
   {
     slug: 'moratuwa-3d', other: true, title: 'Roof heights above sea level, University of Moratuwa', cat: '3D model', where: 'Moratuwa', paper: '#ffe0bd',
@@ -274,7 +279,7 @@ export const work: Work[] = [
       wide('campus-near', 'The university at roof level'),
       sq('campus-top', 'The university from above, with roads, courts and the water’s edge', false),
     ],
-    credit: `Roads © OpenStreetMap contributors. Heights are drawn slightly taller than life, and the trees are illustrative. ${infra}`,
+    credit: `Roads © OpenStreetMap contributors. Heights are drawn slightly taller than life, and the trees are illustrative.`,
   },
   {
     slug: 'dambulla', other: true, title: 'Two decades of land cover change in Dambulla', cat: 'Land cover study', where: 'Dambulla', paper: '#ffd5d3',

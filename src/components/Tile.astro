@@ -3,6 +3,8 @@ import Pic from './Pic.astro';
 import { legends, type Tile } from '../data/work';
 interface Props { t: Tile }
 const { t } = Astro.props, half = 'half' in t && t.half;
+/* A wide film keeps its shape in half the column */
+const shape = t.t === 'video' && half && t.w > t.h * 1.5 ? 'aspect-ratio:16/9' : undefined;
 const legend = t.t === 'maps' || t.t === 'seq' ? t.legend : t.t === 'streets' ? legends.streets : t.t === 'forest' ? legends.forest : undefined;
 const on = t.t === 'maps' || t.t === 'seq' ? t.on : undefined;
 const years = [...Array(10)].map((_, i) => 1929 + i * 10);
@@ -24,7 +26,7 @@ const ramp = (c: string[]) => `background:linear-gradient(90deg,${c.join()})`;
 {t.t === 'steps' && <section class="tile txt"><h2 class="mid">{t.h}</h2><dl class="steps-list">{t.items.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></section>}
 {t.t === 'list' && <section class="tile sheet shorter"><h2 class="mid">{t.h}</h2><ul class="list">{t.items.map(([a, b]) => <li><div><b>{a}</b><small>{b}</small></div></li>)}</ul></section>}
 {t.t === 'yt' && <figure class:list={['tile yt', { half: t.half }]}><button type="button" data-yt={t.id} aria-label={`Play: ${t.alt}`}><img src={`https://i.ytimg.com/vi/${t.id}/maxresdefault.jpg`} alt={t.alt} width="1280" height="720" loading="lazy" decoding="async"><i aria-hidden="true"></i></button></figure>}
-{t.t === 'video' && <div class:list={['tile', { half }]}><video src={t.src} poster={t.poster} width={t.w} height={t.h} muted loop playsinline preload="none" aria-label={t.alt}></video></div>}
+{t.t === 'video' && <div class:list={['tile', { half }]}><video src={t.src} poster={t.poster} width={t.w} height={t.h} muted loop playsinline preload="none" aria-label={t.alt} style={shape}></video></div>}
 {(t.t === 'maps' || t.t === 'seq' || t.t === 'streets' || t.t === 'forest') && <div class:list={['tile maps', t.t === 'forest' ? 'night' : on, { single, keyed: !!legend, keys2: !!legend && legend.length > 4, stepped: t.t === 'seq' || t.t === 'forest', scaled: t.t === 'seq' && !!(t.scale || t.ramps) }]}>
   {t.t === 'maps' && <div class:list={['set', { one: t.cols === 1 }]} style={size(t.cols ?? t.items.length, t.items)}>{t.items.map((i, n) => <figure style={`--i:${n}`}><Pic p={i} sizes={fit(t.cols ?? t.items.length, t.items)} />{i.cap && <figcaption class="m">{i.cap}</figcaption>}{i.scale && <p class="ramp m">{i.ends && <span>{i.ends[0]}</span>}<i style={ramp(i.scale)}></i>{i.ends && <span>{i.ends[1]}</span>}</p>}</figure>)}</div>}
   {t.t === 'seq' && <div class:list={['seq', t.wipe]} data-seq data-pace={t.pace ?? 1800} style={size(t.rows.length, t.rows.map((r) => ({ w: t.w, h: t.h, cap: r.cap }))) + (t.rows.length === 1 && t.w < 900 ? `;max-width:${Math.round(t.w * 1.1)}px;margin-inline:auto;width:100%` : '')}>

@@ -10,7 +10,7 @@ for (const c of cells) { const im = c.querySelector('img'); if (!im.complete) { 
 
 let t0 = performance.now(), raf = 0, wait = 0, open = -1, on = false;
 const frame = (t) => { left(Math.max(0, Math.min(0.05, (t - t0) / 1000))); t0 = t; raf = requestAnimationFrame(frame); };
-const run = () => { if (on) return; on = true; t0 = performance.now(); raf = requestAnimationFrame(frame); };
+const run = () => { if (on) return; on = true; setTimeout(() => lines().catch(() => {}), 300); t0 = performance.now(); raf = requestAnimationFrame(frame); };
 document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (on && !document.hidden) { t0 = performance.now(); raf = requestAnimationFrame(frame); } });
 
 const share = (n) => [0, 1, 2].map((k) => (k === n ? '2.6fr' : '1fr')).join(' ');
@@ -30,6 +30,21 @@ cells.forEach((c, i) => {
 nine.addEventListener('pointerleave', () => soon(-1, 200)); nine.addEventListener('focusout', (e) => { if (!nine.contains(e.relatedTarget)) soon(-1, 0); });
 wide.addEventListener('change', () => { open = -2; grow(-1); });
 addEventListener('pageshow', (e) => { if (e.persisted) cells.forEach((c) => { c.style.viewTransitionName = ''; }); });
+
+/* The lines around the portrait. They come last, once the page is there, and rest while they are out of sight. */
+const mine = document.querySelector('.mine');
+let drawn = false;
+const lines = async () => {
+  if (drawn) return; drawn = true;
+  if (document.readyState !== 'complete') await new Promise((r) => addEventListener('load', r, { once: true }));
+  const { default: rings } = await import('../data/rings.json'), box = document.createElement('span'), photo = mine.querySelector('img'), cut = new Image();
+  cut.alt = ''; cut.className = 'cut'; cut.sizes = photo.sizes; cut.draggable = false;
+  const kind = /avif$/.test(photo.currentSrc) ? 'avif' : 'webp'; cut.srcset = `/art/me-cut-s.${kind} 900w, /art/me-cut.${kind} 1600w`;
+  await Promise.all([cut.decode(), photo.decode()]);
+  box.className = 'lines'; box.innerHTML = `<svg class="rings" viewBox="0 0 1700 1700" aria-hidden="true">${rings.map((d, i) => `<path d="${d}" pathLength="1" style="--i:${i};opacity:${Math.max(0.14, 1 - i * 0.055)}"/>`).join('')}</svg>`;
+  box.append(cut); mine.querySelector('picture').after(box);
+  new IntersectionObserver((es) => box.classList.toggle('rest', !es[es.length - 1].isIntersecting)).observe(mine);
+};
 
 /* First visit: the walk through Colombo. The drawing and the words on the left wait for it, and come in once the pictures have landed. */
 const words = () => { root.classList.add('shown'); root.classList.remove('intro', 'pictures', 'begun'); setTimeout(bare, 1500); run(); };
