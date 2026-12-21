@@ -22,6 +22,18 @@ if (!body.classList.contains('home')) {
   addEventListener('scroll', look, { passive: true }); look();
   if (fine && !still && document.documentElement.scrollHeight > innerHeight * 1.6) import('lenis').then(({ default: Lenis }) => { new Lenis({ autoRaf: true, lerp: 0.12, anchors: true }); });
 }
+/* On a phone the menu lies at the top of the page. A small scroll up brings it back from anywhere, a scroll down puts it away. */
+{
+  const small = matchMedia('(max-width: 860px)'), nav = document.querySelector('.nav'); let last = scrollY, run = 0, out = 0;
+  const rest = () => { clearTimeout(out); out = 0; body.classList.remove('back', 'leave'); };
+  addEventListener('scroll', () => {
+    const y = Math.max(0, scrollY), d = y - last; last = y; if (!d) return; run = Math.sign(d) === Math.sign(run) ? run + d : d;
+    if (!small.matches || y < 6) return rest();
+    if (run < -14 && y > 90) { clearTimeout(out); out = 0; body.classList.remove('leave'); body.classList.add('back'); }
+    else if (run > 8 && body.classList.contains('back') && !out && !nav.contains(document.activeElement)) { body.classList.add('leave'); out = setTimeout(rest, 260); }
+  }, { passive: true });
+  small.addEventListener('change', rest);
+}
 for (const v of document.querySelectorAll('video')) {
   if (still) { v.controls = true; continue; }
   new IntersectionObserver((es) => { const e = es[es.length - 1]; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.25 }).observe(v);
