@@ -1,6 +1,7 @@
 /* The opening. Dots leave the middle of Colombo and walk its real streets outward until the city fills the window, then drift together into the nine pictures.
    Only the dots are drawn here. The pictures under them are the page's own, so nothing is loaded twice and nothing jumps at the end. */
 import Plan from './walk.worker.js?worker&inline';
+import { still } from './type.js';
 const VS = `#version 300 es
 precision highp float;precision highp int;precision highp sampler2DArray;
 layout(location=0) in vec4 a;layout(location=1) in vec4 b;layout(location=2) in vec4 c;layout(location=3) in vec4 e;
@@ -54,14 +55,15 @@ const HOLD = 3.35, MOVE = 2.3;
 
 /* Gets everything ready and says whether it can run. `streets` is a promise of the file's text, `list` the nine cells. */
 export async function prepare(streets, list) {
-  const W = innerWidth, H = innerHeight, canvas = document.createElement('canvas'), gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl) return null;
+  const W = innerWidth, H = innerHeight, canvas = document.createElement('canvas');
+  const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl) return null;
   const make = (v, f) => { const p = gl.createProgram(); for (const [t, c] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const o = gl.createShader(t); gl.shaderSource(o, c); gl.compileShader(o); gl.attachShader(p, o); } gl.linkProgram(p); return p; }, p = make(VS, FS), blurs = make(QV, BF), mixes = make(QV, MF), road = make(RV, RF);
   const text = await streets; if (!text) return null;
   let count = 0;
   let dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(6e6 / (W * H)));
-  const cells = list.map((c) => { const b = c.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2, w: b.width, h: b.height }; }), area = cells.reduce((s, c) => s + c.w * c.h, 0), N = Math.round(Math.min((navigator.deviceMemory || 8) < 3 ? 70000 : (navigator.hardwareConcurrency || 4) > 4 ? 260000 : 130000, Math.max(120000, area / 2.9)));
+  const places = () => list.map((c) => { const b = c.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2, w: b.width, h: b.height }; }), cells = places(), area = cells.reduce((s, c) => s + c.w * c.h, 0), N = Math.round(Math.min((navigator.deviceMemory || 8) < 3 ? 70000 : (navigator.hardwareConcurrency || 4) > 4 ? 260000 : 130000, Math.max(120000, area / 2.9)));
   const plan = new Plan(), data = await new Promise((r) => { plan.onmessage = (e) => r(e.data); plan.onerror = () => r(null); plan.postMessage({ text, W, H, N, cells }); }); plan.terminate(); if (!data) return null; const [dots, lines] = data, pieces = lines.length / 8;
-  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); canvas.className = 'walk'; canvas.setAttribute('aria-hidden', 'true');
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); canvas.className = 'walk'; canvas.style.width = `${W}px`; canvas.style.height = `${H}px`; canvas.setAttribute('aria-hidden', 'true');
   if ([p, blurs, mixes, road].some((x) => !gl.getProgramParameter(x, gl.LINK_STATUS))) return null; gl.useProgram(p);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, dots, gl.STATIC_DRAW); for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 64, i * 16); }
   const own = gl.createVertexArray(); gl.bindVertexArray(own); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, lines, gl.STATIC_DRAW); for (const i of [4, 5]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 32, (i - 4) * 16); gl.vertexAttribDivisor(i, 1); } gl.bindVertexArray(null);
@@ -71,7 +73,7 @@ export async function prepare(streets, list) {
   let live = true, ready = 0; const queue = []; let turn = Promise.resolve(); /* one at a time */
   await Promise.all(list.map(async (c, i) => { try { const m = getComputedStyle(c).backgroundImage.match(/url\("?([^")]+)/); if (!m) return; const s = new Image(); s.src = m[1]; await s.decode(); const b = await createImageBitmap(s, { resizeWidth: Z, resizeHeight: Z, resizeQuality: 'high' }); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, Z, Z, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); b.close(); } catch {} }));
   list.forEach((c, i) => { const im = c.querySelector('img'); im.decode().then(() => (turn = turn.then(async () => { if (!live) return; queue.push([i, await createImageBitmap(im, { resizeWidth: Z, resizeHeight: Z, resizeQuality: 'medium' })]); await new Promise((r) => setTimeout(r, 40)); }))).catch(() => { ready++; }); });
-  const u = (n) => gl.getUniformLocation(p, n), L = Object.fromEntries(['t', 'go', 'fade', 'turn', 'sz', 'big'].map((n) => [n, u(n)])); gl.uniform4fv(u('box'), cells.flatMap((c) => [c.x, c.y, c.w, c.h])); gl.uniform2f(u('S'), W, H); gl.uniform1f(u('px'), dpr); gl.uniform1f(u('D'), H / 2 / Math.tan(.35)); const share = (n) => { count = n; gl.uniform1f(L.sz, Math.sqrt(area / n) * 1.62); gl.uniform1f(L.big, Math.min(1.5, Math.sqrt(N / n))); }; share(N);
+  const u = (n) => gl.getUniformLocation(p, n), L = Object.fromEntries(['t', 'go', 'fade', 'turn', 'sz', 'big'].map((n) => [n, u(n)])); const box = u('box'), land = (l) => gl.uniform4fv(box, l.flatMap((c) => [c.x, c.y, c.w, c.h])); land(cells); gl.uniform2f(u('S'), W, H); gl.uniform1f(u('px'), dpr); gl.uniform1f(u('D'), H / 2 / Math.tan(.35)); const share = (n) => { count = n; gl.uniform1f(L.sz, Math.sqrt(area / n) * 1.62); gl.uniform1f(L.big, Math.min(1.5, Math.sqrt(N / n))); }; share(N);
   gl.viewport(0, 0, canvas.width, canvas.height); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   /* Three pictures to work in: the dots, a quarter-size copy for the near glow, a sixteenth-size one for the wide glow */
   const M = Object.fromEntries(['t', 'go', 'fade', 'turn', 'S', 'D'].map((n) => [n, gl.getUniformLocation(road, n)])); gl.useProgram(road); gl.uniform2f(M.S, W, H); gl.uniform1f(M.D, H / 2 / Math.tan(.35)); gl.useProgram(p);
@@ -91,11 +93,17 @@ export async function prepare(streets, list) {
   draw(0, 0, 0); document.body.append(canvas);
   /* on.pictures: the page's own pictures may show. on.words: the rest of the page may come in. */
   return (on) => new Promise((done) => {
-    let t = 0, m = 0, last = 0, f = 1, slow = 0, sum = 0, n = 0, quit = false, a = 0, b = 0; const events = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'resize'], stop = () => { quit = true; }; events.forEach((e) => addEventListener(e, stop, { passive: true }));
+    let t = 0, m = 0, last = 0, f = 1, slow = 0, stuck = 0, sum = 0, n = 0, quit = false, a = 0, b = 0; const from = performance.now();
+    /* Only a click, a tap or Enter, Space or Escape leaves early, and not in the first moment, when it is mostly by accident */
+    const events = ['pointerdown', 'keydown', 'resize'], stop = (e) => {
+      if (e.type === 'resize') { if (innerWidth > W * 1.12 || innerHeight > H * 1.3 || innerWidth < W * .7) quit = true; else land(places()); /* a bar came or went: land where the pictures are now */ }
+      else if (performance.now() - from > 900 && (e.type === 'pointerdown' || ['Enter', ' ', 'Escape'].includes(e.key))) quit = true;
+    }; events.forEach((e) => addEventListener(e, stop, { passive: true }));
     const tick = (now) => {
-      const dt = last ? Math.min((now - last) / 1000, .034) : 0, real = last ? now - last : 0; last = now; t += dt; if (n++ > 60 && n < 110 && real > 90 && !document.hidden) slow++; if (slow > 9) quit = true;
+      const real = last ? now - last : 0, dt = Math.min(real / 1000, n > 60 && slow > 2 ? .12 : .034); last = now; t += dt; if (n++ > 30 && real > 45 && !document.hidden) { slow++; if (real > 260 && ++stuck > 8) quit = true; }
       /* A weaker computer gets less glow, then fewer and larger dots, then a smaller picture, settled while they are still faint */
       if (n > 3 && n < 60 && !document.hidden) { sum += real; if (n % 7 === 3) { if (sum / 7 > 22) { if (shine) shine = false; else if (count > 65000) share(Math.max(65000, count >> 1)); else if (dpr > 1) scale(1); else if (count > 32000) share(32000); else if (sum / 7 > 40 && dpr > .6) scale(.6); } sum = 0; } }
+      if (still) return calm(real / 1000);
       /* The pictures get a little longer to arrive, but never hold the page up */
       if (m || (t > HOLD && (ready >= 9 || t > HOLD + 2.6))) m += dt; const go = m / MOVE;
       if (!a && (m > MOVE - .5 || quit)) { a = 1; on.pictures(quit); } if (!b && (m > MOVE - .15 || quit)) { b = 1; on.words(); }
@@ -103,6 +111,14 @@ export async function prepare(streets, list) {
       const end = () => { if (!a) on.pictures(true); if (!b) on.words(); live = false; events.forEach((e) => removeEventListener(e, stop)); canvas.style.visibility = 'hidden'; setTimeout(() => canvas.remove(), 4000); done(); };
       if (f <= 0 || gl.isContextLost()) return end();
       try { draw(t, Math.min(1, go), f * f * (3 - 2 * f)); } catch { return end(); } requestAnimationFrame(tick);
-    }; requestAnimationFrame(tick);
+    };
+    /* With motion turned off: the finished city fades in, stays a moment and gives way to the page. Nothing flies or turns. */
+    let c = 0; const calm = (d) => {
+      c += Math.min(d, .1); if (quit && c < 2.6) c = 2.6; const out = cl((c - 2.6) / .7), k = cl(c / .9) * (1 - out);
+      if (!a && out > .8) { a = b = 1; on.pictures(); on.words(); }
+      if (out >= 1 || gl.isContextLost()) { if (!a) on.words(); live = false; events.forEach((e) => removeEventListener(e, stop)); canvas.remove(); return done(); }
+      try { draw(4.6, 0, k * k * (3 - 2 * k)); } catch { on.words(); canvas.remove(); return done(); } requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   });
 }

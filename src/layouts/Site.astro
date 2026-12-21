@@ -37,9 +37,9 @@ const here = (h: string) => path === h ? 'page' : kind === 'case' && h === '/' ?
 (function () {
   var root = document.documentElement, S = sessionStorage, slug = function (u) { var m = u && new URL(u).pathname.match(/^\/work\/([^/]+)\/?$/); return m && m[1]; };
   root.classList.add('js');
-  /* Everyone gets the opening once, on any connection. It needs only a few small files, asked for first, and the pictures load while it plays. If even those cannot arrive, the page simply shows. */
-  try { if (location.pathname === '/' && window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduce)').matches && !S.getItem('seen')) root.classList.add('intro'); S.setItem('seen', '1'); } catch (_) {}
-  if (root.classList.contains('intro')) { window.streets = fetch('/data/walk.json', { priority: 'high' }).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }); window.late = setTimeout(function () { root.classList.add('shown'); root.classList.remove('intro'); }, 7000); }
+  /* Everyone gets the opening once in a tab, and again on a refresh, on any connection. With motion turned off it is a quiet one that only fades. It needs only a few small files, asked for first, and the pictures load while it plays. If even those cannot arrive, the page simply shows. */
+  try { var home = location.pathname === '/', at = performance.getEntriesByType('navigation')[0]; if (home && window.WebGL2RenderingContext && (!S.getItem('walked') || (at && at.type === 'reload'))) root.classList.add('intro'); if (!home) S.setItem('walked', '1'); /* on the homepage it counts once it has really begun */ } catch (_) {}
+  if (root.classList.contains('intro')) { window.streets = fetch('/data/walk.json', { priority: 'high' }).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }); window.late = setTimeout(function () { root.classList.add('shown'); root.classList.remove('intro'); }, 10000); }
   var seen = function (el) { if (!el) return false; var b = el.getBoundingClientRect(); return b.bottom > 40 && b.top < innerHeight - 40; };
   var move = function (from, to) { if (from) from.style.viewTransitionName = 'none'; if (to) to.style.viewTransitionName = 'stage'; };
   addEventListener('pageswap', function (e) {

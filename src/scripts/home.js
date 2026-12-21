@@ -38,11 +38,12 @@ else Promise.resolve(window.streets).then(() => {
   /* The files are in. From here the computer gets its own time to get ready. */
   if (!root.classList.contains('intro')) return null;
   root.classList.add('begun');
-  clearTimeout(window.late); window.late = setTimeout(words, 4500);
+  clearTimeout(window.late); window.late = setTimeout(words, 9000);
   return prepare(window.streets, cells);
 }).catch(() => null).then((walk) => {
   if (!walk || !root.classList.contains('intro')) { document.querySelector('.walk')?.remove(); clearTimeout(window.late); return words(); }
-  clearTimeout(window.late); left.warm(); setTimeout(() => { if (root.classList.contains('intro')) { document.querySelector('.walk')?.remove(); words(); } }, 12000); /* whatever happens, the page shows */
+  clearTimeout(window.late); left.warm(); setTimeout(() => { if (root.classList.contains('intro')) { document.querySelector('.walk')?.remove(); words(); } }, 20000); /* whatever happens, the page shows */
+  try { sessionStorage.setItem('walked', '1'); } catch {}
   return walk({ pictures: () => root.classList.add('pictures'), words });
 }).catch(words);
 /* Left out because it was not ready in time */
