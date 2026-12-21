@@ -4,7 +4,7 @@ import Me from '../../components/Me.astro';
 import Words from '../../components/Words.astro';
 import { person, experience, education, alongside, tools, paper } from '../../data/site';
 ---
-<Site kind="about" title={`About ${person.name}`} description={`${person.name} is a researcher working across urban informatics, immersive game development and graphic design, and a research assistant at the SCREEN Research Centre, University of Moratuwa.`} image="/art/me.webp">
+<Site kind="about" title={`About ${person.name}`} description={`${person.name} is a researcher working across urban informatics, immersive game development and graphic design, and a research assistant at the SCREEN Research Centre, University of Moratuwa.`}>
   <Me slot="side" tall />
   <div class="sheet top">
     <header class="head"><h1 class="big"><Words text={person.name} /></h1></header>

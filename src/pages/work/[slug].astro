@@ -9,7 +9,7 @@ export const getStaticPaths = () => work.map((w) => ({ params: { slug: w.slug },
 /* Smaller studies belong to the web maps page */
 const { w, next } = Astro.props, at = w.other ? 'other' : w.slug, facts: [string, string][] = [['About', w.lead], ...w.facts];
 ---
-<Site kind="case" title={`${w.title}, ${person.name}`} description={w.lead} image={w.art.src} sheet={w.paper}>
+<Site kind="case" title={`${w.title}, ${person.name}`} description={w.lead} image={w.art.src.replace('/art/', '/share/').replace('.webp', '.jpg')} sheet={w.paper}>
   <Fragment slot="side">
     <a class="shut" href="/" aria-label="Close the project"></a>
     <h1 class="big"><Words text={w.title} /></h1>

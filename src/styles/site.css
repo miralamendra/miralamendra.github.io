@@ -169,19 +169,21 @@ picture { display: contents; }
 @media (max-width: 1180px) and (min-width: 861px) { .paper .big { margin-top: 48px; } .txt { grid-template-columns: 1fr; } }
 @media (max-width: 860px) {
   :root { --pad: 18px; }
-  body { padding-bottom: 68px; font-size: 15px; } .pair .say, .side .foot p, .list small { font-size: 15px; }
+  body { padding-bottom: 0; font-size: 15px; } .pair .say, .side .foot p, .list small { font-size: 15px; }
   .frame { grid-template-columns: minmax(0, 1fr); } .side { position: relative; top: 0; height: auto; min-height: 0; }
-  .nav { position: fixed; top: auto; left: var(--gap); right: var(--gap); bottom: var(--gap); height: auto; } .nav > div { padding: 4px; background: rgba(11, 10, 10, .94); border: 1px solid var(--line); border-radius: var(--r); }
-  .nav nav { flex: 1; } .nav ul { justify-content: space-between; } .nav a { padding: 15px 12px; } .nav .reach { display: none; } .nav ul, .about.over .nav ul { background: none; } .away .nav > div { transform: none; }
+  /* The menu is plain words in the free space at the top. It lies over nothing, and scrolls away with the page. */
+  .nav { --in: 10px; position: absolute; top: calc(var(--gap) + 4px); left: calc(var(--gap) + var(--pad) - var(--in)); right: calc(var(--gap) + var(--pad) - var(--in)); height: auto; } .nav > div { padding: 0; justify-content: flex-start; } .home .nav > div, .lost .nav > div { justify-content: flex-end; } .case .nav { top: calc(var(--gap) + 9px); } .home .ends span + span { display: none; }
+  .nav a, .nav .mail.m { padding: 14px var(--in); } .nav .mail.m { color: rgba(255, 240, 226, .72); } .nav .reach { display: block; } .nav ul, .nav .mail, .about.over .nav ul, .about.over .nav .mail { background: none; } .away .nav > div { transform: none; }
+  .case .nav a.m, .case .nav .mail.m { color: rgba(23, 15, 13, .64); } .case .nav a[aria-current].m { color: #170f0d; }
   .home .side { height: 62svh; min-height: 400px; } .who { font-size: 16px; }
   .nine { height: auto; grid-template-rows: none; transition: none; } .cell { aspect-ratio: 3 / 4; } .nm { left: 9px; right: 6px; bottom: 9px; } .nm b { font-size: 13px; line-height: 1.2; } .nm .m { display: none; }
   .cell::after { background: linear-gradient(transparent 28%, rgba(8, 7, 10, .66) 62%, rgba(8, 7, 10, .92)); }
   .mini { display: none; } .every { display: block; } .every .m { display: none; } .every a { min-height: 52px; padding: 12px 0; } .every b { line-height: 1.25; text-wrap: balance; }
   .panel { margin: 6px 0 10px; flex: 1 0 200px; } .item > div { width: calc(var(--ring, 150px) * 1.1); } .say { font-size: max(12px, calc(var(--ring, 150px) * .098)); } .by { font-size: max(10px, calc(var(--ring, 150px) * .07)); } .by a + a { margin-left: .8em; } .pause { right: 6px; bottom: 4px; }
   .flow { -webkit-mask-image: linear-gradient(transparent 12px, rgba(0, 0, 0, .3) 34px, #000 84px); mask-image: linear-gradient(transparent 12px, rgba(0, 0, 0, .3) 34px, #000 84px); }
-  .paper .big { margin: 40px 0 28px; } .paper { min-height: 0; }
+  .paper .big { margin: 48px 0 28px; } .paper { min-height: 0; }
   .tile.hero { height: 112vw; max-height: 74svh; } .tile.half { grid-column: 1 / -1; } .txt, .txt.half { grid-template-columns: 1fr; gap: 18px; padding: 30px var(--pad) 34px; }
-  .maps { --room: calc(100svh - 84px - 2 * var(--pad) - var(--years, 0px) - var(--keys, 0px) - var(--scale, 0px)); } .maps.keyed { --keys: 70px; } .maps.keys2 { --keys: 100px; } .maps .set { gap: 14px; } .maps:not(.single) .set { width: 100%; } .maps .set[style*="--n:6"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } .maps .set[style*="--n:3"], .maps .set[style*="--n:5"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } .maps:not(.single) .set[style*="--n:4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, calc((var(--room) - 150px) * var(--k) / 4)); } .maps .seq[style*="--n:3"] .set { grid-template-columns: 1fr; width: min(100%, calc((var(--room) - 140px) * var(--k) / 9)); } .maps figcaption, .set .ramp { font-size: 12px; } .shorter .list > li > div { grid-template-columns: minmax(0, 1fr); gap: 5px; } .years button { padding: 14px 6px; min-height: 44px; text-align: left; } .years:not(.few) { gap: 0; } .years:not(.few) button { flex: 1 1 0; min-width: 0; padding: 14px 0; text-align: center; font-size: 11px; letter-spacing: -.02em; } .years.few { gap: 4px; } .live.streets { aspect-ratio: 1; }
+  .maps { --room: calc(100svh - 32px - 2 * var(--pad) - var(--years, 0px) - var(--keys, 0px) - var(--scale, 0px)); } .maps.keyed { --keys: 70px; } .maps.keys2 { --keys: 100px; } .maps .set { gap: 14px; } .maps:not(.single) .set { width: 100%; } .maps .set[style*="--n:6"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } .maps .set[style*="--n:3"], .maps .set[style*="--n:5"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } .maps:not(.single) .set[style*="--n:4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, calc((var(--room) - 150px) * var(--k) / 4)); } .maps .seq[style*="--n:3"] .set { grid-template-columns: 1fr; width: min(100%, calc((var(--room) - 140px) * var(--k) / 9)); } .maps figcaption, .set .ramp { font-size: 12px; } .shorter .list > li > div { grid-template-columns: minmax(0, 1fr); gap: 5px; } .years button { padding: 14px 6px; min-height: 44px; text-align: left; } .years:not(.few) { gap: 0; } .years:not(.few) button { flex: 1 1 0; min-width: 0; padding: 14px 0; text-align: center; font-size: 11px; letter-spacing: -.02em; } .years.few { gap: 4px; } .live.streets { aspect-ratio: 1; }
   .next { height: 70vw; }
   .side .foot { margin-top: 56px; } .sheet.top { padding-top: 30px; }
   .about .side { height: 135vw; max-height: 84svh; } .head, .pair { grid-template-columns: 1fr; gap: 12px; } .head .big { grid-column: 1; }
@@ -189,4 +191,4 @@ picture { display: contents; }
 @media (max-width: 860px) and (max-height: 560px) { .home .who { font-size: 15px; } }
 html:not(.js) .steps { display: none; }
 @media (max-width: 374px) { .home .who { font-size: 14px; } .home .panel { margin: 2px 0 6px; } .say { font-size: 11px; } .by { font-size: 9px; } .year li { font-size: 8px; } }
-@media (max-width: 374px) { .nav a { padding: 15px 6px; } }
+@media (max-width: 374px) { .nav { --in: 7px; } }
