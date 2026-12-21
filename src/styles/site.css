@@ -1,9 +1,12 @@
 /* Two dark panels on a warm black page, cream type, one orange. All other colour lives in the pictures. */
+/* Inter with the letters and weights this site uses. Arial, stretched to the same measures, holds its place until it is in, so no line moves. */
+@font-face { font-family: 'Inter Variable'; font-style: normal; font-display: swap; font-weight: 400 600; src: url('../fonts/inter.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Stand-in'; src: local('Arial'); size-adjust: 107.12%; ascent-override: 90.44%; descent-override: 22.52%; line-gap-override: 0%; }
 :root {
   --ground: #1f1d1c; --panel: #0b0a0a; --raise: #171514; --line: rgba(255, 240, 226, .14);
   --cream: #fff0e2; --dim: rgba(255, 240, 226, .6); --orange: #ff6a1a;
   --gap: 8px; --r: 8px; --pad: clamp(18px, 1.9vw, 30px);
-  --sans: 'Inter Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --sans: 'Inter Variable', 'Inter Stand-in', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --out: cubic-bezier(.16, 1, .3, 1); --io: cubic-bezier(.76, 0, .24, 1);
   color-scheme: dark;
 }
@@ -37,10 +40,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* Home: nine pictures. The one that is pointed at takes the room. */
 .nine { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr 1fr; gap: var(--gap); height: calc(100svh - 2 * var(--gap)); transition: grid-template-columns .85s var(--out), grid-template-rows .85s var(--out), gap .85s var(--out); }
-.cell { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-radius: var(--r); } .cell:focus-visible { outline-offset: -4px; border-radius: var(--r); } .cell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .mine img { object-position: 50% 12%; }
+.cell { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-radius: var(--r); } .cell:focus-visible { outline-offset: -4px; border-radius: var(--r); } .cell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .mine img { object-position: 50% 12%; } .cell { background-size: cover; background-position: 50% 50%; } .mine { background-position: 50% 12%; }
 .cell::before { content: ''; position: absolute; z-index: 1; inset: 0; background: #08070a; opacity: 0; transition: opacity .6s; pointer-events: none; } .busy .cell:not(.on)::before { opacity: .5; }
 .cell::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 44%, rgba(8, 7, 10, .62) 74%, rgba(8, 7, 10, .9)); pointer-events: none; }
 .nm { position: absolute; z-index: 1; left: 14px; right: 10px; bottom: 12px; transition: opacity .5s; } .nm b { display: block; font-weight: 600; font-size: 14px; line-height: 1.3; letter-spacing: -.012em; text-wrap: balance; transition: font-size .6s var(--out); } .nm .m { display: block; color: rgba(255, 240, 226, .78); white-space: nowrap; transition: opacity .3s; } .cell.on .nm b { font-size: 20px; } .busy .cell:not(.on) .nm .m { opacity: 0; }
+/* Until the opening has its own few files, nothing else is fetched: no pictures, no font */
+.intro:not(.begun) { --sans: Arial, sans-serif; } .intro:not(.begun) .cell picture { display: none; }
 /* The opening: only its dots show at first, then the pictures, then the words, each one a plain slow fade */
 .walk { position: fixed; inset: 0; z-index: 30; width: 100%; height: 100%; max-width: none; pointer-events: none; }
 .intro body, .shown body { background: none; } .intro body::before, .shown body::before { content: ''; position: fixed; z-index: -1; inset: 0; background: var(--panel); will-change: opacity; } .shown body::before { opacity: 0; transition: opacity 1.4s ease; } .intro { overflow: hidden; } .intro .nine { pointer-events: none; } /* Not quite zero: the browser then prepares them beforehand, instead of all at once when they show */ .intro .cell { opacity: .002; will-change: opacity; } .intro.pictures .cell { opacity: 1; transition: opacity .55s linear; }

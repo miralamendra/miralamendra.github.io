@@ -1,7 +1,6 @@
 ---
-import '@fontsource-variable/inter/opsz.css';
 import '../styles/site.css';
-import font from '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url';
+import font from '../fonts/inter.woff2?url';
 import { person, nav } from '../data/site';
 interface Props { title: string; description: string; image?: string; kind: 'home' | 'case' | 'about' | 'lost'; sheet?: string }
 const { title, description, image = '/share.jpg', kind, sheet } = Astro.props;
@@ -29,7 +28,7 @@ const here = (h: string) => path === h ? 'page' : kind === 'case' && h === '/' ?
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1f1d1c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href={font} as="font" type="font/woff2" crossorigin>
+{kind !== 'home' && <link rel="preload" href={font} as="font" type="font/woff2" crossorigin>}
 
 {kind === 'home' && <script type="application/ld+json" set:html={ld} is:inline />}
 <script type="speculationrules" set:html={rules} is:inline />
@@ -38,10 +37,9 @@ const here = (h: string) => path === h ? 'page' : kind === 'case' && h === '/' ?
 (function () {
   var root = document.documentElement, S = sessionStorage, slug = function (u) { var m = u && new URL(u).pathname.match(/^\/work\/([^/]+)\/?$/); return m && m[1]; };
   root.classList.add('js');
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, net = navigator.connection || {}, at = performance.getEntriesByType('navigation')[0] || {}, wait = at.responseStart - at.requestStart, thin = net.saveData || /2g|3g/.test(net.effectiveType || '') || navigator.deviceMemory < 3 || wait > 450 || (wait > 130 && net.downlink < 2.5);
-  try { if (location.pathname === '/' && !still && !thin && matchMedia('(min-width: 861px) and (min-height: 480px)').matches && !S.getItem('seen')) root.classList.add('intro'); S.setItem('seen', '1'); } catch (_) {}
-  /* Slow connections never get the opening, and its file waits behind the pictures. It has a short time to be ready. After that it is left out and the page simply shows. */
-  if (root.classList.contains('intro')) { window.streets = fetch('/data/walk.json', { priority: 'low' }).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }); window.late = setTimeout(function () { root.classList.add('shown'); root.classList.remove('intro'); }, Math.max(500, 1500 - performance.now())); }
+  /* Everyone gets the opening once, on any connection. It needs only a few small files, asked for first, and the pictures load while it plays. If even those cannot arrive, the page simply shows. */
+  try { if (location.pathname === '/' && window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduce)').matches && !S.getItem('seen')) root.classList.add('intro'); S.setItem('seen', '1'); } catch (_) {}
+  if (root.classList.contains('intro')) { window.streets = fetch('/data/walk.json', { priority: 'high' }).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }); window.late = setTimeout(function () { root.classList.add('shown'); root.classList.remove('intro'); }, 7000); }
   var seen = function (el) { if (!el) return false; var b = el.getBoundingClientRect(); return b.bottom > 40 && b.top < innerHeight - 40; };
   var move = function (from, to) { if (from) from.style.viewTransitionName = 'none'; if (to) to.style.viewTransitionName = 'stage'; };
   addEventListener('pageswap', function (e) {
@@ -70,6 +68,7 @@ const here = (h: string) => path === h ? 'page' : kind === 'case' && h === '/' ?
     <main id="main"><slot /></main>
   </div>
 </div>
+<slot name="end" />
 <script>import '../scripts/site.js';</script>
 </body>
 </html>

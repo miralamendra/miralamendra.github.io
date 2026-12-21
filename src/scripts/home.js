@@ -1,7 +1,12 @@
 /* The homepage: the drawing on the left, and nine pictures on the right. The one that is pointed at takes the room, the others make way. */
 import { panel } from './panel/index.js';
 import { still } from './type.js';
-const root = document.documentElement, opening = root.classList.contains('intro') ? import('./walk.js') : null, nine = document.querySelector('.nine'), cells = [...nine.children], left = panel(document.querySelector('.panel')), wide = matchMedia('(min-width: 861px)');
+import { prepare } from './walk.js';
+const root = document.documentElement, opening = root.classList.contains('intro'), nine = document.querySelector('.nine'), cells = [...nine.children], left = panel(document.querySelector('.panel')), wide = matchMedia('(min-width: 861px)');
+
+/* A picture that is still on its way fades in over its small copy, which then goes */
+const bare = () => { for (const c of cells) if (c.querySelector('img').complete) c.style.backgroundImage = 'none'; };
+for (const c of cells) { const im = c.querySelector('img'); if (!im.complete) { im.style.opacity = 0; im.addEventListener('load', () => im.decode().catch(() => {}).then(() => { im.style.opacity = ''; im.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease' }).finished.then(() => { if (!root.classList.contains('intro')) bare(); }, () => {}); }), { once: true }); } }
 
 let t0 = performance.now(), raf = 0, wait = 0, open = -1, on = false;
 const frame = (t) => { left(Math.max(0, Math.min(0.05, (t - t0) / 1000))); t0 = t; raf = requestAnimationFrame(frame); };
@@ -27,16 +32,17 @@ wide.addEventListener('change', () => { open = -2; grow(-1); });
 addEventListener('pageshow', (e) => { if (e.persisted) cells.forEach((c) => { c.style.viewTransitionName = ''; }); });
 
 /* First visit: the walk through Colombo. The drawing and the words on the left wait for it, and come in once the pictures have landed. */
-const words = () => { root.classList.add('shown'); root.classList.remove('intro', 'pictures'); run(); };
-if (!opening) run();
-else Promise.all([opening, window.streets]).then(([{ prepare }]) => {
-  /* The files are in, so the connection is good enough. From here the computer gets its own time to get ready. */
+const words = () => { root.classList.add('shown'); root.classList.remove('intro', 'pictures', 'begun'); setTimeout(bare, 1500); run(); };
+if (!opening) { run(); bare(); }
+else Promise.resolve(window.streets).then(() => {
+  /* The files are in. From here the computer gets its own time to get ready. */
   if (!root.classList.contains('intro')) return null;
-  clearTimeout(window.late); window.late = setTimeout(words, Math.max(900, 3000 - performance.now()));
+  root.classList.add('begun');
+  clearTimeout(window.late); window.late = setTimeout(words, 4500);
   return prepare(window.streets, cells);
 }).catch(() => null).then((walk) => {
   if (!walk || !root.classList.contains('intro')) { document.querySelector('.walk')?.remove(); clearTimeout(window.late); return words(); }
-  clearTimeout(window.late); left.warm(); setTimeout(() => { if (root.classList.contains('intro')) { document.querySelector('.walk')?.remove(); words(); } }, 9000); /* whatever happens, the page shows */
+  clearTimeout(window.late); left.warm(); setTimeout(() => { if (root.classList.contains('intro')) { document.querySelector('.walk')?.remove(); words(); } }, 12000); /* whatever happens, the page shows */
   return walk({ pictures: () => root.classList.add('pictures'), words });
 }).catch(words);
 /* Left out because it was not ready in time */

@@ -3,10 +3,13 @@ import Site from '../layouts/Site.astro';
 import Panel from '../components/Panel.astro';
 import { nine } from '../data/work';
 import { person } from '../data/site';
+import tiny from '../data/tiny.json';
 import fs from 'node:fs';
-const avif = (s: string) => ['-c', '-s', ''].every((k) => fs.existsSync(`public${s}${k}.avif`));
+const avif = (s: string) => ['-p', '-c', '-s', ''].every((k) => fs.existsSync(`public${s}${k}.avif`));
 /* The main colour of each picture stands in until it arrives */
 const tone: Record<string, string> = { about: '#564f7e', coexistence: '#653365', 'urban-growth': '#394099', 'forest-cover': '#413f93', overlap: '#202c34', 'aether-urban': '#7d4b97', other: '#b6728b', 'ragama-market': '#98798b', design: '#4c4c68' };
+/* A very small copy of each picture travels inside the page and is there at once. The real one takes its place when it arrives. */
+const small = nine.map((c) => `.cell[data-slug="${c.slug}"]{background-image:url(${(tiny as Record<string, string>)[c.src]})}`).join('');
 ---
 <Site kind="home" title={`${person.name}, researcher in urban informatics and planning`} description="Miral Seneviratne is a researcher in Sri Lanka working across urban informatics, immersive game development and graphic design.">
   <Fragment slot="side">
@@ -15,7 +18,10 @@ const tone: Record<string, string> = { about: '#564f7e', coexistence: '#653365',
     <div class="who"><h1>{person.name}</h1> is a researcher working across urban informatics, immersive game development and graphic design, sometimes one at a time and sometimes all together.</div>
   </Fragment>
   <section class="nine" aria-label="Projects">
-    {nine.map((c) => <a class:list={['cell', { mine: c.slug === 'about' }]} href={c.href} data-slug={c.slug} style={`background-color:${tone[c.slug]}`}><picture>{avif(c.src) && <source type="image/avif" srcset={`${c.src}-c.avif 600w, ${c.src}-s.avif 900w, ${c.src}.avif 1600w`} sizes="(max-width:860px) 34vw, max(34vw, 57vh)" />}<img src={`${c.src}-s.webp`} srcset={`${c.src}-c.webp 600w, ${c.src}-s.webp 900w, ${c.src}.webp 1600w`} sizes="(max-width:860px) 34vw, max(34vw, 57vh)" alt="" width="900" height="900" fetchpriority={c.slug === 'about' ? 'high' : undefined} decoding="async" draggable="false"></picture><span class="nm"><b>{c.name}</b><span class="m">{c.what}</span></span></a>)}
+    {nine.map((c) => <a class:list={['cell', { mine: c.slug === 'about' }]} href={c.href} data-slug={c.slug} style={`background-color:${tone[c.slug]}`}><picture>{avif(c.src) && <source type="image/avif" srcset={`${c.src}-p.avif 400w, ${c.src}-c.avif 600w, ${c.src}-s.avif 900w, ${c.src}.avif 1600w`} sizes="(max-width:860px) 46vw, max(34vw, 57vh)" />}<img src={`${c.src}-s.webp`} srcset={`${c.src}-p.webp 400w, ${c.src}-c.webp 600w, ${c.src}-s.webp 900w, ${c.src}.webp 1600w`} sizes="(max-width:860px) 46vw, max(34vw, 57vh)" alt="" width="900" height="900" loading="lazy" decoding="async" draggable="false"></picture><span class="nm"><b>{c.name}</b><span class="m">{c.what}</span></span></a>)}
   </section>
+  {/* With the opening, the pictures wait until its files are in. Without it, they are wanted right away. */}
+  <script is:inline>if (!document.documentElement.classList.contains('intro')) document.querySelectorAll('.cell img').forEach(function (i) { i.loading = 'eager'; });</script>
+  <Fragment slot="end" set:html={`<style>${small}</style>`} />
   <script>import '../scripts/home.js';</script>
 </Site>

@@ -11,10 +11,10 @@ onmessage = ({ data: { text, W, H, N, cells } }) => {
   const [P, E] = JSON.parse(text), pts = [], g = [], edges = [];
   for (let i = 0, x = 0, y = 0; i < P.length; i += 2) { pts.push([x += P[i], y += P[i + 1]]); g.push([]); }
   for (let i = 0, a = 0; i < E.length;) { a += E[i++]; const b = a + E[i++], k = E[i++] / 99; let p = [pts[a]]; let [x, y] = pts[a]; for (let n = E[i++]; n--;) p.push([x += E[i++], y += E[i++]]); p.push(pts[b]); for (let n = 2; n--;) p = round(p); const l = [0]; for (let k = 1; k < p.length; k++) l.push(l[k - 1] + Math.hypot(p[k][0] - p[k - 1][0], p[k][1] - p[k - 1][1])); const L = Math.max(1, l[l.length - 1]); g[a].push([b, L]); g[b].push([a, L]); edges.push({ a, b, p, l, L, k }); }
-  const D = arrivals({ g }, nearest({ pts }, CX, CY)), q = Math.max(W / 3250, H / 2050), out = pts.map(() => []), sum = []; let s = 0;
+  const D = arrivals({ g }, nearest({ pts }, CX, CY)), q = Math.max(W / 3250, H / (W < H ? 2500 : 2050)), out = pts.map(() => []), sum = []; let s = 0;
   for (const e of edges) { if (D[e.a] > D[e.b]) { [e.a, e.b] = [e.b, e.a]; e.p.reverse(); e.l = e.l.map((x) => e.L - x).reverse(); } e.d = D[e.a]; e.to = e.b; out[e.a].push(e); }
   /* How busy a street is comes with the file. Busy ones are wider and hold more dots. */
-  const r = seed(7), wide = (k) => 1.1 + 5.2 * k * k; for (const e of edges) { e.ph = r(); sum.push(s += e.L * (.9 + 2.4 * e.k * e.k)); }
+  const r = seed(7), wide = (k) => 1.1 + 5.2 * k * k; for (const e of edges) { e.ph = r(); const [x, y] = e.p[e.p.length >> 1], out = W < H && (Math.abs(x - CX) * q > W * .8 || Math.abs(y - CY) * q > H * .8); /* on an upright screen most of the city lies outside it */ sum.push(s += e.L * (.9 + 2.4 * e.k * e.k) * (out ? .12 : 1)); }
   const far = Math.hypot(W / q, H / q) * .62, pt = (e, x) => { let i = 1; while (i < e.l.length - 1 && e.l[i] < x) i++; const k = Math.min(1, (x - e.l[i - 1]) / (e.l[i] - e.l[i - 1] || 1)), a = e.p[i - 1], b = e.p[i]; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; };
   const A = new Float32Array(N * 16), sx = new Float32Array(N), sy = new Float32Array(N), tx = new Float32Array(N), ty = new Float32Array(N), T = new Float32Array(N * 3);
   for (let i = 0; i < N; i++) {

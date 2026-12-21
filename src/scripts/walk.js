@@ -58,16 +58,18 @@ export async function prepare(streets, list) {
   const make = (v, f) => { const p = gl.createProgram(); for (const [t, c] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const o = gl.createShader(t); gl.shaderSource(o, c); gl.compileShader(o); gl.attachShader(p, o); } gl.linkProgram(p); return p; }, p = make(VS, FS), blurs = make(QV, BF), mixes = make(QV, MF), road = make(RV, RF);
   const text = await streets; if (!text) return null;
   let count = 0;
-  const dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(6e6 / (W * H))), cells = list.map((c) => { const b = c.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2, w: b.width, h: b.height }; }), area = cells.reduce((s, c) => s + c.w * c.h, 0), N = Math.round(Math.min((navigator.hardwareConcurrency || 4) > 4 ? 260000 : 130000, Math.max(120000, area / 2.9)));
+  let dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(6e6 / (W * H)));
+  const cells = list.map((c) => { const b = c.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2, w: b.width, h: b.height }; }), area = cells.reduce((s, c) => s + c.w * c.h, 0), N = Math.round(Math.min((navigator.deviceMemory || 8) < 3 ? 70000 : (navigator.hardwareConcurrency || 4) > 4 ? 260000 : 130000, Math.max(120000, area / 2.9)));
   const plan = new Plan(), data = await new Promise((r) => { plan.onmessage = (e) => r(e.data); plan.onerror = () => r(null); plan.postMessage({ text, W, H, N, cells }); }); plan.terminate(); if (!data) return null; const [dots, lines] = data, pieces = lines.length / 8;
   canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); canvas.className = 'walk'; canvas.setAttribute('aria-hidden', 'true');
   if ([p, blurs, mixes, road].some((x) => !gl.getProgramParameter(x, gl.LINK_STATUS))) return null; gl.useProgram(p);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, dots, gl.STATIC_DRAW); for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 64, i * 16); }
   const own = gl.createVertexArray(); gl.bindVertexArray(own); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, lines, gl.STATIC_DRAW); for (const i of [4, 5]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 32, (i - 4) * 16); gl.vertexAttribDivisor(i, 1); } gl.bindVertexArray(null);
-  /* A small copy of each picture gives the dots their colour. Until it is in, the cell's own colour stands for it. */
+  /* The small copy inside the page gives the dots their colour at once, the real picture as soon as it is in */
   const Z = 256; gl.bindTexture(gl.TEXTURE_2D_ARRAY, gl.createTexture()); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 1, gl.RGBA8, Z, Z, 9); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D_ARRAY, k, gl.LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D_ARRAY, k, gl.CLAMP_TO_EDGE);
   const flat = new Uint8Array(Z * Z * 4); list.forEach((c, i) => { const v = getComputedStyle(c).backgroundColor.match(/\d+/g).map(Number); for (let k = 0; k < flat.length; k += 4) { flat[k] = v[0]; flat[k + 1] = v[1]; flat[k + 2] = v[2]; flat[k + 3] = 255; } gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, Z, Z, 1, gl.RGBA, gl.UNSIGNED_BYTE, flat); });
   let live = true, ready = 0; const queue = []; let turn = Promise.resolve(); /* one at a time */
+  await Promise.all(list.map(async (c, i) => { try { const m = getComputedStyle(c).backgroundImage.match(/url\("?([^")]+)/); if (!m) return; const s = new Image(); s.src = m[1]; await s.decode(); const b = await createImageBitmap(s, { resizeWidth: Z, resizeHeight: Z, resizeQuality: 'high' }); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, Z, Z, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); b.close(); } catch {} }));
   list.forEach((c, i) => { const im = c.querySelector('img'); im.decode().then(() => (turn = turn.then(async () => { if (!live) return; queue.push([i, await createImageBitmap(im, { resizeWidth: Z, resizeHeight: Z, resizeQuality: 'medium' })]); await new Promise((r) => setTimeout(r, 40)); }))).catch(() => { ready++; }); });
   const u = (n) => gl.getUniformLocation(p, n), L = Object.fromEntries(['t', 'go', 'fade', 'turn', 'sz', 'big'].map((n) => [n, u(n)])); gl.uniform4fv(u('box'), cells.flatMap((c) => [c.x, c.y, c.w, c.h])); gl.uniform2f(u('S'), W, H); gl.uniform1f(u('px'), dpr); gl.uniform1f(u('D'), H / 2 / Math.tan(.35)); const share = (n) => { count = n; gl.uniform1f(L.sz, Math.sqrt(area / n) * 1.62); gl.uniform1f(L.big, Math.min(1.5, Math.sqrt(N / n))); }; share(N);
   gl.viewport(0, 0, canvas.width, canvas.height); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -81,6 +83,7 @@ export async function prepare(streets, list) {
     gl.disable(gl.BLEND); gl.useProgram(blurs); gl.activeTexture(gl.TEXTURE1); pass(all, n1, 1 / n1.w, 0); pass(n1, n2, 0, 1 / n1.h); pass(n2, w1, 1 / w1.w, 0); pass(w1, w2, 0, 1 / w1.h);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cw, ch); gl.useProgram(mixes); gl.uniform1f(uk, k); [all, n2, w2].forEach((l, i) => { gl.activeTexture(gl.TEXTURE1 + i); gl.bindTexture(gl.TEXTURE_2D, l.x); }); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.activeTexture(gl.TEXTURE0); gl.enable(gl.BLEND); gl.useProgram(p);
   };
+  const scale = (d) => { dpr = d; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform1f(u('px'), d); };
   const draw = (t, go, fade) => { const k = shine ? 1 - sm((go - .2) / .55) : 0; gl.bindFramebuffer(gl.FRAMEBUFFER, k > 0 ? all.f : null); if (queue.length) { const [i, b] = queue.shift(); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, Z, Z, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); b.close(); ready++; } const look = [mix(.9, 0, ease2((t - 1) / 3)), mix(-.85, 0, ease2((t + .5) / 4.4)), mix(1.62, 1, ease2((t - .5) / 3.4))]; gl.clear(gl.COLOR_BUFFER_BIT);
     const tell = (l) => { gl.uniform1f(l.t, t); gl.uniform1f(l.go, go); gl.uniform1f(l.fade, fade); gl.uniform3f(l.turn, ...look); };
     if (t > 1 && go < .75) { gl.useProgram(road); tell(M); gl.bindVertexArray(own); gl.blendEquation(gl.MAX); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, pieces); gl.blendEquation(gl.FUNC_ADD); gl.bindVertexArray(null); gl.useProgram(p); }
@@ -90,11 +93,11 @@ export async function prepare(streets, list) {
   return (on) => new Promise((done) => {
     let t = 0, m = 0, last = 0, f = 1, slow = 0, sum = 0, n = 0, quit = false, a = 0, b = 0; const events = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'resize'], stop = () => { quit = true; }; events.forEach((e) => addEventListener(e, stop, { passive: true }));
     const tick = (now) => {
-      const dt = last ? Math.min((now - last) / 1000, .034) : 0, real = last ? now - last : 0; last = now; t += dt; if (n++ > 4 && n < 40 && real > 70 && !document.hidden) slow++; if (slow > 9) quit = true;
-      /* A weaker computer gets fewer, larger dots, settled while they are still faint */
-      if (n > 5 && n < 36) { sum += real; if (n % 10 === 5) { if (n === 35 && sum / 10 > 38) quit = true; else if (sum / 10 > 22 && count > 65000) { if (shine) shine = false; else share(Math.max(65000, count >> 1)); } sum = 0; } }
+      const dt = last ? Math.min((now - last) / 1000, .034) : 0, real = last ? now - last : 0; last = now; t += dt; if (n++ > 60 && n < 110 && real > 90 && !document.hidden) slow++; if (slow > 9) quit = true;
+      /* A weaker computer gets less glow, then fewer and larger dots, then a smaller picture, settled while they are still faint */
+      if (n > 3 && n < 60 && !document.hidden) { sum += real; if (n % 7 === 3) { if (sum / 7 > 22) { if (shine) shine = false; else if (count > 65000) share(Math.max(65000, count >> 1)); else if (dpr > 1) scale(1); else if (count > 32000) share(32000); else if (sum / 7 > 40 && dpr > .6) scale(.6); } sum = 0; } }
       /* The pictures get a little longer to arrive, but never hold the page up */
-      if (m || (t > HOLD && (ready >= 9 || t > HOLD + 1.4))) m += dt; const go = m / MOVE;
+      if (m || (t > HOLD && (ready >= 9 || t > HOLD + 2.6))) m += dt; const go = m / MOVE;
       if (!a && (m > MOVE - .5 || quit)) { a = 1; on.pictures(quit); } if (!b && (m > MOVE - .15 || quit)) { b = 1; on.words(); }
       if (quit) f -= dt / .45; else if (m > MOVE + .1) f -= dt / .6;
       const end = () => { if (!a) on.pictures(true); if (!b) on.words(); live = false; events.forEach((e) => removeEventListener(e, stop)); canvas.style.visibility = 'hidden'; setTimeout(() => canvas.remove(), 4000); done(); };
