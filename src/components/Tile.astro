@@ -21,7 +21,7 @@ const fit = (n: number, boxes: { w: number; h: number }[]) => {
 const single = (t.t === 'maps' && t.items.length === 1) || (t.t === 'seq' && t.rows.length === 1) || t.t === 'forest';
 const ramp = (c: string[]) => `background:linear-gradient(90deg,${c.join()})`;
 ---
-{t.t === 'pic' && <figure class:list={['tile', { half, whole: t.whole }]}><Pic p={t} sizes={half ? '(max-width:860px) 96vw, 29vw' : t.whole ? `(max-width:860px) 96vw, min(58vw, ${Math.round(98 * t.w / t.h)}vh)` : '(max-width:860px) 96vw, 58vw'} /></figure>}
+{t.t === 'pic' && <figure class:list={['tile', { half, whole: t.whole }]} style={t.whole ? `--r:${t.w}/${t.h}` : undefined}><Pic p={t} sizes={half ? '(max-width:860px) 96vw, 29vw' : t.whole ? `(max-width:860px) 96vw, min(58vw, ${Math.round(98 * t.w / t.h)}vh)` : '(max-width:860px) 96vw, 58vw'} /></figure>}
 {t.t === 'text' && <section class:list={['tile txt', { half }]}><h2 class="mid">{t.h}</h2><div>{t.p.map((p) => <p>{p}</p>)}{t.links && <p class="links">{t.links.map(([a, b]) => <a class="go" href={b}>{a}</a>)}</p>}</div></section>}
 {t.t === 'steps' && <section class="tile txt"><h2 class="mid">{t.h}</h2><dl class="steps-list">{t.items.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></section>}
 {t.t === 'list' && <section class="tile sheet shorter"><h2 class="mid">{t.h}</h2><ul class="list">{t.items.map(([a, b]) => <li><div><b>{a}</b><small>{b}</small></div></li>)}</ul></section>}

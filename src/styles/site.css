@@ -101,8 +101,8 @@ picture { display: contents; }
 /* The next map is drawn over the last one behind a soft moving edge */
 .stack { position: relative; width: 100%; overflow: hidden; } .maps .stack img { position: absolute; inset: 0; height: 100%; visibility: hidden; } .maps .stack img.was { visibility: visible; z-index: 1; } .maps .stack img.on { visibility: visible; z-index: 2; }
 .years.few { justify-content: flex-start; gap: 6px; }
-.tile.whole:not(.half) > img, .tile.whole:not(.half) > picture > img { width: auto; max-width: 100%; max-height: calc(100svh - 2 * var(--gap) - 2 * var(--pad)); margin: 0 auto; }
-.tile.whole.half { display: grid; place-items: center; } .tile.whole.half > img, .tile.whole.half > picture > img { aspect-ratio: auto; height: auto; min-height: 0; align-self: center; }
+.tile.whole:not(.half) > img, .tile.whole:not(.half) > picture > img { aspect-ratio: var(--r); width: min(100%, calc((100svh - 2 * var(--gap) - 2 * var(--pad)) * var(--r))); margin: 0 auto; }
+.tile.whole.half { display: grid; place-items: center; } .tile.whole.half > img, .tile.whole.half > picture > img { aspect-ratio: var(--r); height: auto; min-height: 0; align-self: center; }
 .txt dl { margin: 0; display: grid; } .steps-list { gap: 18px; } .steps-list > div { display: grid; grid-template-columns: 6.2em 1fr; gap: 16px; } .steps-list dt { color: var(--cream); font-weight: 500; } .steps-list dd { color: rgba(255, 240, 226, .78); } .txt .links { margin-top: 6px; }
 .tile.shorter { padding: clamp(28px, 4.4vw, 72px) var(--pad) var(--pad); } .shorter h2 { margin-bottom: 26px; } .shorter .list > li > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } .shorter .list small { margin: 0; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; color: var(--cream); } .legend li { display: flex; align-items: center; gap: 9px; } .legend i { width: 9px; height: 9px; background: var(--c); }
