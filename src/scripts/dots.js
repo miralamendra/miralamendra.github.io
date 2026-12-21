@@ -4,7 +4,7 @@
 import { context, program, fit, whileVisible } from './gl.js';
 
 export async function forest(canvas) {
-  const map = await createImageBitmap(await (await fetch('/data/forest.png')).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  const map = await createImageBitmap(await (await fetch('/data/forest.webp')).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
   const gl = context(canvas, { premultipliedAlpha: true }); if (!gl) return null;
   const { p, u } = program(gl, `void main(){ vec2 c=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.; gl_Position=vec4(c,0.,1.); }`, `
   uniform highp sampler2D uMap; uniform vec2 uRes; uniform float uY; out vec4 o;

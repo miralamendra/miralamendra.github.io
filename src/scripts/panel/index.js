@@ -17,7 +17,7 @@ export function panel(box) {
     items.forEach((e, k) => { e.inert = k !== n; e.classList.toggle('on', k === n); }); steps.forEach((b, k) => b.setAttribute('aria-current', String(k === n))); if (still) return;
     items.forEach((e) => e.getAnimations({ subtree: true }).forEach((a) => a.cancel()));
     if (!first) items[was].firstElementChild.animate([{ opacity: 1, visibility: 'visible' }, { opacity: 0, visibility: 'visible' }], { duration: 420, easing: 'ease-out' });
-    items[n].querySelectorAll('p').forEach((e, k) => e.animate([{ opacity: 0, transform: 'translateY(8px) scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 1300, delay: (first ? 900 : 620) + k * 110, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
+    items[n].querySelectorAll('p').forEach((e, k) => e.animate([{ opacity: 0, transform: 'translateY(8px) scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 1300, delay: (first ? 450 : 620) + k * 110, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
   };
   steps.forEach((b, k) => { b.onclick = (e) => { e.stopPropagation(); go(k); }; });
   box.addEventListener('click', (e) => { if (!e.target.closest('a') && !String(getSelection())) go(i + 1); });
@@ -33,13 +33,14 @@ export function panel(box) {
   const init = () => { flow = stream(gl, still); ring = arcs(gl); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_COLOR); };
   if (gl) { init(); c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); flow = null; }); c.addEventListener('webglcontextrestored', init); }
 
-  const S = {}, B = $('.pct b'), F = $('.pct i'), L = $('.rest'); let pace = 1, clock = 4, show = 0, fill = 0, fine = 1, slow = 0; go(0, true);
+  const S = {}, B = $('.pct b'), F = $('.pct i'), L = $('.rest'); let pace = 1, clock = 4, show = 0, fill = 0, fine = 1, slow = 0, begun = false; if (still) go(0, true);
   const size = () => {
     const W = host.clientWidth, H = host.clientHeight, w = box.clientWidth, h = box.clientHeight, r = devicePixelRatio || 1, d = fine ? Math.min(3, r < 2 ? r * 2 : r) : Math.min(1.5, r); if (S.W === W && S.H === H && S.w === w && S.h === h && S.d === d) return;
     const p = box.getBoundingClientRect(), o = host.getBoundingClientRect(), small = innerWidth <= 860 && w < 420, y = p.top - o.top; Object.assign(S, { W, H, w, h, d, small }); c.width = Math.round(W * d); c.height = Math.round(H * d); c.style.cssText = `left:${o.left - p.left}px;top:${-y}px;width:${W}px;height:${H}px`;
     S.R = Math.min(w * (small ? 0.5 : 0.49), h * (small ? 0.46 : 0.45)); S.cx = p.left - o.left + w / 2; S.cy = Math.min(y + h - S.R * (small ? 1.06 : 0.98), y + h * (small ? 0.54 : 0.57)); box.style.setProperty('--ring', S.R + 'px'); box.style.setProperty('--cy', S.cy - y + 'px');
   };
-  return (dt) => {
+  const step = (dt) => {
+    if (!begun && !still) { begun = true; go(0, true); }
     if (!still && !paused) { t += dt; if (t > HOLD[i]) go(i + 1); }
     pace += ((paused ? 0 : 1) - pace) * (1 - Math.exp(-dt * 3)); if (!still) clock += dt * pace; size(); if (!S.w || !S.h) return;
     /* A slow computer gets a lighter drawing */
@@ -50,4 +51,7 @@ export function panel(box) {
     if (!flow) return; gl.viewport(0, 0, c.width, c.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     flow(still ? 0 : clock, dt, i, S, m, S.d); if (n) ring(clock, 1 - Math.pow(1 - show, 3), n.fr.map((x) => Math.max(0.002, x * e)), S, m, S.d);
   };
+  /* Draws once while nothing shows, so the first real frame is not a slow one */
+  step.warm = () => { size(); if (flow && S.w) { gl.viewport(0, 0, c.width, c.height); flow(clock, 0, 0, S, m, S.d); } };
+  return step;
 }

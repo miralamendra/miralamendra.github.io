@@ -34,14 +34,14 @@ const here = (h: string) => path === h ? 'page' : kind === 'case' && h === '/' ?
 {kind === 'home' && <script type="application/ld+json" set:html={ld} is:inline />}
 <script type="speculationrules" set:html={rules} is:inline />
 <script is:inline>
-/* Runs before the first paint: whether the homepage opens with the portrait, and which picture carries over to the next page. */
+/* Runs before the first paint: whether the homepage opens with the walk through Colombo, and which picture carries over to the next page. */
 (function () {
   var root = document.documentElement, S = sessionStorage, slug = function (u) { var m = u && new URL(u).pathname.match(/^\/work\/([^/]+)\/?$/); return m && m[1]; };
   root.classList.add('js');
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  try { if (location.pathname === '/' && !still && !S.getItem('seen')) root.classList.add('intro'); S.setItem('seen', '1'); } catch (_) {}
-  /* If the rest of the page is slow to arrive, the opening is left out and the picture simply shows */
-  if (location.pathname === '/') { root.classList.add('home-wait'); setTimeout(function () { if (root.classList.contains('home-wait')) root.classList.remove('intro'); }, 1500); }
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, net = navigator.connection || {}, at = performance.getEntriesByType('navigation')[0] || {}, wait = at.responseStart - at.requestStart, thin = net.saveData || /2g|3g/.test(net.effectiveType || '') || navigator.deviceMemory < 3 || wait > 450 || (wait > 130 && net.downlink < 2.5);
+  try { if (location.pathname === '/' && !still && !thin && matchMedia('(min-width: 861px) and (min-height: 480px)').matches && !S.getItem('seen')) root.classList.add('intro'); S.setItem('seen', '1'); } catch (_) {}
+  /* Slow connections never get the opening, and its file waits behind the pictures. It has a short time to be ready. After that it is left out and the page simply shows. */
+  if (root.classList.contains('intro')) { window.streets = fetch('/data/walk.json', { priority: 'low' }).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }); window.late = setTimeout(function () { root.classList.add('shown'); root.classList.remove('intro'); }, Math.max(500, 1500 - performance.now())); }
   var seen = function (el) { if (!el) return false; var b = el.getBoundingClientRect(); return b.bottom > 40 && b.top < innerHeight - 40; };
   var move = function (from, to) { if (from) from.style.viewTransitionName = 'none'; if (to) to.style.viewTransitionName = 'stage'; };
   addEventListener('pageswap', function (e) {

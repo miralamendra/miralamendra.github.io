@@ -3,7 +3,7 @@
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 for (const el of document.querySelectorAll('[data-seq]')) {
-  const stacks = [...el.querySelectorAll('.stack')].map((s) => [...s.children]), buttons = [...el.querySelectorAll('.years button')];
+  const stacks = [...el.querySelectorAll('.stack')].map((s) => [...s.querySelectorAll('img')]), buttons = [...el.querySelectorAll('.years button')];
   const N = buttons.length, pace = +el.dataset.pace;
   let now = 0, timer = 0, seen = false, held = false;
   const ready = (i) => stacks.every((s) => s[i].complete && s[i].naturalWidth);

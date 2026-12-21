@@ -1,18 +1,18 @@
 /* The homepage: the drawing on the left, and nine pictures on the right. The one that is pointed at takes the room, the others make way. */
 import { panel } from './panel/index.js';
 import { still } from './type.js';
-const root = document.documentElement, nine = document.querySelector('.nine'), cells = [...nine.children], left = panel(document.querySelector('.panel')), wide = matchMedia('(min-width: 861px)');
+const root = document.documentElement, opening = root.classList.contains('intro') ? import('./walk.js') : null, nine = document.querySelector('.nine'), cells = [...nine.children], left = panel(document.querySelector('.panel')), wide = matchMedia('(min-width: 861px)');
 
-let t0 = performance.now(), raf = 0, wait = 0, open = -1;
+let t0 = performance.now(), raf = 0, wait = 0, open = -1, on = false;
 const frame = (t) => { left(Math.max(0, Math.min(0.05, (t - t0) / 1000))); t0 = t; raf = requestAnimationFrame(frame); };
-raf = requestAnimationFrame(frame);
-document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden) { t0 = performance.now(); raf = requestAnimationFrame(frame); } });
+const run = () => { if (on) return; on = true; t0 = performance.now(); raf = requestAnimationFrame(frame); };
+document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (on && !document.hidden) { t0 = performance.now(); raf = requestAnimationFrame(frame); } });
 
 const share = (n) => [0, 1, 2].map((k) => (k === n ? '2.6fr' : '1fr')).join(' ');
 function grow(i) {
-  if (i === open || root.classList.contains('intro')) return; open = i; const on = i >= 0 && wide.matches;
-  nine.style.gridTemplateColumns = on ? share(i % 3) : ''; nine.style.gridTemplateRows = on ? share(Math.floor(i / 3)) : '';
-  cells.forEach((c, k) => c.classList.toggle('on', on && k === i)); nine.classList.toggle('busy', on);
+  if (i === open || root.classList.contains('intro')) return; open = i; const big = i >= 0 && wide.matches;
+  nine.style.gridTemplateColumns = big ? share(i % 3) : ''; nine.style.gridTemplateRows = big ? share(Math.floor(i / 3)) : '';
+  cells.forEach((c, k) => c.classList.toggle('on', big && k === i)); nine.classList.toggle('busy', big);
 }
 /* A short wait, so that passing over a picture does not set it off */
 const soon = (i, ms) => { clearTimeout(wait); wait = setTimeout(grow, ms, i); };
@@ -26,10 +26,18 @@ nine.addEventListener('pointerleave', () => soon(-1, 200)); nine.addEventListene
 wide.addEventListener('change', () => { open = -2; grow(-1); });
 addEventListener('pageshow', (e) => { if (e.persisted) cells.forEach((c) => { c.style.viewTransitionName = ''; }); });
 
-/* First visit: the portrait stands alone, then the others open around it. Left out when the picture is slow to come. */
-root.classList.remove('home-wait');
-if (root.classList.contains('intro')) {
-  const me = document.querySelector('.mine img'), go = () => { nine.classList.add('slow'); nine.offsetWidth; root.classList.remove('intro'); setTimeout(() => nine.classList.remove('slow'), 1700); };
-  if (still || !wide.matches) root.classList.remove('intro');
-  else Promise.race([me.decode().then(() => true, () => false), new Promise((r) => setTimeout(r, 1200, false))]).then((ok) => setTimeout(go, ok ? 650 : 0));
-}
+/* First visit: the walk through Colombo. The drawing and the words on the left wait for it, and come in once the pictures have landed. */
+const words = () => { root.classList.add('shown'); root.classList.remove('intro', 'pictures'); run(); };
+if (!opening) run();
+else Promise.all([opening, window.streets]).then(([{ prepare }]) => {
+  /* The files are in, so the connection is good enough. From here the computer gets its own time to get ready. */
+  if (!root.classList.contains('intro')) return null;
+  clearTimeout(window.late); window.late = setTimeout(words, Math.max(900, 3000 - performance.now()));
+  return prepare(window.streets, cells);
+}).catch(() => null).then((walk) => {
+  if (!walk || !root.classList.contains('intro')) { document.querySelector('.walk')?.remove(); clearTimeout(window.late); return words(); }
+  clearTimeout(window.late); left.warm(); setTimeout(() => { if (root.classList.contains('intro')) { document.querySelector('.walk')?.remove(); words(); } }, 9000); /* whatever happens, the page shows */
+  return walk({ pictures: () => root.classList.add('pictures'), words });
+}).catch(words);
+/* Left out because it was not ready in time */
+new MutationObserver((_, o) => { if (!root.classList.contains('intro')) { o.disconnect(); run(); } }).observe(root, { attributeFilter: ['class'] });
