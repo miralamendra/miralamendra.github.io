@@ -16,7 +16,7 @@ export const experience: [string, string, string][] = [
   ['2025', 'GIS and Spatial Planning Intern', 'Mahaweli Authority of Sri Lanka'],
 ];
 export const education: [string, string, string, string][] = [
-  ['2022 to 2026', 'BSc (Hons) Urban Informatics and Planning', 'University of Moratuwa', 'Grade: First Class Honours'],
+  ['2022 to 2026', 'BSc (Hons) Urban Informatics and Planning', 'University of Moratuwa', 'First Class Honours'],
 ];
 export const alongside: [string, string, string][] = [
   ['2023 to now', 'Student Member', 'Institute of Town Planners Sri Lanka'],
