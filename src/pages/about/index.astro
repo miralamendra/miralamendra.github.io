@@ -15,7 +15,7 @@ import { person, experience, education, alongside, tools, paper } from '../../da
       <p>Alongside research, I design posters and edit films. <a class="go" href="/work/design/">See design and film</a></p>
     </div></section>
     <section class="pair"><h2 class="m">Experience</h2><ul class="cv">{experience.map(([a, b, c]) => <li><span class="m">{a}</span><b>{b}</b><span>{c}</span></li>)}</ul></section>
-    <section class="pair"><h2 class="m">Education</h2><ul class="cv">{education.map(([a, b, c]) => <li><span class="m">{a}</span><b>{b}</b><span>{c}</span></li>)}</ul></section>
+    <section class="pair"><h2 class="m">Education</h2><ul class="cv">{education.map(([a, b, c, d]) => <li><span class="m">{a}</span><b>{b}</b><span>{c}</span><span>{d}</span></li>)}</ul></section>
     <section class="pair"><h2 class="m">Publication</h2><ul class="cv"><li><span class="m">May 2026</span><b><a href={paper.url} rel="noopener">{paper.title}</a></b><span>{paper.by}. {paper.venue}</span></li></ul></section>
     <section class="pair"><h2 class="m">Alongside</h2><ul class="cv">{alongside.map(([a, b, c]) => <li><span class="m">{a}</span><b>{b}</b><span>{c}</span></li>)}</ul></section>
     <section class="pair"><h2 class="m">Methods</h2><ul class="cv">{tools.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul></section>
