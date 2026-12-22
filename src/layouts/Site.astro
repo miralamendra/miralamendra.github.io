@@ -32,7 +32,8 @@ const here = (h: string) => path === h ? 'page' : kind === 'case' && h === '/' ?
 <meta property="og:image:alt" content={title}>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1f1d1c">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {kind !== 'home' && <link rel="preload" href={font} as="font" type="font/woff2" crossorigin>}
 
 {kind === 'home' && <script type="application/ld+json" set:html={ld} is:inline />}
