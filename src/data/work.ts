@@ -162,7 +162,7 @@ export const work: Work[] = [
     credit: 'Street data © OpenStreetMap contributors, available under the Open Database Licence. In the 3D view, street colour shows walking time from Pettah and building heights are estimates. Walking times leave out crossing delays and closures.',
   },
   {
-    slug: 'ragama-market', title: 'Urban transit design for Ragama market', cat: 'Urban design', where: 'Ragama', paper: '#ffd9cc',
+    slug: 'ragama-market', title: 'A new market for Ragama', cat: 'Urban design', where: 'Ragama', paper: '#ffd9cc',
     lead: 'A market between Ragama railway station and the teaching hospital, planned for people in a hurry and people who have to wait.',
     facts: [['Role', 'Individual studio proposal'], ['Site', '3.7 acres, Ragama'], ['Scope', 'Analysis, master plan, financing']],
     art: art('ragama', 'Aerial view of the proposed Ragama market with roof gardens and courts'),
@@ -312,6 +312,6 @@ export const main = ['coexistence', 'urban-growth', 'aether-urban', 'overlap', '
 /** Main projects lead to each other. Smaller ones lead on among themselves, then back to the web maps page. */
 export const after = (w: Work) => { const set = w.other ? [...work.filter((x) => x.other), bySlug('other')] : main; return set[(set.indexOf(w) + 1) % set.length]; };
 /** What each project is, in plain words: the titles alone do not say it. */
-export const plain: Record<string, string> = { coexistence: 'Field research, SCREEN', 'urban-growth': 'Agent-based model, Western Province', 'forest-cover': 'Mapping study, Sri Lanka', overlap: 'Habitat suitability maps', 'aether-urban': 'AI planning tool', 'ragama-market': 'Urban design proposal', design: 'Posters, identities and video', other: 'Tools and shorter work' };
+export const plain: Record<string, string> = { coexistence: 'Field research, SCREEN', 'urban-growth': 'Agent-based model, Western Province', 'forest-cover': 'Mapping study, Sri Lanka', overlap: 'Habitat suitability maps', 'aether-urban': 'AI planning tool', 'ragama-market': 'Urban design', design: 'Posters, identities and video', other: 'Tools and shorter work' };
 export const nine = main.map((w) => ({ slug: w.slug, href: `/work/${w.slug}/`, name: w.title, what: plain[w.slug], src: w.art.src.slice(0, -5) }));
 nine.splice(4, 0, { slug: 'about', href: '/about/', name: 'Miral Seneviratne', what: 'Profile', src: '/art/me' });
